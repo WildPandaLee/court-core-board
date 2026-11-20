@@ -768,13 +768,13 @@
       </div>
       <div class="form-grid-2 form-group" id="pfManualRow" style="display:none;">
         <div>
-          <label class="form-label">🦵 下肢力量 (1h)</label>
+          <label class="form-label">🦵 全身A · 下肢主导 (1h)</label>
           <select class="form-select" id="pfLowerDay">
             <option>周一</option><option>周二</option><option>周三</option><option>周四</option><option>周五</option><option>周六</option><option>周日</option>
           </select>
         </div>
         <div>
-          <label class="form-label">💪 上肢力量 (1h)</label>
+          <label class="form-label">💪 全身B · 上肢主导 (1h)</label>
           <select class="form-select" id="pfUpperDay">
             <option>周一</option><option>周二</option><option>周三</option><option>周四</option><option>周五</option><option>周六</option><option>周日</option>
           </select>
@@ -847,23 +847,24 @@
       const DAY_TO_JS = { "周一": 1, "周二": 2, "周三": 3, "周四": 4, "周五": 5, "周六": 6, "周日": 0 };
 
       const DEFAULT_LOWER_STEPS = [
-        "热身(8m)：髋绕环+弹力带螃蟹步",
-        "1. 哈克/高脚杯深蹲 4×10-12（臀腿综合+底线蹬地）",
-        "2. 罗马尼亚硬拉 4×10-12（臀大肌+后链线条）",
-        "3. 保加利亚分腿蹲 3×10/侧（单腿稳定+急停变向）",
-        "4. 器械/哑铃臀桥 3×12-15（孤立提臀不粗前侧）",
-        "5. 站姿提踵+死虫式核心 3×15（跟腱保护+核心稳定）",
-        "拉伸(7m)：臀/股四头/腘绳肌"
+        "热身(8m)：髋绕环+弹力带螃蟹步+空杆深蹲激活",
+        "1. 杠铃深蹲 4×8-10（下肢综合王牌+底线蹬地爆发力）",
+        "2. 哑铃罗马尼亚硬拉 4×10-12（臀大肌+大腿后侧线条）",
+        "3. 保加利亚分腿蹲 3×10/侧（单腿稳固+急停变向）",
+        "4. 高位下拉 3×10-12（紧致美背+发球下拉力，加练背部频率）",
+        "5. 器械臀桥 3×12-15（孤立提臀不粗前侧；配菜可替绳索后踢/髋外展）",
+        "6. 站姿提踵+死虫式核心 3×15（跟腱保护+核心抗伸）",
+        "拉伸(6m)：臀/股四头/腘绳肌"
       ];
       const DEFAULT_UPPER_STEPS = [
-        "热身(8m)：弹力带肩袖外旋 2×15 + 胸椎旋转",
-        "1. 高位下拉 4×10-12（紧致美背+发球下拉力）",
-        "2. 坐姿划船/单臂哑铃划船 4×10-12（中背稳固+平衡正手内旋）",
-        "3. 上斜哑铃推举/推胸 3×10-12（胸肩前侧线条）",
-        "4. 哑铃侧平举+绳索面拉 3×12-15（直角肩+保护肩袖后束）",
-        "5. 绳索伐木转体 3×12/侧（网球核心旋转爆发力）",
-        "6. 轻重量腕屈伸(选做) 2×15（防网球肘，不练到力竭）",
-        "拉伸(7m)：胸/背/前臂"
+        "热身(8m)：弹力带肩袖外旋 2×15 + 胸椎旋转（护发球肩）",
+        "1. 坐姿划船/单臂哑铃划船 4×10-12（中背稳固+平衡正手内旋）",
+        "2. 上斜哑铃卧推/器械推胸 3×10-12（上胸与前侧线条）",
+        "3. 坐姿哑铃肩推 3×10-12（手肘前收30°，立体肩线+发球过顶稳定）",
+        "4. 哑铃侧平举+绳索面拉 3×12-15（超级组：直角肩+强化后束护肩袖）",
+        "5. 绳索伐木转体 3×12/侧（网球正反手核心旋转爆发力）",
+        "6. 高脚杯/哑铃侧弓步 3×10/侧（横向启动+臀中肌塑形+防内收拉伤）",
+        "拉伸(6m)：胸/背/肩后束/大腿内侧"
       ];
 
       function showToast(msg) {
@@ -1103,8 +1104,8 @@
         const tennisHours = tennisList.reduce((s, w) => s + (w.hours || 0), 0);
 
         const slots = [
-          { icon: "🦵", name: "下肢力量", type: "下肢力量", defH: 1, done: lowerCnt >= 1, status: lowerCnt >= 1 ? "已完成 ✓" : "点击打卡" },
-          { icon: "💪", name: "上肢力量", type: "上肢力量", defH: 1, done: upperCnt >= 1, status: upperCnt >= 1 ? "已完成 ✓" : "点击打卡" },
+          { icon: "🦵", name: "全身A·下肢", type: "下肢力量", defH: 1, done: lowerCnt >= 1, status: lowerCnt >= 1 ? "已完成 ✓" : "点击打卡" },
+          { icon: "💪", name: "全身B·上肢", type: "上肢力量", defH: 1, done: upperCnt >= 1, status: upperCnt >= 1 ? "已完成 ✓" : "点击打卡" },
           { icon: "🎾", name: "网球 #1", type: "网球", defH: 1, done: tennisCnt >= 1, status: tennisCnt >= 1 ? "已完成 ✓" : "点击打卡" },
           { icon: "🎾", name: "网球 #2", type: "网球", defH: 2, done: tennisCnt >= 2, status: tennisCnt >= 2 ? "已完成 ✓" : "点击打卡" },
         ];
@@ -1369,7 +1370,11 @@
           const isActive = idx === selectedDayIdx;
           const loggedMatching = thisWeekWorkouts.some(w => {
             const wJs = new Date(w.date + "T12:00:00").getDay();
-            return wJs === p.jsDay && w.type && (w.type === p.type || (p.type.includes("网球") && w.type.includes("网球")));
+            if (wJs !== p.jsDay || !w.type) return false;
+            return w.type === p.type
+              || (p.type.includes("网球") && w.type.includes("网球"))
+              || (p.type.includes("下肢") && w.type.includes("下肢"))
+              || (p.type.includes("上肢") && w.type.includes("上肢"));
           });
           const isDone = loggedMatching || (p.badge && p.badge.includes("已完成"));
           const subTxt = isDone ? "已完成 ✓" : (p.hours > 0 ? `${p.slot.replace(/（.*?）/g, "")} ${p.hours}h` : "低碳恢复");
@@ -1493,7 +1498,8 @@
                   notes.push(`${name} ${w.trim()}`);
                 }
               });
-              openWorkoutModal({ date: targetDateKey, type: cur.type, hours: cur.hours || 1, note: notes.join("，") });
+              const mappedType = cur.type.includes("下肢") ? "下肢力量" : cur.type.includes("上肢") ? "上肢力量" : cur.type;
+              openWorkoutModal({ date: targetDateKey, type: mappedType, hours: cur.hours || 1, note: notes.join("，") });
             });
           }
         }
@@ -1756,18 +1762,18 @@
           }
           if (idx === lowerIdx) {
             return {
-              day, jsDay: DAY_TO_JS[day], slot: "灵活（1h）", type: "下肢力量", hours: 1,
+              day, jsDay: DAY_TO_JS[day], slot: "灵活（1h）", type: "全身A·下肢力量", hours: 1,
               dietTier: "力量日 · 中碳 (1350–1450kcal)",
-              goal: "臀腿塑形 + 单腿急停稳定（与网球错开充分恢复）",
-              steps: lowerSteps, badge: "力量计划"
+              goal: "下肢臀腿主导 + 背部补充（周期1 · 与网球错开充分恢复）",
+              steps: lowerSteps, badge: "周期1·全身A"
             };
           }
           if (idx === upperIdx) {
             return {
-              day, jsDay: DAY_TO_JS[day], slot: "灵活（1h）", type: "上肢力量", hours: 1,
+              day, jsDay: DAY_TO_JS[day], slot: "灵活（1h）", type: "全身B·上肢力量", hours: 1,
               dietTier: "力量日 · 中碳 (1350–1450kcal)",
-              goal: "紧致背肩线条 + 发球肩袖与核心抗旋",
-              steps: upperSteps, badge: "力量计划"
+              goal: "上肢肩背核心主导 + 网球横向步法激活（周期1）",
+              steps: upperSteps, badge: "周期1·全身B"
             };
           }
           return {
@@ -1787,7 +1793,7 @@
         const { list } = buildPlanFromForm();
         document.getElementById("planPreviewStrip").innerHTML = list.map(p => {
           const cls = p.type.includes("力量") ? "t-str" : p.type.includes("网球") ? "t-ten" : "";
-          const shortT = p.type.includes("下肢") ? "🦵下肢" : p.type.includes("上肢") ? "💪上肢" : p.type.includes("网球") ? `🎾${p.hours}h` : "🌿休";
+          const shortT = p.type.includes("下肢") ? "🦵全身A" : p.type.includes("上肢") ? "💪全身B" : p.type.includes("网球") ? `🎾${p.hours}h` : "🌿休";
           return `<div class="pp-cell ${cls}"><strong>${p.day}</strong>${shortT}</div>`;
         }).join("");
       }
