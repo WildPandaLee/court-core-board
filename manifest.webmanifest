@@ -1,0 +1,16 @@
+{
+  "name": "Court & Core · 运动减脂看板",
+  "short_name": "Court & Core",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F4F6F2",
+  "theme_color": "#1C4B39",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

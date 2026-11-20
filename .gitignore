@@ -1,0 +1,10 @@
+# Keep local data, secrets, and sync scripts strictly out of GitHub
+data.json
+data.js
+.dashboard_pass
+.env
+*.key
+build_data.py
+encrypt_data.mjs
+.DS_Store
+__pycache__/
