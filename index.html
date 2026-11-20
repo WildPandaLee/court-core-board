@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <title>Court & Core · 个人运动看板</title>
+  <title>Court &amp; Core · 个人运动看板</title>
   <style>
     :root {
       --bg: #F4F6F2;
@@ -39,7 +39,7 @@
       --radius-md: 14px;
       --radius-sm: 10px;
       --shadow-sm: 0 2px 8px rgba(21, 58, 44, 0.04);
-      --shadow-md: 0 10px 30px rgba(21, 58, 44, 0.07);
+      --shadow-md: 0 10px 30px rgba(21, 58, 44, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -50,745 +50,14 @@
       color: var(--ink);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 48px;
+      padding-bottom: 64px;
     }
 
     .tnum { font-variant-numeric: tabular-nums; }
-
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 20px 20px 0;
-    }
-
-    /* Hero Banner */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, var(--forest-900) 0%, var(--forest-800) 58%, #255C46 100%);
-      color: #FFFFFF;
-      border-radius: 24px;
-      padding: 26px 28px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 24px;
-      align-items: center;
-      box-shadow: 0 14px 36px rgba(21, 58, 44, 0.18);
-      margin-bottom: 20px;
-    }
-
-    /* Subtle tennis court geometric lines */
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, transparent 74%, rgba(255,255,255,0.05) 74%, rgba(255,255,255,0.05) 74.3%, transparent 74.3%),
-        linear-gradient(0deg, transparent 22%, rgba(255,255,255,0.05) 22%, rgba(255,255,255,0.05) 22.5%, transparent 22.5%),
-        radial-gradient(circle at 86% 24%, rgba(203, 235, 58, 0.16), transparent 42%);
-      pointer-events: none;
-    }
-
-    .hero-left { position: relative; z-index: 1; }
-
-    .hero-badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 500;
-    }
-
-    .pill-lime {
-      background: rgba(203, 235, 58, 0.18);
-      color: var(--lime);
-      border: 1px solid rgba(203, 235, 58, 0.35);
-    }
-
-    .pill-glass {
-      background: rgba(255, 255, 255, 0.1);
-      color: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .hero h1 {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
-    .hero-sub {
-      color: rgba(255, 255, 255, 0.78);
-      font-size: 14px;
-      margin-bottom: 16px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: none;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 10px;
-      text-decoration: none;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .btn:active { transform: scale(0.98); }
-
-    .btn-lime {
-      background: var(--lime);
-      color: var(--forest-900);
-    }
-    .btn-lime:hover { background: #d6f251; }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.2); }
-
-    .hero-ring-box {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(8px);
-      padding: 14px 20px;
-      border-radius: 18px;
-    }
-
-    .ring-wrap {
-      position: relative;
-      width: 96px;
-      height: 96px;
-      flex-shrink: 0;
-    }
-
-    .ring-center {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-
-    .ring-pct { font-size: 20px; font-weight: 700; color: var(--lime); line-height: 1.1; }
-    .ring-lbl { font-size: 10px; color: rgba(255,255,255,0.72); margin-top: 2px; }
-
-    .ring-meta { min-width: 150px; }
-    .ring-meta-title { font-size: 12px; color: rgba(255,255,255,0.72); }
-    .ring-meta-main { font-size: 22px; font-weight: 700; margin: 2px 0 4px; }
-    .ring-meta-main span { font-size: 13px; font-weight: 500; opacity: 0.8; }
-    .ring-meta-sub { font-size: 12px; color: var(--lime); }
-
-    /* KPI Grid */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .kpi-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-
-    .kpi-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .kpi-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-    }
-
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-    }
-    .tag-good { background: var(--emerald-soft); color: var(--emerald); }
-    .tag-warn { background: var(--amber-soft); color: var(--amber); }
-    .tag-blue { background: var(--blue-soft); color: var(--blue); }
-    .tag-coral { background: var(--coral-soft); color: var(--coral); }
-    .tag-forest { background: var(--forest-100); color: var(--forest-800); }
-
-    .kpi-val {
-      font-size: 30px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      line-height: 1.15;
-    }
-    .kpi-val small {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--ink-secondary);
-      margin-left: 3px;
-    }
-
-    .kpi-foot {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      font-size: 12px;
-      color: var(--ink-secondary);
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .kpi-bar {
-      height: 6px;
-      border-radius: 99px;
-      background: #EDF2EE;
-      margin-top: 10px;
-      overflow: hidden;
-    }
-    .kpi-bar-fill {
-      height: 100%;
-      border-radius: 99px;
-      transition: width 0.5s ease;
-    }
-
-    /* Chart Card */
-    .chart-card { margin-bottom: 18px; }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .section-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .seg-group {
-      display: inline-flex;
-      background: var(--bg);
-      padding: 3px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      gap: 2px;
-    }
-
-    .seg-btn {
-      border: none;
-      background: transparent;
-      color: var(--ink-secondary);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .seg-btn.active {
-      background: var(--surface);
-      color: var(--forest-800);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-    }
-
-    .chart-stage {
-      position: relative;
-      width: 100%;
-      height: 300px;
-      user-select: none;
-    }
-
-    .chart-svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      overflow: visible;
-    }
-
-    .chart-tooltip {
-      position: absolute;
-      pointer-events: none;
-      background: rgba(21, 58, 44, 0.94);
-      color: #FFFFFF;
-      border-radius: 12px;
-      padding: 10px 13px;
-      font-size: 12px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
-      opacity: 0;
-      transform: translate(-50%, -100%);
-      transition: opacity 0.12s ease;
-      min-width: 168px;
-      z-index: 10;
-    }
-    .chart-tooltip.show { opacity: 1; }
-    .tt-date { font-weight: 700; color: var(--lime); margin-bottom: 4px; font-size: 12px; }
-    .tt-row { display: flex; justify-content: space-between; gap: 14px; margin: 2px 0; }
-    .tt-note { margin-top: 5px; padding-top: 5px; border-top: 1px solid rgba(255,255,255,0.16); color: #E2F4EA; font-size: 11px; }
-
-    .chart-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--ink-secondary);
-    }
-    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
-    .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
-    .legend-dash { width: 16px; height: 0; border-top: 2px dashed; }
-
-    /* Weekly Schedule Module */
-    .plan-card { margin-bottom: 18px; }
-
-    .week-strip {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .day-pill {
-      position: relative;
-      border: 1.5px solid var(--border);
-      background: var(--surface-soft);
-      border-radius: var(--radius-md);
-      padding: 11px 8px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-    }
-    .day-pill:hover {
-      border-color: var(--forest-700);
-      transform: translateY(-1px);
-    }
-    .day-pill.type-strength { background: #F4F7FE; border-color: #DBE6FC; }
-    .day-pill.type-tennis   { background: #F5FAE6; border-color: #D7EB98; }
-    .day-pill.type-rest     { background: #F7F9F8; border-color: #E5EBE7; }
-
-    .day-pill.active {
-      background: var(--forest-800);
-      border-color: var(--forest-800);
-      color: #FFFFFF;
-      box-shadow: 0 6px 16px rgba(28, 75, 57, 0.2);
-    }
-    .day-pill.active .dp-name,
-    .day-pill.active .dp-type,
-    .day-pill.active .dp-sub { color: #FFFFFF; }
-    .day-pill.active .dp-sub { opacity: 0.8; }
-
-    .dp-today-dot {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      font-size: 9.5px;
-      font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 99px;
-      background: var(--lime);
-      color: var(--forest-900);
-    }
-    .dp-name { font-size: 12px; font-weight: 700; color: var(--ink-secondary); }
-    .dp-icon { font-size: 19px; line-height: 1.2; margin: 2px 0; }
-    .dp-type { font-size: 12.5px; font-weight: 700; color: var(--ink); }
-    .dp-sub  { font-size: 11px; color: var(--ink-muted); }
-
-    .plan-detail-panel {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-    }
-
-    .pd-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      border-bottom: 1px dashed var(--border);
-    }
-    .pd-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .pd-title { font-size: 16px; font-weight: 700; color: var(--forest-900); }
-    .pd-goal { font-size: 12.5px; color: var(--ink-secondary); margin-top: 3px; width: 100%; }
-
-    .pd-coach-alert {
-      background: var(--amber-soft);
-      border: 1px solid #F6D8A4;
-      color: #8A5306;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 12px;
-      margin-bottom: 12px;
-    }
-
-    .exercise-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-    }
-    .ex-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px 12px;
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
-    .ex-item:hover { border-color: var(--forest-700); }
-    .ex-item.full-span { grid-column: 1 / -1; background: #F1F7F4; border-style: dashed; }
-    .ex-item.checked { opacity: 0.62; background: #F6F9F7; }
-    .ex-item.checked .ex-main { text-decoration: line-through; }
-
-    .ex-check {
-      flex-shrink: 0;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 1.8px solid #B7C7BE;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      margin-top: 2px;
-      color: transparent;
-      transition: all 0.14s ease;
-    }
-    .ex-item.checked .ex-check {
-      background: var(--forest-700);
-      border-color: var(--forest-700);
-      color: #FFFFFF;
-    }
-    .ex-main { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.4; }
-    .ex-desc { font-size: 11.5px; color: var(--ink-secondary); margin-top: 2px; }
-
-    /* Middle Two-Column Grid */
-    .mid-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 18px;
-      margin-bottom: 18px;
-    }
-
-    /* Weekly 4-Session Tracker */
-    .slots-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .slot-box {
-      border: 1.5px dashed #CFD9D2;
-      background: var(--surface-soft);
-      border-radius: var(--radius-md);
-      padding: 12px 10px;
-      text-align: center;
-      transition: all 0.15s ease;
-    }
-    .slot-box.done {
-      border-style: solid;
-      border-color: var(--forest-700);
-      background: var(--forest-100);
-    }
-    .slot-icon { font-size: 20px; margin-bottom: 4px; }
-    .slot-name { font-size: 12px; font-weight: 700; color: var(--ink); }
-    .slot-status { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
-    .slot-box.done .slot-status { color: var(--forest-800); font-weight: 600; }
-
-    .tennis-hours-bar {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      margin-bottom: 14px;
-    }
-    .th-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
-
-    /* Nutrition Switcher */
-    .nutri-box {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-    .nutri-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-    .nutri-tab {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      border-radius: 9px;
-      padding: 7px 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .nutri-tab.active {
-      background: var(--forest-800);
-      color: #FFFFFF;
-      border-color: var(--forest-800);
-    }
-    .nutri-detail {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-    .nutri-kcal { font-size: 20px; font-weight: 700; color: var(--forest-800); }
-    .nutri-tip { font-size: 12px; color: var(--ink-secondary); }
-    .protein-strip {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-      font-size: 12px;
-      color: var(--ink);
-      display: flex;
-      justify-content: space-between;
-    }
-
-    /* Quick Chat Prompt Box */
-    .chat-box {
-      background: linear-gradient(135deg, #F0F6F2 0%, #F7FAF1 100%);
-      border: 1px solid #D3E3D9;
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .chat-box-text { font-size: 12px; color: var(--ink-secondary); }
-    .chat-box-text strong { color: var(--forest-800); display: block; margin-bottom: 2px; font-size: 12.5px; }
-    .btn-copy {
-      flex-shrink: 0;
-      background: var(--forest-800);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-copy:hover { background: var(--forest-700); }
-
-    /* Workout List */
-    .workout-list {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .workout-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 12px;
-      border-radius: 10px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      font-size: 12.5px;
-    }
-    .empty-state {
-      text-align: center;
-      padding: 16px 12px;
-      color: var(--ink-muted);
-      font-size: 12.5px;
-      background: var(--surface-soft);
-      border-radius: 10px;
-      border: 1px dashed var(--border);
-    }
-
-    /* Measurements & Milestones */
-    .measure-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .measure-item {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-    }
-    .m-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink-secondary); }
-    .m-val { font-size: 22px; font-weight: 700; margin: 4px 0 2px; color: var(--ink); }
-    .m-val small { font-size: 12px; font-weight: 500; color: var(--ink-muted); }
-    .m-sub { font-size: 11px; color: var(--ink-muted); }
-
-    .nudge-banner {
-      background: var(--amber-soft);
-      border: 1px solid #F6D8A4;
-      color: #8A5306;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 12px;
-      margin-bottom: 16px;
-    }
-
-    /* Timeline */
-    .timeline {
-      position: relative;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 5px;
-      top: 6px;
-      bottom: 6px;
-      width: 2px;
-      background: var(--border);
-    }
-    .tl-item { position: relative; font-size: 12.5px; }
-    .tl-dot {
-      position: absolute;
-      left: -17px;
-      top: 5px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--forest-700);
-      border: 2px solid #FFFFFF;
-      box-shadow: 0 0 0 1.5px var(--forest-700);
-    }
-    .tl-dot.goal { background: var(--lime); box-shadow: 0 0 0 1.5px var(--forest-800); }
-    .tl-date { font-size: 11px; color: var(--ink-muted); font-weight: 600; }
-    .tl-text { color: var(--ink); }
-
-    /* Table */
-    .table-wrap {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    th {
-      text-align: left;
-      padding: 10px 12px;
-      background: var(--surface-soft);
-      color: var(--ink-secondary);
-      font-weight: 600;
-      font-size: 12px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    td {
-      padding: 10px 12px;
-      border-bottom: 1px solid #EEF2EF;
-      white-space: nowrap;
-    }
-    tr:hover td { background: #FAFBF9; }
-    .delta-down { color: var(--emerald); font-weight: 600; }
-    .delta-up { color: var(--coral); font-weight: 600; }
-    .delta-flat { color: var(--ink-muted); }
-
-    .btn-outline {
-      background: var(--surface);
-      color: var(--forest-800);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-outline:hover { background: var(--surface-soft); }
-
-    .footer {
-      text-align: center;
-      margin-top: 22px;
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-
-    /* Lock Screen Overlay */
+    .container { max-width: 1180px; margin: 0 auto; padding: 20px 20px 0; }
     #appRoot.locked { display: none; }
 
+    /* Lock Screen */
     .lock-screen {
       min-height: 100vh;
       display: flex;
@@ -800,7 +69,6 @@
         linear-gradient(145deg, #133528 0%, #1C4B39 55%, #235843 100%);
     }
     .lock-screen.hidden { display: none; }
-
     .lock-card {
       width: 100%;
       max-width: 380px;
@@ -811,95 +79,336 @@
       text-align: center;
     }
     .lock-logo {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
-      margin: 0 auto 14px;
+      width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 14px;
       background: linear-gradient(135deg, var(--forest-900), var(--forest-700));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
+      display: flex; align-items: center; justify-content: center; font-size: 26px;
       box-shadow: 0 8px 20px rgba(28, 75, 57, 0.24);
     }
-    .lock-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--forest-900);
-      margin-bottom: 4px;
-    }
-    .lock-sub {
-      font-size: 13px;
-      color: var(--ink-secondary);
-      margin-bottom: 20px;
-    }
+    .lock-title { font-size: 20px; font-weight: 700; color: var(--forest-900); margin-bottom: 4px; }
+    .lock-sub { font-size: 13px; color: var(--ink-secondary); margin-bottom: 20px; }
     .lock-input {
-      width: 100%;
-      border: 1.5px solid #D3DDD7;
-      border-radius: 12px;
-      padding: 13px 14px;
-      font-size: 16px;
-      text-align: center;
-      letter-spacing: 0.16em;
-      outline: none;
-      color: var(--ink);
-      background: #F8FAF8;
+      width: 100%; border: 1.5px solid #D3DDD7; border-radius: 12px;
+      padding: 13px 14px; font-size: 16px; text-align: center; letter-spacing: 0.16em;
+      outline: none; color: var(--ink); background: #F8FAF8; margin-bottom: 12px;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
-      margin-bottom: 12px;
     }
-    .lock-input:focus {
-      border-color: var(--forest-700);
-      background: #FFFFFF;
-      box-shadow: 0 0 0 3px rgba(40, 98, 75, 0.14);
-    }
+    .lock-input:focus { border-color: var(--forest-700); background: #FFF; box-shadow: 0 0 0 3px rgba(40, 98, 75, 0.14); }
     .lock-remember {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      font-size: 12.5px;
-      color: var(--ink-secondary);
-      margin-bottom: 16px;
-      cursor: pointer;
-      user-select: none;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      font-size: 12.5px; color: var(--ink-secondary); margin-bottom: 16px; cursor: pointer; user-select: none;
     }
     .lock-remember input { accent-color: var(--forest-800); width: 15px; height: 15px; }
     .lock-btn {
-      width: 100%;
-      border: none;
-      border-radius: 12px;
-      padding: 13px;
-      background: var(--forest-800);
-      color: #FFFFFF;
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.12s ease;
+      width: 100%; border: none; border-radius: 12px; padding: 13px;
+      background: var(--forest-800); color: #FFF; font-size: 14.5px; font-weight: 700; cursor: pointer;
     }
     .lock-btn:hover { background: var(--forest-700); }
-    .lock-btn:active { transform: scale(0.99); }
     .lock-btn:disabled { opacity: 0.6; cursor: wait; }
-    .lock-err {
-      min-height: 20px;
-      margin-top: 10px;
-      font-size: 12.5px;
-      color: var(--coral);
-      font-weight: 600;
-    }
-    .lock-note {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
-      font-size: 11.5px;
-      color: var(--ink-muted);
-    }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-7px); }
-      50% { transform: translateX(7px); }
-      75% { transform: translateX(-4px); }
-    }
+    .lock-err { min-height: 20px; margin-top: 10px; font-size: 12.5px; color: var(--coral); font-weight: 600; }
+    .lock-note { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 11.5px; color: var(--ink-muted); }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-7px)} 50%{transform:translateX(7px)} 75%{transform:translateX(-4px)} }
     .shake { animation: shake 0.32s ease; }
+
+    /* Hero Banner */
+    .hero {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, var(--forest-900) 0%, var(--forest-800) 58%, #255C46 100%);
+      color: #FFF; border-radius: 24px; padding: 24px 26px;
+      display: grid; grid-template-columns: 1fr auto; gap: 22px; align-items: center;
+      box-shadow: 0 14px 36px rgba(21, 58, 44, 0.18); margin-bottom: 18px;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        linear-gradient(90deg, transparent 74%, rgba(255,255,255,0.05) 74%, rgba(255,255,255,0.05) 74.3%, transparent 74.3%),
+        linear-gradient(0deg, transparent 22%, rgba(255,255,255,0.05) 22%, rgba(255,255,255,0.05) 22.5%, transparent 22.5%),
+        radial-gradient(circle at 86% 24%, rgba(203, 235, 58, 0.16), transparent 42%);
+    }
+    .hero-left { position: relative; z-index: 1; }
+    .hero-badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 500; }
+    .pill-lime { background: rgba(203, 235, 58, 0.18); color: var(--lime); border: 1px solid rgba(203, 235, 58, 0.35); }
+    .pill-glass { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.9); border: 1px solid rgba(255,255,255,0.15); }
+    .pill-live { background: rgba(20, 145, 90, 0.35); color: #BFF5D8; border: 1px solid rgba(154, 240, 194, 0.35); }
+    .hero h1 { font-size: 25px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 5px; }
+    .hero-sub { color: rgba(255,255,255,0.8); font-size: 13.5px; margin-bottom: 16px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 5px; border: none; cursor: pointer;
+      font-size: 13px; font-weight: 600; padding: 8px 13px; border-radius: 10px;
+      text-decoration: none; transition: transform 0.13s ease, background 0.13s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-lime { background: var(--lime); color: var(--forest-900); }
+    .btn-lime:hover { background: #d6f251; }
+    .btn-white { background: #FFFFFF; color: var(--forest-900); }
+    .btn-white:hover { background: #EEF4F0; }
+    .btn-ghost { background: rgba(255,255,255,0.12); color: #FFF; border: 1px solid rgba(255,255,255,0.18); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+    .btn-forest { background: var(--forest-800); color: #FFF; }
+    .btn-forest:hover { background: var(--forest-700); }
+    .btn-outline {
+      background: var(--surface); color: var(--forest-800); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-outline:hover { background: var(--surface-soft); border-color: var(--forest-700); }
+    .btn:disabled { opacity: 0.55; cursor: wait; }
+
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .spinning { display: inline-block; animation: spin 0.9s linear infinite; }
+
+    .hero-ring-box {
+      position: relative; z-index: 1; display: flex; align-items: center; gap: 18px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(8px); padding: 14px 20px; border-radius: 18px;
+    }
+    .ring-wrap { position: relative; width: 94px; height: 94px; flex-shrink: 0; }
+    .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .ring-pct { font-size: 20px; font-weight: 700; color: var(--lime); line-height: 1.1; }
+    .ring-lbl { font-size: 10px; color: rgba(255,255,255,0.72); margin-top: 2px; }
+    .ring-meta { min-width: 146px; }
+    .ring-meta-title { font-size: 12px; color: rgba(255,255,255,0.74); }
+    .ring-meta-main { font-size: 22px; font-weight: 700; margin: 2px 0 4px; }
+    .ring-meta-main span { font-size: 13px; font-weight: 500; opacity: 0.8; }
+    .ring-meta-sub { font-size: 12px; color: var(--lime); }
+
+    /* Cards & KPI */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 18px 20px; box-shadow: var(--shadow-sm);
+    }
+    .kpi-card { display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.16s ease, box-shadow 0.16s ease; }
+    .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .kpi-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 6px; }
+    .kpi-label { font-size: 13px; font-weight: 600; color: var(--ink-secondary); }
+    .tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .tag-good { background: var(--emerald-soft); color: var(--emerald); }
+    .tag-warn { background: var(--amber-soft); color: var(--amber); }
+    .tag-blue { background: var(--blue-soft); color: var(--blue); }
+    .tag-coral { background: var(--coral-soft); color: var(--coral); }
+    .tag-forest { background: var(--forest-100); color: var(--forest-800); }
+    .kpi-val { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); line-height: 1.15; }
+    .kpi-val small { font-size: 14px; font-weight: 500; color: var(--ink-secondary); margin-left: 3px; }
+    .kpi-foot { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 12px; color: var(--ink-secondary); display: flex; justify-content: space-between; gap: 8px; }
+    .kpi-bar { height: 6px; border-radius: 99px; background: #EDF2EE; margin-top: 10px; overflow: hidden; }
+    .kpi-bar-fill { height: 100%; border-radius: 99px; transition: width 0.5s ease; }
+
+    /* Chart */
+    .chart-card { margin-bottom: 18px; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .section-title { font-size: 16px; font-weight: 700; color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .controls-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .seg-group { display: inline-flex; background: var(--bg); padding: 3px; border-radius: 10px; border: 1px solid var(--border); gap: 2px; }
+    .seg-btn { border: none; background: transparent; color: var(--ink-secondary); font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 7px; cursor: pointer; }
+    .seg-btn.active { background: var(--surface); color: var(--forest-800); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .chart-stage { position: relative; width: 100%; height: 295px; user-select: none; }
+    .chart-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .chart-tooltip {
+      position: absolute; pointer-events: none; background: rgba(21, 58, 44, 0.94); color: #FFF;
+      border-radius: 12px; padding: 10px 13px; font-size: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      opacity: 0; transform: translate(-50%, -100%); transition: opacity 0.12s ease; min-width: 168px; z-index: 10;
+    }
+    .chart-tooltip.show { opacity: 1; }
+    .tt-date { font-weight: 700; color: var(--lime); margin-bottom: 4px; }
+    .tt-row { display: flex; justify-content: space-between; gap: 14px; margin: 2px 0; }
+    .tt-note { margin-top: 5px; padding-top: 5px; border-top: 1px solid rgba(255,255,255,0.16); color: #E2F4EA; font-size: 11px; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; font-size: 12px; color: var(--ink-secondary); }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .legend-dash { width: 16px; height: 0; border-top: 2px dashed; }
+
+    /* Weekly Training Plan */
+    .plan-card { margin-bottom: 18px; }
+    .week-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 14px; }
+    .day-pill {
+      position: relative; border: 1.5px solid var(--border); background: var(--surface-soft);
+      border-radius: var(--radius-md); padding: 11px 8px; text-align: center; cursor: pointer;
+      transition: all 0.15s ease; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .day-pill:hover { border-color: var(--forest-700); transform: translateY(-1px); }
+    .day-pill.type-strength { background: #F4F7FE; border-color: #DBE6FC; }
+    .day-pill.type-tennis   { background: #F5FAE6; border-color: #D7EB98; }
+    .day-pill.type-rest     { background: #F7F9F8; border-color: #E5EBE7; }
+    .day-pill.active { background: var(--forest-800); border-color: var(--forest-800); color: #FFF; box-shadow: 0 6px 16px rgba(28, 75, 57, 0.2); }
+    .day-pill.active .dp-name, .day-pill.active .dp-type, .day-pill.active .dp-sub { color: #FFF; }
+    .day-pill.active .dp-sub { opacity: 0.85; }
+    .dp-today-dot { position: absolute; top: 6px; right: 6px; font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 99px; background: var(--lime); color: var(--forest-900); }
+    .dp-name { font-size: 12px; font-weight: 700; color: var(--ink-secondary); }
+    .dp-icon { font-size: 19px; line-height: 1.2; margin: 2px 0; }
+    .dp-type { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    .dp-sub { font-size: 11px; color: var(--ink-muted); }
+
+    .plan-detail-panel { background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 18px; }
+    .pd-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px dashed var(--border); }
+    .pd-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pd-title { font-size: 16px; font-weight: 700; color: var(--forest-900); }
+    .pd-goal { font-size: 12.5px; color: var(--ink-secondary); margin-top: 3px; width: 100%; }
+    .pd-coach-alert { background: var(--amber-soft); border: 1px solid #F6D8A4; color: #8A5306; border-radius: 10px; padding: 9px 12px; font-size: 12px; margin-bottom: 12px; }
+
+    .exercise-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .ex-item {
+      display: flex; align-items: flex-start; gap: 9px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px;
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .ex-item:hover { border-color: var(--forest-700); }
+    .ex-item.full-span { grid-column: 1 / -1; background: #F1F7F4; border-style: dashed; }
+    .ex-item.checked { opacity: 0.68; background: #F5F9F6; }
+    .ex-item.checked .ex-main { text-decoration: line-through; }
+    .ex-check {
+      flex-shrink: 0; width: 19px; height: 19px; border-radius: 50%; border: 1.8px solid #B7C7BE;
+      display: flex; align-items: center; justify-content: center; font-size: 11px; margin-top: 2px; color: transparent;
+    }
+    .ex-item.checked .ex-check { background: var(--forest-700); border-color: var(--forest-700); color: #FFF; }
+    .ex-body { flex: 1; min-width: 0; }
+    .ex-main { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+    .ex-desc { font-size: 11.5px; color: var(--ink-secondary); margin-top: 2px; }
+    .ex-weight-row { margin-top: 6px; display: flex; align-items: center; gap: 6px; }
+    .ex-weight-input {
+      width: 122px; border: 1px solid #D5E0DA; border-radius: 7px; padding: 4px 8px;
+      font-size: 11.5px; color: var(--ink); background: #FAFBF9; outline: none;
+    }
+    .ex-weight-input:focus { border-color: var(--forest-700); background: #FFF; }
+
+    .pd-footer-bar {
+      margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .pd-save-hint { font-size: 11.5px; color: var(--ink-muted); }
+
+    /* Middle 2-Col */
+    .mid-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; margin-bottom: 18px; }
+
+    .slots-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .slot-box {
+      border: 1.5px dashed #C7D4CC; background: var(--surface-soft); border-radius: var(--radius-md);
+      padding: 12px 10px; text-align: center; cursor: pointer; transition: all 0.15s ease;
+    }
+    .slot-box:hover { border-color: var(--forest-700); background: #EFF7F2; transform: translateY(-1px); }
+    .slot-box.done { border-style: solid; border-color: var(--forest-700); background: var(--forest-100); }
+    .slot-icon { font-size: 20px; margin-bottom: 4px; }
+    .slot-name { font-size: 12px; font-weight: 700; color: var(--ink); }
+    .slot-status { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+    .slot-box.done .slot-status { color: var(--forest-800); font-weight: 600; }
+
+    .tennis-hours-bar { background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 14px; }
+    .th-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+
+    .nutri-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; margin-bottom: 14px; }
+    .nutri-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+    .nutri-tab { border: 1px solid var(--border); background: var(--surface); border-radius: 9px; padding: 7px 6px; font-size: 12px; font-weight: 600; color: var(--ink-secondary); cursor: pointer; }
+    .nutri-tab.active { background: var(--forest-800); color: #FFF; border-color: var(--forest-800); }
+    .nutri-detail { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .nutri-kcal { font-size: 20px; font-weight: 700; color: var(--forest-800); }
+    .nutri-tip { font-size: 12px; color: var(--ink-secondary); }
+    .protein-strip { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 12px; display: flex; justify-content: space-between; }
+
+    .workout-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .workout-item { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-radius: 10px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 12.5px; gap: 10px; }
+    .empty-state { text-align: center; padding: 16px 12px; color: var(--ink-muted); font-size: 12.5px; background: var(--surface-soft); border-radius: 10px; border: 1px dashed var(--border); }
+
+    /* Measurements & Timeline */
+    .measure-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    .measure-item { background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; }
+    .m-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink-secondary); }
+    .m-val { font-size: 22px; font-weight: 700; margin: 4px 0 2px; color: var(--ink); }
+    .m-val small { font-size: 12px; font-weight: 500; color: var(--ink-muted); }
+    .m-sub { font-size: 11px; color: var(--ink-muted); }
+    .nudge-banner { background: var(--amber-soft); border: 1px solid #F6D8A4; color: #8A5306; border-radius: 10px; padding: 9px 12px; font-size: 12px; margin-bottom: 14px; }
+
+    .timeline { position: relative; padding-left: 18px; display: flex; flex-direction: column; gap: 11px; }
+    .timeline::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; background: var(--border); }
+    .tl-item { position: relative; font-size: 12.5px; }
+    .tl-dot { position: absolute; left: -17px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--forest-700); border: 2px solid #FFF; box-shadow: 0 0 0 1.5px var(--forest-700); }
+    .tl-dot.goal { background: var(--lime); box-shadow: 0 0 0 1.5px var(--forest-800); }
+    .tl-date { font-size: 11px; color: var(--ink-muted); font-weight: 600; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; padding: 10px 12px; background: var(--surface-soft); color: var(--ink-secondary); font-weight: 600; font-size: 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid #EEF2EF; white-space: nowrap; }
+    tr:hover td { background: #FAFBF9; }
+    .delta-down { color: var(--emerald); font-weight: 600; }
+    .delta-up { color: var(--coral); font-weight: 600; }
+    .delta-flat { color: var(--ink-muted); }
+
+    .footer { text-align: center; margin-top: 22px; font-size: 12px; color: var(--ink-muted); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(16, 36, 28, 0.56); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto;
+      background: #FFF; border-radius: 22px; padding: 22px 22px 20px;
+      box-shadow: 0 24px 60px rgba(10, 32, 24, 0.3);
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .modal-title { font-size: 17px; font-weight: 700; color: var(--forest-900); }
+    .modal-close { border: none; background: var(--bg); color: var(--ink-secondary); width: 30px; height: 30px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+    .modal-close:hover { background: #E3EAE5; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-secondary); margin-bottom: 5px; }
+    .form-input, .form-select {
+      width: 100%; border: 1.5px solid #D7E1DB; border-radius: 10px; padding: 9px 11px;
+      font-size: 14px; color: var(--ink); background: #FAFBF9; outline: none; font-family: inherit;
+    }
+    .form-input:focus, .form-select:focus { border-color: var(--forest-700); background: #FFF; }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+
+    .choice-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .choice-pill {
+      border: 1.5px solid #D5E0DA; background: #FAFBF9; color: var(--ink-secondary);
+      border-radius: 99px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .choice-pill.active { background: var(--forest-800); border-color: var(--forest-800); color: #FFF; }
+
+    .collapse-btn {
+      width: 100%; border: 1px dashed #C7D4CC; background: var(--surface-soft); color: var(--forest-800);
+      border-radius: 10px; padding: 8px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; margin-bottom: 12px;
+    }
+    .collapse-area { display: none; }
+    .collapse-area.open { display: block; }
+
+    .plan-preview-strip {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 10px 0 14px;
+    }
+    .pp-cell {
+      border-radius: 8px; padding: 6px 3px; text-align: center; font-size: 10.5px; border: 1px solid var(--border); background: var(--surface-soft);
+    }
+    .pp-cell.t-str { background: #EEF4FF; border-color: #C9DCFF; }
+    .pp-cell.t-ten { background: #F2FAD6; border-color: #CDE67E; }
+    .pp-cell strong { display: block; font-size: 11px; }
+
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid #EEF2EF; }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px);
+      background: rgba(21, 58, 44, 0.96); color: #FFF; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+      opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 200; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Mobile Quick Action Bar */
+    .mobile-fab {
+      display: none; position: fixed; right: 14px; bottom: 16px; z-index: 80; gap: 8px;
+    }
+    .fab-btn {
+      border: none; border-radius: 999px; padding: 11px 16px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 8px 22px rgba(21, 58, 44, 0.32); cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .fab-primary { background: var(--forest-800); color: var(--lime); }
+    .fab-secondary { background: #FFF; color: var(--forest-900); border: 1px solid var(--border); }
 
     @media (max-width: 960px) {
       .hero { grid-template-columns: 1fr; }
@@ -908,15 +417,18 @@
       .week-strip { grid-template-columns: repeat(4, 1fr); }
       .exercise-grid { grid-template-columns: 1fr; }
     }
-    @media (max-width: 560px) {
+    @media (max-width: 600px) {
+      body { padding-bottom: 84px; }
       .container { padding: 12px 12px 0; }
-      .hero { padding: 20px 18px; border-radius: 20px; }
+      .hero { padding: 18px 16px; border-radius: 20px; }
       .hero h1 { font-size: 21px; }
       .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
       .kpi-val { font-size: 24px; }
       .slots-grid { grid-template-columns: repeat(2, 1fr); }
-      .week-strip { grid-template-columns: repeat(3, 1fr); }
-      .chart-stage { height: 250px; }
+      .week-strip { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+      .chart-stage { height: 245px; }
+      .mobile-fab { display: flex; }
+      .form-grid-3 { grid-template-columns: repeat(3, 1fr); gap: 6px; }
     }
   </style>
 </head>
@@ -926,23 +438,15 @@
     <form class="lock-card" id="lockForm" autocomplete="off">
       <div class="lock-logo">🎾</div>
       <div class="lock-title">Court &amp; Core</div>
-      <div class="lock-sub">私人运动看板 · 端到端加密保护</div>
-      <input
-        class="lock-input tnum"
-        id="passInput"
-        type="password"
-        inputmode="numeric"
-        placeholder="输入访问密码"
-        autocomplete="current-password"
-        required
-      />
+      <div class="lock-sub">私人运动看板 · 端到端加密 &amp; 实时云端同步</div>
+      <input class="lock-input tnum" id="passInput" type="password" inputmode="numeric" placeholder="输入访问密码" autocomplete="current-password" required />
       <label class="lock-remember">
         <input type="checkbox" id="rememberPass" checked />
         <span>在本机记住密码（下次免输入）</span>
       </label>
       <button class="lock-btn" id="unlockBtn" type="submit">解锁看板</button>
       <div class="lock-err" id="lockErr"></div>
-      <div class="lock-note">🔒 所有数据以 AES-256-GCM 密文托管，仅在你的设备本地解密</div>
+      <div class="lock-note">🔒 密码校验通过后直连你的私人 Google Sheet 双向同步</div>
     </form>
   </div>
 
@@ -952,28 +456,31 @@
       <div class="hero-left">
         <div class="hero-badge-row">
           <span class="pill pill-lime">🎾 力量 ×2 · 网球 ×2</span>
-          <span class="pill pill-glass tnum" id="syncBadge">同步自 Google Sheets</span>
+          <span class="pill pill-glass tnum" id="syncBadge">连接中…</span>
         </div>
         <h1>Court &amp; Core · 运动减脂看板</h1>
         <p class="hero-sub" id="heroSub">加载中…</p>
         <div class="hero-actions">
-          <a class="btn btn-lime" id="sheetLink" href="#" target="_blank" rel="noopener">打开 Google Sheet 原表 ↗</a>
-          <button class="btn btn-ghost" id="copyLogHero">复制一句话打卡模板</button>
+          <button class="btn btn-lime" id="openBodyBtn">＋ 记体重/围度</button>
+          <button class="btn btn-white" id="openWorkoutBtn">＋ 运动打卡</button>
+          <button class="btn btn-ghost" id="syncNowBtn"><span id="syncIcon">↻</span> 同步</button>
+          <button class="btn btn-ghost" id="openGoalsBtn">⚙️ 目标</button>
+          <a class="btn btn-ghost" id="sheetLink" href="#" target="_blank" rel="noopener">原表 ↗</a>
           <button class="btn btn-ghost" id="lockNowBtn">🔒 锁定</button>
         </div>
       </div>
 
       <div class="hero-ring-box">
         <div class="ring-wrap">
-          <svg width="96" height="96" viewBox="0 0 96 96">
+          <svg width="94" height="94" viewBox="0 0 96 96">
             <circle cx="48" cy="48" r="39" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="8" />
             <circle id="heroRingArc" cx="48" cy="48" r="39" fill="none" stroke="#CBEB3A" stroke-width="8"
               stroke-linecap="round" stroke-dasharray="245.04" stroke-dashoffset="245.04"
-              transform="rotate(-90 48 48)" style="transition: stroke-dashoffset 0.8s ease;" />
+              transform="rotate(-90 48 48)" style="transition: stroke-dashoffset 0.7s ease;" />
           </svg>
           <div class="ring-center">
             <div class="ring-pct tnum" id="heroRingPct">--%</div>
-            <div class="ring-lbl">破百进度</div>
+            <div class="ring-lbl">目标进度</div>
           </div>
         </div>
         <div class="ring-meta">
@@ -1006,12 +513,10 @@
           </div>
         </div>
       </div>
-
       <div class="chart-stage" id="chartStage">
         <svg class="chart-svg" id="trendSvg"></svg>
         <div class="chart-tooltip" id="chartTooltip"></div>
       </div>
-
       <div class="chart-legend" id="chartLegend"></div>
     </section>
 
@@ -1020,35 +525,30 @@
       <div class="section-head">
         <div class="section-title">🗓️ 每周训练安排与动作课表 <span class="tag tag-forest" id="planTennisBadge">网球排期</span></div>
         <div class="controls-row">
-          <button class="btn-outline" id="copyRescheduleBtn">💬 复制网球改期模板</button>
+          <button class="btn-outline" id="openPlanBtn">✏️ 调整网球与排期</button>
         </div>
       </div>
-
       <div class="week-strip" id="weekStrip"></div>
       <div class="plan-detail-panel" id="planDetailPanel"></div>
     </section>
 
     <!-- MIDDLE 2-COL -->
     <section class="mid-grid">
-      <!-- LEFT: WEEKLY WORKOUTS & NUTRITION -->
       <div class="card">
         <div class="section-head">
-          <div class="section-title">🎾 本周 4 练打卡进度</div>
-          <span class="tag tag-forest tnum" id="weekLabel">--</span>
+          <div class="section-title">🎾 本周 4 练打卡进度 <span class="tag tag-forest tnum" id="weekLabel">--</span></div>
+          <button class="btn-outline" id="cardWorkoutBtn">＋ 记一次运动</button>
         </div>
-
         <div class="slots-grid" id="slotsGrid"></div>
-
         <div class="tennis-hours-bar">
           <div class="th-top">
-            <span>本周网球累计时长（目标 3~4 h）</span>
+            <span id="tennisTargetLabel">本周网球累计时长</span>
             <span class="tnum" id="tennisHoursText">0.0 / 3.5 h</span>
           </div>
           <div class="kpi-bar" style="margin-top:0;">
             <div class="kpi-bar-fill" id="tennisHoursFill" style="width:0%; background: var(--forest-700);"></div>
           </div>
         </div>
-
         <div class="nutri-box">
           <div class="nutri-tabs" id="nutriTabs">
             <button class="nutri-tab active" data-day="tennisDay">🎾 网球日</button>
@@ -1065,34 +565,22 @@
             <strong class="tnum" id="proteinGoal">--</strong>
           </div>
         </div>
-
-        <div class="chat-box">
-          <div class="chat-box-text">
-            <strong>💬 对话录入，自动同步 Sheets &amp; 本看板</strong>
-            发一句话给我即可记录体重、围度或运动打卡，自动同步刷新
-          </div>
-          <button class="btn-copy" id="copyLogBtn">复制模板</button>
-        </div>
-
         <div class="workout-list" id="workoutList"></div>
       </div>
 
-      <!-- RIGHT: BODY MEASUREMENTS & MILESTONES -->
       <div class="card">
         <div class="section-head">
           <div class="section-title">📏 身体围度与减脂里程碑</div>
-          <span class="tag tag-forest">对比 8-2 规律起点</span>
+          <button class="btn-outline" id="cardMeasureBtn">＋ 补测围度</button>
         </div>
-
         <div id="measureNudge"></div>
         <div class="measure-list" id="measureList"></div>
-
         <div style="font-size:13.5px; font-weight:700; margin: 6px 0 12px; color: var(--ink);">🏁 关键里程碑</div>
         <div class="timeline" id="milestoneTimeline"></div>
       </div>
     </section>
 
-    <!-- RECENT HISTORY TABLE -->
+    <!-- HISTORY TABLE -->
     <section class="card">
       <div class="section-head">
         <div class="section-title">🗂️ 历史维度记录明细 <span class="tag tag-forest tnum" id="recordCountTag"></span></div>
@@ -1102,15 +590,7 @@
         <table>
           <thead>
             <tr>
-              <th>日期</th>
-              <th>体重 (斤)</th>
-              <th>较上次</th>
-              <th>体脂率</th>
-              <th>纯脂肪 (斤)</th>
-              <th>去脂体重</th>
-              <th>肌肉 (斤)</th>
-              <th>腰围 (cm)</th>
-              <th>备注</th>
+              <th>日期</th><th>体重 (斤)</th><th>较上次</th><th>体脂率</th><th>纯脂肪 (斤)</th><th>去脂体重</th><th>肌肉 (斤)</th><th>腰围 (cm)</th><th>备注</th>
             </tr>
           </thead>
           <tbody id="historyTbody"></tbody>
@@ -1118,15 +598,230 @@
       </div>
     </section>
 
-    <div class="footer">
-      数据源：Google Sheets《个人维度记录（运动健身）》 · 每次对话更新后自动同步刷新
-    </div>
+    <div class="footer">Court &amp; Core · 与 Google Sheets 实时双向同步 · 手机 &amp; 电脑端共享</div>
   </div>
+
+  <!-- MOBILE FLOATING QUICK ACTIONS -->
+  <div class="mobile-fab" id="mobileFab" style="display:none;">
+    <button class="fab-btn fab-secondary" id="fabWorkout">🎾 打卡</button>
+    <button class="fab-btn fab-primary" id="fabBody">＋ 记体重</button>
+  </div>
+
+  <!-- MODAL 1: ADD BODY RECORD -->
+  <div class="modal-backdrop" id="bodyModal">
+    <form class="modal-box" id="bodyForm">
+      <div class="modal-head">
+        <div class="modal-title">⚖️ 记录体重 / 体脂 / 围度</div>
+        <button type="button" class="modal-close" data-close="bodyModal">×</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">日期（同一天重复提交会自动合并更新）</label>
+        <input type="date" class="form-input tnum" id="bfDate" required />
+      </div>
+      <div class="form-grid-3 form-group">
+        <div>
+          <label class="form-label">体重 (斤)</label>
+          <input type="number" step="0.1" inputmode="decimal" class="form-input tnum" id="bfWeight" placeholder="如 104.5" />
+        </div>
+        <div>
+          <label class="form-label">体脂率 (%)</label>
+          <input type="number" step="0.1" inputmode="decimal" class="form-input tnum" id="bfFat" placeholder="如 31.8" />
+        </div>
+        <div>
+          <label class="form-label">肌肉 (斤)</label>
+          <input type="number" step="0.1" inputmode="decimal" class="form-input tnum" id="bfMuscle" placeholder="如 67.5" />
+        </div>
+      </div>
+
+      <button type="button" class="collapse-btn" id="toggleMeasuresBtn">＋ 展开身体围度与备注（腰 / 臀 / 大腿 / 大臂）</button>
+      <div class="collapse-area" id="measuresArea">
+        <div class="form-grid-2 form-group">
+          <div><label class="form-label">腰围 (cm)</label><input type="number" step="0.5" inputmode="decimal" class="form-input tnum" id="bfWaist" placeholder="如 71.5" /></div>
+          <div><label class="form-label">臀围 (cm)</label><input type="number" step="0.5" inputmode="decimal" class="form-input tnum" id="bfHip" placeholder="如 89.0" /></div>
+          <div><label class="form-label">大腿围 (cm)</label><input type="number" step="0.5" inputmode="decimal" class="form-input tnum" id="bfThigh" placeholder="如 52.5" /></div>
+          <div><label class="form-label">大臂围 (cm)</label><input type="number" step="0.5" inputmode="decimal" class="form-input tnum" id="bfArm" placeholder="如 28.0" /></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">备注（选填）</label>
+          <input type="text" class="form-input" id="bfNote" placeholder="如：空腹称重 / 生理期后" />
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" data-close="bodyModal">取消</button>
+        <button type="submit" class="btn btn-forest" id="bodySubmitBtn">保存到 Google Sheets</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODAL 2: ADD WORKOUT -->
+  <div class="modal-backdrop" id="workoutModal">
+    <form class="modal-box" id="workoutForm">
+      <div class="modal-head">
+        <div class="modal-title">🎾 运动打卡录入</div>
+        <button type="button" class="modal-close" data-close="workoutModal">×</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">日期</label>
+        <input type="date" class="form-input tnum" id="wfDate" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">运动类型</label>
+        <div class="choice-pills" id="wfTypePills">
+          <button type="button" class="choice-pill active" data-val="网球">🎾 网球</button>
+          <button type="button" class="choice-pill" data-val="下肢力量">🦵 下肢力量</button>
+          <button type="button" class="choice-pill" data-val="上肢力量">💪 上肢力量</button>
+          <button type="button" class="choice-pill" data-val="核心/拉伸">🧘 核心/拉伸</button>
+          <button type="button" class="choice-pill" data-val="其他有氧">🏃 其他有氧</button>
+          <button type="button" class="choice-pill" data-val="休息日">🌿 休息日</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">时长（小时）</label>
+        <div class="choice-pills" id="wfHourPills" style="margin-bottom:8px;">
+          <button type="button" class="choice-pill" data-val="0.5">0.5 h</button>
+          <button type="button" class="choice-pill active" data-val="1">1.0 h</button>
+          <button type="button" class="choice-pill" data-val="1.5">1.5 h</button>
+          <button type="button" class="choice-pill" data-val="2">2.0 h</button>
+          <button type="button" class="choice-pill" data-val="2.5">2.5 h</button>
+        </div>
+        <input type="number" step="0.5" min="0" inputmode="decimal" class="form-input tnum" id="wfHours" value="1" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">强度 / 体感</label>
+        <div class="choice-pills" id="wfIntensityPills">
+          <button type="button" class="choice-pill" data-val="轻松">轻松</button>
+          <button type="button" class="choice-pill active" data-val="适中">适中</button>
+          <button type="button" class="choice-pill" data-val="酸爽/高强度">酸爽/高强度</button>
+          <button type="button" class="choice-pill" data-val="偏累需恢复">偏累需恢复</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">今日饮食</label>
+        <div class="choice-pills" id="wfDietPills">
+          <button type="button" class="choice-pill active" data-val="✅ 达标">✅ 达标</button>
+          <button type="button" class="choice-pill" data-val="🍚 碳水偏高">🍚 碳水偏高</button>
+          <button type="button" class="choice-pill" data-val="🥩 蛋白偏低">🥩 蛋白偏低</button>
+          <button type="button" class="choice-pill" data-val="🍰 放纵餐">🍰 放纵餐</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">备注（动作重量 / 网球手感）</label>
+        <input type="text" class="form-input" id="wfNote" placeholder="如：正手拉球手感不错 / 深蹲 30kg" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" data-close="workoutModal">取消</button>
+        <button type="submit" class="btn btn-forest" id="workoutSubmitBtn">保存打卡到 Sheets</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODAL 3: RESCHEDULE WEEKLY PLAN -->
+  <div class="modal-backdrop" id="planModal">
+    <form class="modal-box" id="planForm">
+      <div class="modal-head">
+        <div class="modal-title">🗓️ 调整每周网球与力量排期</div>
+        <button type="button" class="modal-close" data-close="planModal">×</button>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <span style="font-size:12px; color:var(--ink-secondary);">修改网球时间后可自动按 ≥48h 间隔重排力量日</span>
+        <button type="button" class="btn-outline" id="resetDefaultPlanBtn">恢复默认(周四1h+周六2h)</button>
+      </div>
+      <div class="form-grid-3 form-group">
+        <div>
+          <label class="form-label">🎾 网球 #1 星期</label>
+          <select class="form-select" id="pfT1Day">
+            <option>周一</option><option>周二</option><option>周三</option><option>周四</option><option>周五</option><option>周六</option><option>周日</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">时段</label>
+          <select class="form-select" id="pfT1Slot"><option value="晚间">晚间</option><option value="下午">下午</option><option value="上午">上午</option><option value="灵活">灵活</option></select>
+        </div>
+        <div>
+          <label class="form-label">时长 (h)</label>
+          <input type="number" step="0.5" min="0.5" class="form-input tnum" id="pfT1Hours" value="1" />
+        </div>
+      </div>
+      <div class="form-grid-3 form-group">
+        <div>
+          <label class="form-label">🎾 网球 #2 星期</label>
+          <select class="form-select" id="pfT2Day">
+            <option>周一</option><option>周二</option><option>周三</option><option>周四</option><option>周五</option><option>周六</option><option>周日</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">时段</label>
+          <select class="form-select" id="pfT2Slot"><option value="晚间">晚间</option><option value="下午">下午</option><option value="上午">上午</option><option value="灵活">灵活</option></select>
+        </div>
+        <div>
+          <label class="form-label">时长 (h)</label>
+          <input type="number" step="0.5" min="0.5" class="form-input tnum" id="pfT2Hours" value="2" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">力量训练安排方式</label>
+        <div class="choice-pills" id="pfModePills">
+          <button type="button" class="choice-pill active" data-val="auto">🤖 智能避开网球日重排</button>
+          <button type="button" class="choice-pill" data-val="manual">✋ 手动指定下肢/上肢日</button>
+        </div>
+      </div>
+      <div class="form-grid-2 form-group" id="pfManualRow" style="display:none;">
+        <div>
+          <label class="form-label">🦵 下肢力量 (1h)</label>
+          <select class="form-select" id="pfLowerDay">
+            <option>周一</option><option>周二</option><option>周三</option><option>周四</option><option>周五</option><option>周六</option><option>周日</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">💪 上肢力量 (1h)</label>
+          <select class="form-select" id="pfUpperDay">
+            <option>周一</option><option>周二</option><option>周三</option><option>周四</option><option>周五</option><option>周六</option><option>周日</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-label">实时排期预览：</div>
+      <div class="plan-preview-strip" id="planPreviewStrip"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" data-close="planModal">取消</button>
+        <button type="submit" class="btn btn-forest" id="planSubmitBtn">保存课表到 Sheets</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODAL 4: EDIT GOALS -->
+  <div class="modal-backdrop" id="goalsModal">
+    <form class="modal-box" id="goalsForm">
+      <div class="modal-head">
+        <div class="modal-title">🎯 编辑阶段目标（同步回 Google Sheets）</div>
+        <button type="button" class="modal-close" data-close="goalsModal">×</button>
+      </div>
+      <div class="form-grid-2 form-group">
+        <div><label class="form-label">阶段一目标体重 (斤)</label><input type="number" step="0.5" class="form-input tnum" id="gfW1" required /></div>
+        <div><label class="form-label">理想目标体重 (斤)</label><input type="number" step="0.5" class="form-input tnum" id="gfW2" required /></div>
+        <div><label class="form-label">阶段一体脂率 (%)</label><input type="number" step="0.5" class="form-input tnum" id="gfBF1" required /></div>
+        <div><label class="form-label">理想体脂率 (%)</label><input type="number" step="0.5" class="form-input tnum" id="gfBF2" required /></div>
+        <div><label class="form-label">肌肉保肌警戒线 (斤)</label><input type="number" step="0.5" class="form-input tnum" id="gfMuscle" required /></div>
+        <div><label class="form-label">每周网球目标时长 (h)</label><input type="number" step="0.5" class="form-input tnum" id="gfTennisH" required /></div>
+        <div><label class="form-label">阶段一腰围 (cm)</label><input type="number" step="0.5" class="form-input tnum" id="gfWaist1" required /></div>
+        <div><label class="form-label">理想腰围 (cm)</label><input type="number" step="0.5" class="form-input tnum" id="gfWaist2" required /></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" data-close="goalsModal">取消</button>
+        <button type="submit" class="btn btn-forest" id="goalsSubmitBtn">保存目标到 Sheets</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="toast" id="toast"></div>
 
   <script src="./data.enc.js"></script>
   <script>
     (function () {
-      const STORAGE_KEY = "cc_board_pass_v1";
+      const PASS_KEY = "cc_board_pass_v1";
+      const CACHE_KEY = "cc_live_cache_v1";
+      const EX_LOCAL_KEY = "cc_ex_progress_v1";
+
       const lockScreen = document.getElementById("lockScreen");
       const lockForm = document.getElementById("lockForm");
       const passInput = document.getElementById("passInput");
@@ -1134,6 +829,54 @@
       const unlockBtn = document.getElementById("unlockBtn");
       const lockErr = document.getElementById("lockErr");
       const appRoot = document.getElementById("appRoot");
+      const mobileFab = document.getElementById("mobileFab");
+      const toastEl = document.getElementById("toast");
+
+      let currentPassword = "";
+      let liveApiUrl = "";
+      let DATA = null;
+      let activeMetric = "weight";
+      let activeRange = "regular";
+      let activeNutriDay = "tennisDay";
+      let selectedDayIdx = null;
+      let showAllRows = false;
+      let exerciseProgress = {};
+      let exSaveTimer = null;
+
+      const DAYS_ORDER = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
+      const DAY_TO_JS = { "周一": 1, "周二": 2, "周三": 3, "周四": 4, "周五": 5, "周六": 6, "周日": 0 };
+
+      const DEFAULT_LOWER_STEPS = [
+        "热身(8m)：髋绕环+弹力带螃蟹步",
+        "1. 哈克/高脚杯深蹲 4×10-12（臀腿综合+底线蹬地）",
+        "2. 罗马尼亚硬拉 4×10-12（臀大肌+后链线条）",
+        "3. 保加利亚分腿蹲 3×10/侧（单腿稳定+急停变向）",
+        "4. 器械/哑铃臀桥 3×12-15（孤立提臀不粗前侧）",
+        "5. 站姿提踵+死虫式核心 3×15（跟腱保护+核心稳定）",
+        "拉伸(7m)：臀/股四头/腘绳肌"
+      ];
+      const DEFAULT_UPPER_STEPS = [
+        "热身(8m)：弹力带肩袖外旋 2×15 + 胸椎旋转",
+        "1. 高位下拉 4×10-12（紧致美背+发球下拉力）",
+        "2. 坐姿划船/单臂哑铃划船 4×10-12（中背稳固+平衡正手内旋）",
+        "3. 上斜哑铃推举/推胸 3×10-12（胸肩前侧线条）",
+        "4. 哑铃侧平举+绳索面拉 3×12-15（直角肩+保护肩袖后束）",
+        "5. 绳索伐木转体 3×12/侧（网球核心旋转爆发力）",
+        "6. 轻重量腕屈伸(选做) 2×15（防网球肘，不练到力竭）",
+        "拉伸(7m)：胸/背/前臂"
+      ];
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      }
+
+      function localDateStr(offsetDays = 0) {
+        const d = new Date(Date.now() + offsetDays * 86400000);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
 
       function b64ToBytes(b64) {
         const bin = atob(b64);
@@ -1143,58 +886,95 @@
       }
 
       async function decryptPayload(encObj, password) {
-        if (!window.crypto || !window.crypto.subtle) {
-          throw new Error("当前环境不支持 Web Crypto，请通过 HTTPS 或 localhost 访问。");
-        }
         const salt = b64ToBytes(encObj.salt);
         const iv = b64ToBytes(encObj.iv);
         const cipherBytes = b64ToBytes(encObj.data);
-        const baseKey = await crypto.subtle.importKey(
-          "raw",
-          new TextEncoder().encode(password),
-          { name: "PBKDF2" },
-          false,
-          ["deriveKey"]
-        );
+        const baseKey = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), { name: "PBKDF2" }, false, ["deriveKey"]);
         const aesKey = await crypto.subtle.deriveKey(
           { name: "PBKDF2", salt, iterations: encObj.iter || 200000, hash: "SHA-256" },
-          baseKey,
-          { name: "AES-GCM", length: 256 },
-          false,
-          ["decrypt"]
+          baseKey, { name: "AES-GCM", length: 256 }, false, ["decrypt"]
         );
-        const plainBuf = await crypto.subtle.decrypt(
-          { name: "AES-GCM", iv },
-          aesKey,
-          cipherBytes
-        );
+        const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, aesKey, cipherBytes);
         return JSON.parse(new TextDecoder().decode(plainBuf));
       }
 
-      let rendered = false;
+      /* ---- Apps Script Live API Client (CORS-safe text/plain POST) ---- */
+      async function apiCall(action, extra = {}) {
+        if (!liveApiUrl) throw new Error("未配置云端接口");
+        const res = await fetch(liveApiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ password: currentPassword, action, ...extra }),
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || "同步失败");
+        return json;
+      }
+
+      function mergeExerciseProgress(cloudMap) {
+        let localMap = {};
+        try { localMap = JSON.parse(localStorage.getItem(EX_LOCAL_KEY) || "{}"); } catch (_) {}
+        exerciseProgress = { ...localMap, ...(cloudMap || {}) };
+        try { localStorage.setItem(EX_LOCAL_KEY, JSON.stringify(exerciseProgress)); } catch (_) {}
+      }
+
+      async function syncFromCloud(silent = false) {
+        if (!liveApiUrl) return;
+        const badge = document.getElementById("syncBadge");
+        const icon = document.getElementById("syncIcon");
+        icon.classList.add("spinning");
+        badge.textContent = "↻ 正在同步 Google Sheets…";
+        try {
+          const res = await apiCall("read");
+          if (res.data) {
+            DATA = { ...res.data, apiUrl: liveApiUrl };
+            mergeExerciseProgress(DATA.exerciseProgress);
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify(DATA)); } catch (_) {}
+            renderAll();
+            badge.className = "pill pill-live tnum";
+            badge.textContent = `☁️ 实时已同步 · ${DATA.syncedAt}`;
+            if (!silent) showToast("✅ 已从 Google Sheets 拉取最新数据");
+          }
+        } catch (err) {
+          badge.className = "pill pill-glass tnum";
+          badge.textContent = `📦 离线缓存 · ${DATA.syncedAt}`;
+          if (!silent) showToast("⚠️ 无法连接 Google 接口，当前展示缓存数据");
+        } finally {
+          icon.classList.remove("spinning");
+        }
+      }
 
       async function tryUnlock(password, saveToLocal) {
         const enc = window.FITNESS_ENCRYPTED;
-        if (!enc) {
-          lockErr.textContent = "未找到加密数据文件 data.enc.js";
-          return false;
-        }
+        if (!enc) { lockErr.textContent = "未找到加密数据文件"; return false; }
         unlockBtn.disabled = true;
         unlockBtn.textContent = "解密中…";
         lockErr.textContent = "";
         try {
-          const data = await decryptPayload(enc, password);
+          const decrypted = await decryptPayload(enc, password);
+          currentPassword = password;
+          liveApiUrl = decrypted.apiUrl || "";
           if (saveToLocal) {
-            try { localStorage.setItem(STORAGE_KEY, password); } catch (_) {}
+            try { localStorage.setItem(PASS_KEY, password); } catch (_) {}
           } else {
-            try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+            try { localStorage.removeItem(PASS_KEY); } catch (_) {}
           }
+
+          // Hydrate instantly from cache if newer, else encrypted snapshot
+          DATA = decrypted;
+          try {
+            const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+            if (cached && cached.bodyRecords && cached.syncedAt >= decrypted.syncedAt) {
+              DATA = { ...cached, apiUrl: liveApiUrl };
+            }
+          } catch (_) {}
+          mergeExerciseProgress(DATA.exerciseProgress);
+
           lockScreen.classList.add("hidden");
           appRoot.classList.remove("locked");
-          if (!rendered) {
-            rendered = true;
-            renderDashboard(data);
-          }
+          mobileFab.style.display = "";
+          renderAll();
+          syncFromCloud(true);
           return true;
         } catch (err) {
           lockErr.textContent = "密码不正确，请重试";
@@ -1212,61 +992,26 @@
       lockForm.addEventListener("submit", async e => {
         e.preventDefault();
         const pwd = passInput.value.trim();
-        if (!pwd) return;
-        await tryUnlock(pwd, rememberPass.checked);
+        if (pwd) await tryUnlock(pwd, rememberPass.checked);
       });
 
       document.getElementById("lockNowBtn").addEventListener("click", () => {
-        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        try { localStorage.removeItem(PASS_KEY); } catch (_) {}
         location.reload();
       });
 
-      // Auto-unlock if saved on this device
-      (async () => {
-        let saved = null;
-        try { saved = localStorage.getItem(STORAGE_KEY); } catch (_) {}
-        if (saved) {
-          const ok = await tryUnlock(saved, true);
-          if (!ok) {
-            try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
-            lockErr.textContent = "密码已变更，请重新输入新密码";
-          }
-        } else {
-          passInput.focus();
-        }
-      })();
+      document.getElementById("syncNowBtn").addEventListener("click", () => syncFromCloud(false));
 
-      function renderDashboard(DATA) {
-      const records = DATA.bodyRecords || [];
-      const workouts = DATA.workouts || [];
-      const goals = DATA.profile.goals;
-      const latest = records[records.length - 1];
-      const first = records[0];
-      const regStart = records.find(r => r.date >= DATA.profile.regularStartDate) || first;
-
-      document.getElementById("heroSub").textContent =
-        `${DATA.profile.heightCm} cm · 第一阶段破百（≤${goals.weightPhase1} 斤 / ${goals.bodyFatPhase1}% 体脂）· 理想目标 ${goals.weightIdeal} 斤 / ${goals.bodyFatIdeal}% 体脂`;
-      document.getElementById("heroGapTitle").textContent = `距 ${goals.weightPhase1} 斤目标还差`;
-
-      // Helpers
+      /* ---- Helpers ---- */
       const fmt1 = v => (v == null ? "—" : Number(v).toFixed(1));
       const fmtDelta = (v, unit = "", invertGood = true) => {
         if (v == null || Number.isNaN(v)) return { text: "—", cls: "delta-flat" };
         const sign = v > 0 ? "+" : "";
-        const text = `${sign}${v.toFixed(1)}${unit}`;
         if (Math.abs(v) < 0.05) return { text: `0.0${unit}`, cls: "delta-flat" };
         const good = invertGood ? v < 0 : v > 0;
-        return { text, cls: good ? "delta-down" : "delta-up" };
+        return { text: `${sign}${v.toFixed(1)}${unit}`, cls: good ? "delta-down" : "delta-up" };
       };
-
-      const lastNonNull = key => {
-        for (let i = records.length - 1; i >= 0; i--) {
-          if (records[i][key] != null) return { val: records[i][key], date: records[i].date };
-        }
-        return { val: null, date: null };
-      };
-
-      const getISOWeek = (dateObj) => {
+      const getISOWeek = dateObj => {
         const d = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()));
         const dayNum = d.getUTCDay() || 7;
         d.setUTCDate(d.getUTCDate() + 4 - dayNum);
@@ -1275,149 +1020,214 @@
         return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, "0")}`;
       };
 
-      // 1. HERO
-      document.getElementById("syncBadge").textContent = `已同步 Google Sheets · ${DATA.syncedAt}`;
-      document.getElementById("sheetLink").href = DATA.spreadsheetUrl;
+      /* ---- MAIN RENDER ---- */
+      function renderAll() {
+        if (!DATA) return;
+        const records = DATA.bodyRecords || [];
+        const workouts = DATA.workouts || [];
+        const goals = DATA.profile.goals;
+        const latest = records[records.length - 1] || {};
+        const first = records[0] || latest;
+        const regStart = records.find(r => r.date >= DATA.profile.regularStartDate) || first;
 
-      const minWeightRec = records.reduce((a, b) => (b.weight != null && (a == null || b.weight < a.weight) ? b : a), null);
-      const minFatRec = records.reduce((a, b) => (b.bodyFat != null && (a == null || b.bodyFat < a.bodyFat) ? b : a), null);
+        const lastNonNull = key => {
+          for (let i = records.length - 1; i >= 0; i--) {
+            if (records[i][key] != null) return { val: records[i][key], date: records[i].date };
+          }
+          return { val: null, date: null };
+        };
 
-      const totalToLose = Math.max(0.1, first.weight - goals.weightPhase1);
-      const lostSoFar = Math.max(0, first.weight - latest.weight);
-      const pct = Math.min(100, Math.max(0, (lostSoFar / totalToLose) * 100));
-      const circumference = 2 * Math.PI * 39;
+        // 1. HERO
+        document.getElementById("sheetLink").href = DATA.spreadsheetUrl || "#";
+        document.getElementById("heroSub").textContent =
+          `${DATA.profile.heightCm} cm · 第一阶段（≤${goals.weightPhase1} 斤 / ${goals.bodyFatPhase1}% 体脂）· 理想目标 ${goals.weightIdeal} 斤 / ${goals.bodyFatIdeal}% 体脂`;
+        document.getElementById("heroGapTitle").textContent = `距 ${goals.weightPhase1} 斤目标还差`;
 
-      document.getElementById("heroRingPct").textContent = `${pct.toFixed(0)}%`;
-      requestAnimationFrame(() => {
-        document.getElementById("heroRingArc").style.strokeDashoffset = (circumference * (1 - pct / 100)).toFixed(2);
-      });
-      const gapWeight = Math.max(0, latest.weight - goals.weightPhase1);
-      document.getElementById("heroGap").innerHTML = gapWeight <= 0
-        ? `已破百 🎉`
-        : `${gapWeight.toFixed(1)} <span>斤</span>`;
-      document.getElementById("heroBestLow").textContent = `历史新低：${fmt1(minWeightRec.weight)} 斤 (${minWeightRec.date.slice(5)})`;
+        const minWeightRec = records.reduce((a, b) => (b.weight != null && (a == null || b.weight < a.weight) ? b : a), null) || latest;
+        const minFatRec = records.reduce((a, b) => (b.bodyFat != null && (a == null || b.bodyFat < a.bodyFat) ? b : a), null) || latest;
 
-      // Copy template helper
-      const copyTemplate = (btn) => {
-        const today = new Date().toISOString().slice(0, 10);
-        const tpl = `帮我打卡（${today}）：体重 斤，体脂 %，肌肉 斤；今天完成了【下肢力量/上肢力量/网球】 小时，体感【适中/酸爽】，饮食【✅ 达标】。`;
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(tpl).then(() => {
-            const orig = btn.textContent;
-            btn.textContent = "已复制 ✓";
-            setTimeout(() => (btn.textContent = orig), 1600);
+        const totalToLose = Math.max(0.1, (first.weight || 109) - goals.weightPhase1);
+        const lostSoFar = Math.max(0, (first.weight || 109) - (latest.weight || 105));
+        const pct = Math.min(100, Math.max(0, (lostSoFar / totalToLose) * 100));
+        const circ = 2 * Math.PI * 39;
+
+        document.getElementById("heroRingPct").textContent = `${pct.toFixed(0)}%`;
+        requestAnimationFrame(() => {
+          document.getElementById("heroRingArc").style.strokeDashoffset = (circ * (1 - pct / 100)).toFixed(2);
+        });
+        const gapWeight = Math.max(0, (latest.weight || 0) - goals.weightPhase1);
+        document.getElementById("heroGap").innerHTML = gapWeight <= 0 ? `已达标 🎉` : `${gapWeight.toFixed(1)} <span>斤</span>`;
+        document.getElementById("heroBestLow").textContent = `历史新低：${fmt1(minWeightRec.weight)} 斤 (${(minWeightRec.date || "").slice(5)})`;
+
+        // 2. KPI CARDS
+        const wDeltaReg = (latest.weight || 0) - (regStart.weight || 0);
+        const bfDeltaReg = (latest.bodyFat || 0) - (regStart.bodyFat || 0);
+        const fatDeltaStart = (latest.fatMass || 0) - (first.fatMass || 0);
+        const fatDeltaReg = (latest.fatMass || 0) - (regStart.fatMass || 0);
+        const muscleSafe = (latest.muscle || 0) >= goals.muscleFloor;
+
+        const bfPctProg = Math.min(100, Math.max(0, (((first.bodyFat || 33.8) - (latest.bodyFat || 32)) / Math.max(0.1, (first.bodyFat || 33.8) - goals.bodyFatPhase1)) * 100));
+        const fatPctProg = Math.min(100, Math.max(0, (((first.fatMass || 36.9) - (latest.fatMass || 33)) / Math.max(0.1, (first.fatMass || 36.9) - goals.fatMassPhase1)) * 100));
+
+        const kpis = [
+          { label: "最新体重", tag: `较 8-2 ${wDeltaReg > 0 ? "+" : ""}${wDeltaReg.toFixed(1)} 斤`, tagCls: wDeltaReg <= 0 ? "tag-good" : "tag-coral", val: fmt1(latest.weight), unit: "斤", barPct: pct, barColor: "var(--blue)", footL: `目标 ≤${goals.weightPhase1} 斤`, footR: `BMI ${fmt1(latest.bmi)}` },
+          { label: "最新体脂率", tag: `较 8-2 ${bfDeltaReg > 0 ? "+" : ""}${bfDeltaReg.toFixed(1)}%`, tagCls: bfDeltaReg <= 0 ? "tag-good" : "tag-coral", val: fmt1(latest.bodyFat), unit: "%", barPct: bfPctProg, barColor: "var(--coral)", footL: `目标 ${goals.bodyFatPhase1}% / ${goals.bodyFatIdeal}%`, footR: `最佳 ${fmt1(minFatRec.bodyFat)}%` },
+          { label: "纯脂肪重量", tag: `8月至今 ${fatDeltaReg > 0 ? "+" : ""}${fatDeltaReg.toFixed(1)} 斤`, tagCls: fatDeltaReg <= 0 ? "tag-good" : "tag-coral", val: fmt1(latest.fatMass), unit: "斤", barPct: fatPctProg, barColor: "#EA580C", footL: `较起点 ${fatDeltaStart > 0 ? "+" : ""}${fatDeltaStart.toFixed(1)} 斤`, footR: `目标 ≤${goals.fatMassPhase1} 斤` },
+          { label: "肌肉量 · 保肌监测", tag: muscleSafe ? "✅ 肌肉稳固" : "⚠️ 低于保肌线", tagCls: muscleSafe ? "tag-good" : "tag-warn", val: fmt1(latest.muscle), unit: "斤", barPct: Math.min(100, ((latest.muscle || 0) / 70) * 100), barColor: "var(--emerald)", footL: `保肌线 ≥${goals.muscleFloor}`, footR: `去脂 ${fmt1(latest.leanMass)} 斤` }
+        ];
+        document.getElementById("kpiGrid").innerHTML = kpis.map(k => `
+          <div class="card kpi-card">
+            <div>
+              <div class="kpi-head"><span class="kpi-label">${k.label}</span><span class="tag ${k.tagCls} tnum">${k.tag}</span></div>
+              <div class="kpi-val tnum">${k.val}<small>${k.unit}</small></div>
+              <div class="kpi-bar"><div class="kpi-bar-fill" style="width:${k.barPct.toFixed(1)}%; background:${k.barColor};"></div></div>
+            </div>
+            <div class="kpi-foot tnum"><span>${k.footL}</span><span>${k.footR}</span></div>
+          </div>
+        `).join("");
+
+        // 3. CHART
+        renderChart();
+
+        // 4. WEEKLY PLAN
+        renderPlan();
+
+        // 5. WEEKLY 4-SESSION TRACKER
+        const currentWeek = getISOWeek(new Date());
+        document.getElementById("weekLabel").textContent = currentWeek;
+        const thisWeekWorkouts = workouts.filter(w => (w.week || getISOWeek(new Date(w.date))) === currentWeek);
+        const lowerCnt = thisWeekWorkouts.filter(w => w.type === "下肢力量").length;
+        const upperCnt = thisWeekWorkouts.filter(w => w.type === "上肢力量").length;
+        const tennisList = thisWeekWorkouts.filter(w => w.type === "网球");
+        const tennisCnt = tennisList.length;
+        const tennisHours = tennisList.reduce((s, w) => s + (w.hours || 0), 0);
+
+        const slots = [
+          { icon: "🦵", name: "下肢力量", type: "下肢力量", defH: 1, done: lowerCnt >= 1, status: lowerCnt >= 1 ? "已完成 ✓" : "点击打卡" },
+          { icon: "💪", name: "上肢力量", type: "上肢力量", defH: 1, done: upperCnt >= 1, status: upperCnt >= 1 ? "已完成 ✓" : "点击打卡" },
+          { icon: "🎾", name: "网球 #1", type: "网球", defH: 1, done: tennisCnt >= 1, status: tennisCnt >= 1 ? "已完成 ✓" : "点击打卡" },
+          { icon: "🎾", name: "网球 #2", type: "网球", defH: 2, done: tennisCnt >= 2, status: tennisCnt >= 2 ? "已完成 ✓" : "点击打卡" },
+        ];
+        document.getElementById("slotsGrid").innerHTML = slots.map((s, idx) => `
+          <div class="slot-box ${s.done ? "done" : ""}" data-slot="${idx}">
+            <div class="slot-icon">${s.icon}</div>
+            <div class="slot-name">${s.name}</div>
+            <div class="slot-status">${s.status}</div>
+          </div>
+        `).join("");
+        document.querySelectorAll("#slotsGrid .slot-box").forEach(el => {
+          el.addEventListener("click", () => {
+            const s = slots[Number(el.dataset.slot)];
+            openWorkoutModal({ type: s.type, hours: s.defH });
           });
-        }
-      };
-      document.getElementById("copyLogHero").addEventListener("click", e => copyTemplate(e.currentTarget));
-      document.getElementById("copyLogBtn").addEventListener("click", e => copyTemplate(e.currentTarget));
+        });
 
-      // 2. KPI CARDS
-      const wDeltaReg = latest.weight - regStart.weight;
-      const bfDeltaReg = latest.bodyFat - regStart.bodyFat;
-      const fatDeltaStart = latest.fatMass - first.fatMass;
-      const fatDeltaReg = latest.fatMass - regStart.fatMass;
-      const muscleSafe = latest.muscle >= goals.muscleFloor;
+        const tGoal = goals.weeklyTennisHours || 3.5;
+        document.getElementById("tennisTargetLabel").textContent = `本周网球累计时长（目标 ${tGoal} h）`;
+        document.getElementById("tennisHoursText").textContent = `${tennisHours.toFixed(1)} / ${tGoal} h`;
+        document.getElementById("tennisHoursFill").style.width = `${Math.min(100, (tennisHours / Math.max(0.5, tGoal)) * 100)}%`;
 
-      const bfPctProg = Math.min(100, Math.max(0, ((first.bodyFat - latest.bodyFat) / (first.bodyFat - goals.bodyFatPhase1)) * 100));
-      const fatPctProg = Math.min(100, Math.max(0, ((first.fatMass - latest.fatMass) / (first.fatMass - goals.fatMassPhase1)) * 100));
+        // Nutrition
+        renderNutri();
 
-      const kpis = [
-        {
-          label: "最新体重",
-          tag: `较 8-2 ${wDeltaReg > 0 ? "+" : ""}${wDeltaReg.toFixed(1)} 斤`,
-          tagCls: wDeltaReg <= 0 ? "tag-good" : "tag-coral",
-          val: fmt1(latest.weight),
-          unit: "斤",
-          barPct: pct,
-          barColor: "var(--blue)",
-          footL: `目标 ≤${goals.weightPhase1} 斤`,
-          footR: `BMI ${fmt1(latest.bmi)}`
-        },
-        {
-          label: "最新体脂率",
-          tag: `较 8-2 ${bfDeltaReg > 0 ? "+" : ""}${bfDeltaReg.toFixed(1)}%`,
-          tagCls: bfDeltaReg <= 0 ? "tag-good" : "tag-coral",
-          val: fmt1(latest.bodyFat),
-          unit: "%",
-          barPct: bfPctProg,
-          barColor: "var(--coral)",
-          footL: `目标 ${goals.bodyFatPhase1}% / ${goals.bodyFatIdeal}%`,
-          footR: `最佳 ${fmt1(minFatRec.bodyFat)}%`
-        },
-        {
-          label: "纯脂肪重量",
-          tag: `8月至今 ${fatDeltaReg > 0 ? "+" : ""}${fatDeltaReg.toFixed(1)} 斤`,
-          tagCls: fatDeltaReg <= 0 ? "tag-good" : "tag-coral",
-          val: fmt1(latest.fatMass),
-          unit: "斤",
-          barPct: fatPctProg,
-          barColor: "#EA580C",
-          footL: `较起点 -${Math.abs(fatDeltaStart).toFixed(1)} 斤`,
-          footR: `目标 ≤${goals.fatMassPhase1} 斤`
-        },
-        {
-          label: "肌肉量 · 保肌监测",
-          tag: muscleSafe ? "✅ 肌肉稳固" : "⚠️ 低于保肌线",
-          tagCls: muscleSafe ? "tag-good" : "tag-warn",
-          val: fmt1(latest.muscle),
-          unit: "斤",
-          barPct: Math.min(100, (latest.muscle / 70) * 100),
-          barColor: "var(--emerald)",
-          footL: `保肌线 ≥${goals.muscleFloor}`,
-          footR: `去脂 ${fmt1(latest.leanMass)} 斤`
-        }
-      ];
-
-      document.getElementById("kpiGrid").innerHTML = kpis.map(k => `
-        <div class="card kpi-card">
-          <div>
-            <div class="kpi-head">
-              <span class="kpi-label">${k.label}</span>
-              <span class="tag ${k.tagCls} tnum">${k.tag}</span>
+        // Recent workouts list
+        const wListEl = document.getElementById("workoutList");
+        if (workouts.length === 0) {
+          wListEl.innerHTML = `<div class="empty-state">本周还没有运动打卡记录，点击上方格子或「＋ 记一次运动」即可直接记录 ✨</div>`;
+        } else {
+          wListEl.innerHTML = workouts.slice(0, 6).map(w => `
+            <div class="workout-item">
+              <div>
+                <strong>${w.type || "运动"}</strong>
+                <span style="color:var(--ink-muted); margin-left:6px;" class="tnum">${w.date}</span>
+                ${w.intensity ? `<span class="tag tag-forest" style="margin-left:5px;">${w.intensity}</span>` : ""}
+                ${w.note ? `<div style="font-size:11.5px;color:var(--ink-secondary);margin-top:2px;">${w.note}</div>` : ""}
+              </div>
+              <div style="text-align:right; flex-shrink:0;">
+                <span class="tag tag-forest tnum">${w.hours != null ? w.hours + " h" : "—"}</span>
+                ${w.diet ? `<div style="font-size:11px;margin-top:3px;color:var(--ink-secondary);">${w.diet}</div>` : ""}
+              </div>
             </div>
-            <div class="kpi-val tnum">${k.val}<small>${k.unit}</small></div>
-            <div class="kpi-bar">
-              <div class="kpi-bar-fill" style="width:${k.barPct.toFixed(1)}%; background:${k.barColor};"></div>
-            </div>
-          </div>
-          <div class="kpi-foot tnum">
-            <span>${k.footL}</span>
-            <span>${k.footR}</span>
-          </div>
-        </div>
-      `).join("");
-
-      // 3. INTERACTIVE SVG CHART
-      const METRIC_CFG = {
-        weight:  { label: "体重", unit: "斤", color: "#2361EB", target: goals.weightPhase1, targetLabel: "破百目标 100.0 斤", minPad: 1.5, maxPad: 1.5, floor: 96 },
-        bodyFat: { label: "体脂率", unit: "%", color: "#D95D39", target: goals.bodyFatPhase1, targetLabel: "阶段一目标 29.0%", minPad: 0.6, maxPad: 0.6, floor: 27 },
-        fatMass: { label: "纯脂肪", unit: "斤", color: "#EA580C", target: goals.fatMassPhase1, targetLabel: "阶段一目标 29.0 斤", minPad: 1.0, maxPad: 1.0, floor: 27 },
-        muscle:  { label: "肌肉量", unit: "斤", color: "#14915A", target: goals.muscleFloor, targetLabel: "保肌警戒线 67.0 斤", minPad: 0.8, maxPad: 0.8, floor: 65 },
-        waist:   { label: "腰围", unit: "cm", color: "#1C4B39", target: goals.waistPhase1, targetLabel: "阶段一目标 69.0 cm", minPad: 1.2, maxPad: 1.2, floor: 67 }
-      };
-
-      let activeMetric = "weight";
-      let activeRange = "regular";
-
-      function getFilteredData() {
-        let arr = records.filter(r => r[activeMetric] != null);
-        if (activeRange === "regular") {
-          arr = arr.filter(r => r.date >= DATA.profile.regularStartDate);
-        } else if (activeRange === "recent60") {
-          const latestTs = new Date(latest.date).getTime();
-          arr = arr.filter(r => (latestTs - new Date(r.date).getTime()) <= 65 * 86400000);
+          `).join("");
         }
-        return arr;
+
+        // 6. MEASUREMENTS & MILESTONES
+        const latestWaist = lastNonNull("waist");
+        const nudgeEl = document.getElementById("measureNudge");
+        if (latestWaist.date) {
+          const daysAgo = Math.round((new Date() - new Date(latestWaist.date)) / 86400000);
+          nudgeEl.innerHTML = daysAgo >= 21
+            ? `<div class="nudge-banner">⏰ 距离上次量腰围（${latestWaist.date}）已过去 <strong>${daysAgo} 天</strong>，点右上角「＋ 补测围度」随时录入！</div>`
+            : "";
+        } else { nudgeEl.innerHTML = ""; }
+
+        const measureSpecs = [
+          { key: "waist", name: "腰围", unit: "cm", base: regStart.waist },
+          { key: "hip", name: "臀围", unit: "cm", base: regStart.hip },
+          { key: "thigh", name: "大腿围", unit: "cm", base: regStart.thigh },
+          { key: "arm", name: "大臂围", unit: "cm", base: regStart.arm },
+        ];
+        document.getElementById("measureList").innerHTML = measureSpecs.map(m => {
+          const cur = lastNonNull(m.key);
+          const diff = (cur.val != null && m.base != null) ? (cur.val - m.base) : null;
+          const d = fmtDelta(diff, " cm", true);
+          return `
+            <div class="measure-item">
+              <div class="m-top"><span>${m.name}</span><span class="tnum ${d.cls}">${d.text}</span></div>
+              <div class="m-val tnum">${fmt1(cur.val)} <small>${m.unit}</small></div>
+              <div class="m-sub tnum">最近测量：${cur.date || "暂无"}</div>
+            </div>
+          `;
+        }).join("");
+
+        const milestones = [
+          { date: first.date, text: `记录起点：体重 ${fmt1(first.weight)} 斤 · 体脂 ${fmt1(first.bodyFat)}% · 纯脂肪 ${fmt1(first.fatMass)} 斤` },
+          { date: minFatRec.date, text: `历史最佳体脂率：${fmt1(minFatRec.bodyFat)}%（纯脂肪 ${fmt1(minFatRec.fatMass)} 斤）` },
+          { date: regStart.date, text: `开始规律健身：体重 ${fmt1(regStart.weight)} 斤 · 腰围 ${fmt1(regStart.waist)} cm` },
+          { date: minWeightRec.date, text: `阶段体重最低：${fmt1(minWeightRec.weight)} 斤（纯脂肪 ${fmt1(minWeightRec.fatMass)} 斤）` },
+          { date: "下一站目标", text: `稳稳破百 ≤ ${goals.weightPhase1} 斤 · 体脂进 ${goals.bodyFatPhase1}% · 守住 ${goals.muscleFloor} 斤保肌线`, isGoal: true },
+        ];
+        document.getElementById("milestoneTimeline").innerHTML = milestones.map(m => `
+          <div class="tl-item"><div class="tl-dot ${m.isGoal ? "goal" : ""}"></div><div class="tl-date tnum">${m.date || ""}</div><div class="tl-text">${m.text}</div></div>
+        `).join("");
+
+        // 7. HISTORY TABLE
+        renderTable();
+      }
+
+      function renderNutri() {
+        if (!DATA) return;
+        const n = DATA.profile.nutrition;
+        const d = n[activeNutriDay] || n.tennisDay;
+        document.getElementById("proteinGoal").textContent = n.protein;
+        document.getElementById("nutriKcal").textContent = `${d.kcal} kcal`;
+        document.getElementById("nutriTag").textContent = d.tag;
+        document.getElementById("nutriTip").textContent = d.tip;
       }
 
       function renderChart() {
+        if (!DATA) return;
+        const records = DATA.bodyRecords || [];
+        const goals = DATA.profile.goals;
+        const latest = records[records.length - 1] || {};
+        const METRIC_CFG = {
+          weight:  { label: "体重", unit: "斤", color: "#2361EB", target: goals.weightPhase1, targetLabel: `阶段目标 ${goals.weightPhase1} 斤`, minPad: 1.5, maxPad: 1.5 },
+          bodyFat: { label: "体脂率", unit: "%", color: "#D95D39", target: goals.bodyFatPhase1, targetLabel: `阶段目标 ${goals.bodyFatPhase1}%`, minPad: 0.6, maxPad: 0.6 },
+          fatMass: { label: "纯脂肪", unit: "斤", color: "#EA580C", target: goals.fatMassPhase1, targetLabel: `阶段目标 ${goals.fatMassPhase1} 斤`, minPad: 1.0, maxPad: 1.0 },
+          muscle:  { label: "肌肉量", unit: "斤", color: "#14915A", target: goals.muscleFloor, targetLabel: `保肌警戒线 ${goals.muscleFloor} 斤`, minPad: 0.8, maxPad: 0.8 },
+          waist:   { label: "腰围", unit: "cm", color: "#1C4B39", target: goals.waistPhase1, targetLabel: `阶段目标 ${goals.waistPhase1} cm`, minPad: 1.2, maxPad: 1.2 }
+        };
+        const cfg = METRIC_CFG[activeMetric];
+        let pts = records.filter(r => r[activeMetric] != null);
+        if (activeRange === "regular") pts = pts.filter(r => r.date >= DATA.profile.regularStartDate);
+        else if (activeRange === "recent60" && latest.date) {
+          const lt = new Date(latest.date).getTime();
+          pts = pts.filter(r => (lt - new Date(r.date).getTime()) <= 65 * 86400000);
+        }
+
         const svg = document.getElementById("trendSvg");
         const stage = document.getElementById("chartStage");
         const tooltip = document.getElementById("chartTooltip");
-        const cfg = METRIC_CFG[activeMetric];
-        const pts = getFilteredData();
-
         const W = Math.max(320, stage.clientWidth);
         const H = stage.clientHeight;
         const pad = { top: 22, right: 24, bottom: 34, left: 48 };
@@ -1437,60 +1247,43 @@
         const times = pts.map(p => new Date(p.date).getTime());
         const tMin = times[0];
         const tMax = times[times.length - 1] === tMin ? tMin + 86400000 : times[times.length - 1];
-
         const xOf = t => pad.left + ((t - tMin) / (tMax - tMin)) * plotW;
         const yOf = v => pad.top + (1 - (v - yMin) / (yMax - yMin)) * plotH;
 
-        // Grid ticks
-        const yTicks = 5;
         let gridHtml = "";
-        for (let i = 0; i <= yTicks; i++) {
-          const val = yMin + ((yMax - yMin) * i) / yTicks;
+        for (let i = 0; i <= 5; i++) {
+          const val = yMin + ((yMax - yMin) * i) / 5;
           const y = yOf(val);
-          gridHtml += `
-            <line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#EDF1EE" stroke-width="1" />
-            <text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" fill="#82928B" font-size="11" class="tnum">${val.toFixed(1)}</text>
-          `;
+          gridHtml += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#EDF1EE" stroke-width="1" />
+            <text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" fill="#82928B" font-size="11" class="tnum">${val.toFixed(1)}</text>`;
         }
-
-        // X ticks (evenly spaced across time range to prevent date label overlaps)
         const xTickCount = Math.min(pts.length, W < 520 ? 4 : 6);
         let xAxisHtml = "";
         for (let i = 0; i < xTickCount; i++) {
           const frac = xTickCount === 1 ? 0 : i / (xTickCount - 1);
           const tVal = tMin + (tMax - tMin) * frac;
-          const x = xOf(tVal);
           const dObj = new Date(tVal);
           const lbl = `${String(dObj.getFullYear()).slice(2)}-${String(dObj.getMonth() + 1).padStart(2, "0")}-${String(dObj.getDate()).padStart(2, "0")}`;
-          xAxisHtml += `<text x="${x}" y="${H - 10}" text-anchor="middle" fill="#82928B" font-size="11" class="tnum">${lbl}</text>`;
+          xAxisHtml += `<text x="${xOf(tVal)}" y="${H - 10}" text-anchor="middle" fill="#82928B" font-size="11" class="tnum">${lbl}</text>`;
         }
-
-        // Target reference line
         const yTarget = yOf(cfg.target);
         const targetHtml = `
-          <line x1="${pad.left}" y1="${yTarget}" x2="${W - pad.right}" y2="${yTarget}"
-                stroke="#1C4B39" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.65" />
+          <line x1="${pad.left}" y1="${yTarget}" x2="${W - pad.right}" y2="${yTarget}" stroke="#1C4B39" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.65" />
           <rect x="${W - pad.right - 122}" y="${yTarget - 20}" width="122" height="18" rx="9" fill="#E7F2EC" />
-          <text x="${W - pad.right - 61}" y="${yTarget - 7}" text-anchor="middle" fill="#1C4B39" font-size="10.5" font-weight="600">${cfg.targetLabel}</text>
-        `;
+          <text x="${W - pad.right - 61}" y="${yTarget - 7}" text-anchor="middle" fill="#1C4B39" font-size="10.5" font-weight="600">${cfg.targetLabel}</text>`;
 
-        // Regular fitness start vertical line if in 'all' mode
         let milestoneHtml = "";
         const regTs = new Date(DATA.profile.regularStartDate).getTime();
         if (activeRange === "all" && regTs > tMin && regTs < tMax) {
           const rx = xOf(regTs);
-          milestoneHtml = `
-            <line x1="${rx}" y1="${pad.top}" x2="${rx}" y2="${H - pad.bottom}" stroke="#88A611" stroke-width="1.4" stroke-dasharray="4 4" />
+          milestoneHtml = `<line x1="${rx}" y1="${pad.top}" x2="${rx}" y2="${H - pad.bottom}" stroke="#88A611" stroke-width="1.4" stroke-dasharray="4 4" />
             <rect x="${rx - 44}" y="${pad.top}" width="88" height="18" rx="9" fill="#F2F8D9" />
-            <text x="${rx}" y="${pad.top + 12}" text-anchor="middle" fill="#5A7007" font-size="10" font-weight="600">8-2 规律健身</text>
-          `;
+            <text x="${rx}" y="${pad.top + 12}" text-anchor="middle" fill="#5A7007" font-size="10" font-weight="600">8-2 规律健身</text>`;
         }
 
-        // Line & Area path
         const coords = pts.map((p, i) => ({ x: xOf(times[i]), y: yOf(p[activeMetric]), rec: p, prev: i > 0 ? pts[i - 1] : null }));
         const lineD = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
         const areaD = `${lineD} L${coords[coords.length - 1].x.toFixed(1)},${(H - pad.bottom).toFixed(1)} L${coords[0].x.toFixed(1)},${(H - pad.bottom).toFixed(1)} Z`;
-
         const dotsHtml = coords.map((c, i) => {
           const isLast = i === coords.length - 1;
           const r = isLast ? 5.5 : (coords.length > 25 ? 3 : 4);
@@ -1499,56 +1292,36 @@
 
         svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
         svg.innerHTML = `
-          <defs>
-            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="${cfg.color}" stop-opacity="0.18" />
-              <stop offset="100%" stop-color="${cfg.color}" stop-opacity="0.01" />
-            </linearGradient>
-          </defs>
-          ${gridHtml}
-          ${xAxisHtml}
-          ${milestoneHtml}
-          ${targetHtml}
+          <defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${cfg.color}" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="${cfg.color}" stop-opacity="0.01" />
+          </linearGradient></defs>
+          ${gridHtml}${xAxisHtml}${milestoneHtml}${targetHtml}
           <path d="${areaD}" fill="url(#areaGrad)" />
           <path d="${lineD}" fill="none" stroke="${cfg.color}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
           <line id="hoverLine" x1="0" y1="${pad.top}" x2="0" y2="${H - pad.bottom}" stroke="#1C4B39" stroke-width="1" stroke-dasharray="3 3" opacity="0" />
           ${dotsHtml}
           <circle id="hoverDot" cx="0" cy="0" r="6.5" fill="${cfg.color}" stroke="#FFFFFF" stroke-width="2.5" opacity="0" />
-          <rect id="hitArea" x="${pad.left}" y="${pad.top}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:crosshair;" />
-        `;
+          <rect id="hitArea" x="${pad.left}" y="${pad.top}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:crosshair;" />`;
 
-        // Legend
         document.getElementById("chartLegend").innerHTML = `
           <span class="legend-item"><span class="legend-dot" style="background:${cfg.color}"></span>${cfg.label}趋势（共 ${pts.length} 条记录）</span>
           <span class="legend-item"><span class="legend-dash" style="border-color:#1C4B39"></span>${cfg.targetLabel}</span>
-          ${activeRange === "all" ? '<span class="legend-item"><span class="legend-dash" style="border-color:#88A611"></span>2026-08-02 开始规律健身</span>' : ''}
-        `;
+          ${activeRange === "all" ? '<span class="legend-item"><span class="legend-dash" style="border-color:#88A611"></span>2026-08-02 开始规律健身</span>' : ''}`;
 
-        // Interactive hover
         const hit = document.getElementById("hitArea");
         const hoverLine = document.getElementById("hoverLine");
         const hoverDot = document.getElementById("hoverDot");
-
-        const showAt = (clientX) => {
+        const showAt = clientX => {
           const rect = svg.getBoundingClientRect();
           const mx = clientX - rect.left;
-          let nearest = coords[0];
-          let minD = Infinity;
-          for (const c of coords) {
-            const d = Math.abs(c.x - mx);
-            if (d < minD) { minD = d; nearest = c; }
-          }
-          hoverLine.setAttribute("x1", nearest.x);
-          hoverLine.setAttribute("x2", nearest.x);
-          hoverLine.setAttribute("opacity", "0.45");
-          hoverDot.setAttribute("cx", nearest.x);
-          hoverDot.setAttribute("cy", nearest.y);
-          hoverDot.setAttribute("opacity", "1");
-
+          let nearest = coords[0], minD = Infinity;
+          for (const c of coords) { const d = Math.abs(c.x - mx); if (d < minD) { minD = d; nearest = c; } }
+          hoverLine.setAttribute("x1", nearest.x); hoverLine.setAttribute("x2", nearest.x); hoverLine.setAttribute("opacity", "0.45");
+          hoverDot.setAttribute("cx", nearest.x); hoverDot.setAttribute("cy", nearest.y); hoverDot.setAttribute("opacity", "1");
           const r = nearest.rec;
           const delta = nearest.prev ? (r[activeMetric] - nearest.prev[activeMetric]) : null;
           const deltaStr = delta == null ? "" : ` (${delta > 0 ? "+" : ""}${delta.toFixed(1)}${cfg.unit})`;
-
           tooltip.innerHTML = `
             <div class="tt-date tnum">${r.date}</div>
             <div class="tt-row"><span>${cfg.label}</span><strong class="tnum">${fmt1(r[activeMetric])} ${cfg.unit}${deltaStr}</strong></div>
@@ -1556,305 +1329,186 @@
             ${r.bodyFat != null && activeMetric !== "bodyFat" ? `<div class="tt-row"><span>体脂率</span><span class="tnum">${fmt1(r.bodyFat)}%</span></div>` : ""}
             ${r.fatMass != null && activeMetric !== "fatMass" ? `<div class="tt-row"><span>纯脂肪</span><span class="tnum">${fmt1(r.fatMass)} 斤</span></div>` : ""}
             ${r.muscle != null && activeMetric !== "muscle" ? `<div class="tt-row"><span>肌肉量</span><span class="tnum">${fmt1(r.muscle)} 斤</span></div>` : ""}
-            ${r.note ? `<div class="tt-note">📝 ${r.note}</div>` : ""}
-          `;
-          const tx = Math.min(Math.max(nearest.x, 96), W - 96);
-          const ty = Math.max(nearest.y - 12, 84);
-          tooltip.style.left = `${tx}px`;
-          tooltip.style.top = `${ty}px`;
+            ${r.note ? `<div class="tt-note">📝 ${r.note}</div>` : ""}`;
+          tooltip.style.left = `${Math.min(Math.max(nearest.x, 96), W - 96)}px`;
+          tooltip.style.top = `${Math.max(nearest.y - 12, 84)}px`;
           tooltip.classList.add("show");
         };
-
         hit.addEventListener("mousemove", e => showAt(e.clientX));
         hit.addEventListener("touchmove", e => { if (e.touches[0]) showAt(e.touches[0].clientX); }, { passive: true });
-        hit.addEventListener("mouseleave", () => {
-          hoverLine.setAttribute("opacity", "0");
-          hoverDot.setAttribute("opacity", "0");
-          tooltip.classList.remove("show");
-        });
+        hit.addEventListener("mouseleave", () => { hoverLine.setAttribute("opacity", "0"); hoverDot.setAttribute("opacity", "0"); tooltip.classList.remove("show"); });
       }
 
-      document.querySelectorAll("#metricTabs .seg-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("#metricTabs .seg-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          activeMetric = btn.dataset.metric;
-          renderChart();
-        });
-      });
+      /* ---- WEEKLY PLAN + EXERCISE PERSISTENCE ---- */
+      function renderPlan() {
+        const weeklyPlan = DATA.weeklyPlan || [];
+        if (weeklyPlan.length === 0) return;
 
-      document.querySelectorAll("#rangeTabs .seg-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("#rangeTabs .seg-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          activeRange = btn.dataset.range;
-          renderChart();
-        });
-      });
-
-      renderChart();
-      window.addEventListener("resize", renderChart);
-
-      // 3.5 WEEKLY TRAINING PLAN MODULE
-      const weeklyPlan = DATA.weeklyPlan || [];
-      if (weeklyPlan.length > 0) {
         const tennisDays = weeklyPlan.filter(p => p.type.includes("网球"));
         const badgeEl = document.getElementById("planTennisBadge");
         if (badgeEl && tennisDays.length > 0) {
-          const summary = tennisDays.map(t => {
-            const slotShort = t.slot.includes("晚") ? "晚" : "";
-            return `${t.day}${slotShort} ${t.hours}h`;
-          }).join(" · ");
-          badgeEl.textContent = `当前网球：${summary}`;
+          badgeEl.textContent = "当前网球：" + tennisDays.map(t => `${t.day}${t.slot.includes("晚") ? "晚" : ""} ${t.hours}h`).join(" · ");
         }
 
-        const todayJsDay = new Date().getDay(); // 0=Sun..6=Sat
-        let selectedDayIdx = Math.max(0, weeklyPlan.findIndex(p => p.jsDay === todayJsDay));
-        const checkedSteps = {};
+        const todayJsDay = new Date().getDay();
+        if (selectedDayIdx === null || selectedDayIdx >= weeklyPlan.length) {
+          selectedDayIdx = Math.max(0, weeklyPlan.findIndex(p => p.jsDay === todayJsDay));
+        }
 
-        const iconFor = type => {
-          if (type.includes("下肢")) return "🦵";
-          if (type.includes("上肢")) return "💪";
-          if (type.includes("网球")) return "🎾";
-          return "🌿";
-        };
-        const clsFor = type => {
-          if (type.includes("力量")) return "type-strength";
-          if (type.includes("网球")) return "type-tennis";
-          return "type-rest";
-        };
+        const workouts = DATA.workouts || [];
+        const currentWeek = getISOWeek(new Date());
+        const thisWeekWorkouts = workouts.filter(w => (w.week || getISOWeek(new Date(w.date))) === currentWeek);
+        const yestDate = localDateStr(-1);
+        const didLowerYesterday = workouts.some(w => w.date === yestDate && w.type && w.type.includes("下肢"));
+
+        const iconFor = t => t.includes("下肢") ? "🦵" : t.includes("上肢") ? "💪" : t.includes("网球") ? "🎾" : "🌿";
+        const clsFor = t => t.includes("力量") ? "type-strength" : t.includes("网球") ? "type-tennis" : "type-rest";
+
+        document.getElementById("weekStrip").innerHTML = weeklyPlan.map((p, idx) => {
+          const isToday = p.jsDay === todayJsDay;
+          const isActive = idx === selectedDayIdx;
+          const loggedMatching = thisWeekWorkouts.some(w => {
+            const wJs = new Date(w.date + "T12:00:00").getDay();
+            return wJs === p.jsDay && w.type && (w.type === p.type || (p.type.includes("网球") && w.type.includes("网球")));
+          });
+          const isDone = loggedMatching || (p.badge && p.badge.includes("已完成"));
+          const subTxt = isDone ? "已完成 ✓" : (p.hours > 0 ? `${p.slot.replace(/（.*?）/g, "")} ${p.hours}h` : "低碳恢复");
+          return `
+            <button type="button" class="day-pill ${clsFor(p.type)} ${isActive ? "active" : ""}" data-idx="${idx}">
+              ${isToday ? '<span class="dp-today-dot">今天</span>' : ""}
+              <span class="dp-name">${p.day}</span>
+              <span class="dp-icon">${iconFor(p.type)}</span>
+              <span class="dp-type">${p.type}</span>
+              <span class="dp-sub tnum" style="${isDone && !isActive ? "color:var(--emerald);font-weight:700;" : ""}">${subTxt}</span>
+            </button>`;
+        }).join("");
+
+        document.querySelectorAll("#weekStrip .day-pill").forEach(btn => {
+          btn.addEventListener("click", () => { selectedDayIdx = Number(btn.dataset.idx); renderPlan(); });
+        });
+
+        const cur = weeklyPlan[selectedDayIdx];
+        const isToday = cur.jsDay === todayJsDay;
+        const isStrength = cur.type.includes("力量");
+        const showRecoveryAlert = isToday && cur.type.includes("网球") && didLowerYesterday;
+
+        // Date key for this weekday in current week
+        const todayDate = new Date();
+        const todayMonIdx = (todayDate.getDay() + 6) % 7;
+        const targetMonIdx = selectedDayIdx; // Mon=0..Sun=6
+        const targetDateKey = localDateStr(targetMonIdx - todayMonIdx);
+        const dayProg = exerciseProgress[targetDateKey] || { checked: {}, weights: {} };
 
         const parseStepText = raw => {
           const m = raw.match(/^(.*?)[（(]([^）)]+)[）)]$/);
-          if (m) return { main: m[1].trim(), desc: m[2].trim() };
-          return { main: raw, desc: "" };
+          return m ? { main: m[1].trim(), desc: m[2].trim() } : { main: raw, desc: "" };
         };
 
-        // Check if yesterday (local time) had lower body workout logged (smart coaching alert for tennis day)
-        const yd = new Date(Date.now() - 86400000);
-        const yestDate = `${yd.getFullYear()}-${String(yd.getMonth() + 1).padStart(2, "0")}-${String(yd.getDate()).padStart(2, "0")}`;
-        const didLowerYesterday = workouts.some(w => w.date === yestDate && w.type && w.type.includes("下肢"));
+        const stepsHtml = cur.steps.map((step, sIdx) => {
+          const isMeta = step.startsWith("热身") || step.startsWith("拉伸");
+          if (!isStrength) {
+            return `<div class="ex-item full-span" style="cursor:default;"><div class="ex-main" style="font-weight:500;">${step}</div></div>`;
+          }
+          const parsed = parseStepText(step);
+          const isChecked = !!(dayProg.checked && dayProg.checked[sIdx]);
+          const savedW = (dayProg.weights && dayProg.weights[sIdx]) || "";
+          return `
+            <div class="ex-item ${isMeta ? "full-span" : ""} ${isChecked ? "checked" : ""}" data-sidx="${sIdx}">
+              <span class="ex-check">✓</span>
+              <div class="ex-body">
+                <div class="ex-main">${parsed.main}</div>
+                ${parsed.desc ? `<div class="ex-desc">${parsed.desc}</div>` : ""}
+                ${!isMeta ? `<div class="ex-weight-row"><input type="text" class="ex-weight-input" data-widx="${sIdx}" value="${savedW.replace(/"/g, "&quot;")}" placeholder="记重量 如 25kg" /></div>` : ""}
+              </div>
+            </div>`;
+        }).join("");
 
-        function renderPlan() {
-          document.getElementById("weekStrip").innerHTML = weeklyPlan.map((p, idx) => {
-            const isToday = p.jsDay === todayJsDay;
-            const isActive = idx === selectedDayIdx;
-            const isDone = p.badge && p.badge.includes("已完成");
-            const subTxt = isDone
-              ? "已完成 ✓"
-              : (p.hours > 0 ? `${p.slot.replace(/（.*?）/g, "")} ${p.hours}h` : "低碳恢复");
-            return `
-              <button type="button" class="day-pill ${clsFor(p.type)} ${isActive ? "active" : ""}" data-idx="${idx}">
-                ${isToday ? '<span class="dp-today-dot">今天</span>' : ""}
-                <span class="dp-name">${p.day}</span>
-                <span class="dp-icon">${iconFor(p.type)}</span>
-                <span class="dp-type">${p.type}</span>
-                <span class="dp-sub tnum" style="${isDone && !isActive ? "color:var(--emerald);font-weight:700;" : ""}">${subTxt}</span>
-              </button>
-            `;
-          }).join("");
+        document.getElementById("planDetailPanel").innerHTML = `
+          <div class="pd-head">
+            <div class="pd-title-wrap">
+              <span class="pd-title">${iconFor(cur.type)} ${cur.day} · ${cur.type}${cur.hours > 0 ? `（${cur.hours} 小时）` : ""}</span>
+              <span class="tag tag-forest">${cur.slot}</span>
+              ${cur.badge ? `<span class="tag ${cur.type.includes("网球") ? "tag-good" : "tag-blue"}">${cur.badge}</span>` : ""}
+              <div class="pd-goal">🎯 ${cur.goal}</div>
+            </div>
+            <span class="tag tag-forest tnum">${cur.dietTier}</span>
+          </div>
+          ${showRecoveryAlert ? `<div class="pd-coach-alert">💡 <strong>智能恢复提醒</strong>：检测到你昨天（${yestDate}）刚完成「下肢力量」，今天网球建议拉长动态热身 5 分钟、多控球减少硬急停，赛后多滚泡沫轴！</div>` : ""}
+          <div class="exercise-grid">${stepsHtml}</div>
+          ${isStrength ? `
+            <div class="pd-footer-bar">
+              <span class="pd-save-hint" id="exSaveHint">💾 勾选与重量自动保存并同步手机/电脑（${targetDateKey}）</span>
+              <button type="button" class="btn btn-forest" id="finishStrengthBtn">✅ 完成今日${cur.type} → 一键转打卡</button>
+            </div>` : (cur.type.includes("网球") ? `
+            <div class="pd-footer-bar">
+              <span class="pd-save-hint">🎾 打完球可直接点右侧按钮一键打卡写入 Google Sheets</span>
+              <button type="button" class="btn btn-forest" id="finishTennisBtn">🎾 完成${cur.day}网球 → 一键打卡</button>
+            </div>` : "")}
+        `;
 
-          document.querySelectorAll("#weekStrip .day-pill").forEach(btn => {
-            btn.addEventListener("click", () => {
-              selectedDayIdx = Number(btn.dataset.idx);
-              renderPlan();
+        const scheduleExSave = () => {
+          exerciseProgress[targetDateKey] = dayProg;
+          try { localStorage.setItem(EX_LOCAL_KEY, JSON.stringify(exerciseProgress)); } catch (_) {}
+          const hint = document.getElementById("exSaveHint");
+          if (hint) hint.textContent = "↻ 正在同步动作进度…";
+          clearTimeout(exSaveTimer);
+          exSaveTimer = setTimeout(async () => {
+            try {
+              await apiCall("saveExerciseProgress", { date: targetDateKey, progress: dayProg });
+              if (hint) hint.textContent = `☁️ 已同步至云端（${targetDateKey}）`;
+            } catch (_) {
+              if (hint) hint.textContent = `📦 已暂存本机（${targetDateKey}）`;
+            }
+          }, 700);
+        };
+
+        if (isStrength) {
+          document.querySelectorAll("#planDetailPanel .ex-item[data-sidx]").forEach(el => {
+            el.addEventListener("click", e => {
+              if (e.target.tagName === "INPUT") return;
+              const sIdx = el.dataset.sidx;
+              dayProg.checked = dayProg.checked || {};
+              dayProg.checked[sIdx] = !dayProg.checked[sIdx];
+              el.classList.toggle("checked", dayProg.checked[sIdx]);
+              scheduleExSave();
             });
           });
-
-          const cur = weeklyPlan[selectedDayIdx];
-          const isToday = cur.jsDay === todayJsDay;
-          const isStrength = cur.type.includes("力量");
-          const showRecoveryAlert = isToday && cur.type.includes("网球") && didLowerYesterday;
-
-          const stepsHtml = cur.steps.map((step, sIdx) => {
-            const isMeta = step.startsWith("热身") || step.startsWith("拉伸");
-            const key = `${selectedDayIdx}-${sIdx}`;
-            const isChecked = !!checkedSteps[key];
-            if (!isStrength) {
-              return `
-                <div class="ex-item full-span" style="cursor:default;">
-                  <div class="ex-main" style="font-weight:500;">${step}</div>
-                </div>
-              `;
-            }
-            const parsed = parseStepText(step);
-            return `
-              <div class="ex-item ${isMeta ? "full-span" : ""} ${isChecked ? "checked" : ""}" data-stepkey="${key}">
-                <span class="ex-check">✓</span>
-                <div>
-                  <div class="ex-main">${parsed.main}</div>
-                  ${parsed.desc ? `<div class="ex-desc">${parsed.desc}</div>` : ""}
-                </div>
-              </div>
-            `;
-          }).join("");
-
-          document.getElementById("planDetailPanel").innerHTML = `
-            <div class="pd-head">
-              <div class="pd-title-wrap">
-                <span class="pd-title">${iconFor(cur.type)} ${cur.day} · ${cur.type}${cur.hours > 0 ? `（${cur.hours} 小时）` : ""}</span>
-                <span class="tag tag-forest">${cur.slot}</span>
-                ${cur.badge ? `<span class="tag ${cur.type.includes("网球") ? "tag-good" : "tag-blue"}">${cur.badge}</span>` : ""}
-                <div class="pd-goal">🎯 ${cur.goal}</div>
-              </div>
-              <span class="tag tag-forest tnum">${cur.dietTier}</span>
-            </div>
-            ${showRecoveryAlert ? `<div class="pd-coach-alert">💡 <strong>智能恢复提醒</strong>：检测到你昨天（${yestDate}）刚完成高强度「下肢力量」，今晚网球建议拉长动态热身 5 分钟、多打节奏控球减少硬急停，赛后用泡沫轴放松臀腿！</div>` : ""}
-            <div class="exercise-grid">${stepsHtml}</div>
-          `;
-
-          if (isStrength) {
-            document.querySelectorAll("#planDetailPanel .ex-item[data-stepkey]").forEach(el => {
-              el.addEventListener("click", () => {
-                const k = el.dataset.stepkey;
-                checkedSteps[k] = !checkedSteps[k];
-                el.classList.toggle("checked", checkedSteps[k]);
+          document.querySelectorAll("#planDetailPanel .ex-weight-input").forEach(inp => {
+            inp.addEventListener("click", e => e.stopPropagation());
+            inp.addEventListener("input", e => {
+              const sIdx = inp.dataset.widx;
+              dayProg.weights = dayProg.weights || {};
+              dayProg.weights[sIdx] = e.target.value;
+              scheduleExSave();
+            });
+          });
+          const finBtn = document.getElementById("finishStrengthBtn");
+          if (finBtn) {
+            finBtn.addEventListener("click", () => {
+              const notes = [];
+              cur.steps.forEach((st, idx) => {
+                const w = dayProg.weights && dayProg.weights[idx];
+                if (w && w.trim()) {
+                  const name = st.replace(/^\d+\.\s*/, "").split(/[（(\s]/)[0];
+                  notes.push(`${name} ${w.trim()}`);
+                }
               });
+              openWorkoutModal({ date: targetDateKey, type: cur.type, hours: cur.hours || 1, note: notes.join("，") });
             });
           }
         }
-
-        renderPlan();
-
-        document.getElementById("copyRescheduleBtn").addEventListener("click", e => {
-          const btn = e.currentTarget;
-          const tpl = "下周网球时间有变动：改成【周X晚 X 小时】和【周X晚 X 小时】，帮我重新排一下每周训练安排并同步看板。";
-          if (navigator.clipboard) {
-            navigator.clipboard.writeText(tpl).then(() => {
-              const orig = btn.textContent;
-              btn.textContent = "已复制改期模板 ✓";
-              setTimeout(() => (btn.textContent = orig), 1600);
-            });
-          }
-        });
-      }
-
-      // 4. WEEKLY WORKOUTS TRACKER
-      const currentWeek = getISOWeek(new Date());
-      document.getElementById("weekLabel").textContent = currentWeek;
-
-      const thisWeekWorkouts = workouts.filter(w => (w.week || getISOWeek(new Date(w.date))) === currentWeek);
-      const lowerCnt = thisWeekWorkouts.filter(w => w.type === "下肢力量").length;
-      const upperCnt = thisWeekWorkouts.filter(w => w.type === "上肢力量").length;
-      const tennisList = thisWeekWorkouts.filter(w => w.type === "网球");
-      const tennisCnt = tennisList.length;
-      const tennisHours = tennisList.reduce((s, w) => s + (w.hours || 0), 0);
-
-      const slots = [
-        { icon: "🦵", name: "下肢力量", done: lowerCnt >= 1, status: lowerCnt >= 1 ? "已完成 ✓" : "待完成 (0/1)" },
-        { icon: "💪", name: "上肢力量", done: upperCnt >= 1, status: upperCnt >= 1 ? "已完成 ✓" : "待完成 (0/1)" },
-        { icon: "🎾", name: "网球 #1", done: tennisCnt >= 1, status: tennisCnt >= 1 ? "已完成 ✓" : "待完成" },
-        { icon: "🎾", name: "网球 #2", done: tennisCnt >= 2, status: tennisCnt >= 2 ? "已完成 ✓" : "待完成" },
-      ];
-
-      document.getElementById("slotsGrid").innerHTML = slots.map(s => `
-        <div class="slot-box ${s.done ? "done" : ""}">
-          <div class="slot-icon">${s.icon}</div>
-          <div class="slot-name">${s.name}</div>
-          <div class="slot-status">${s.status}</div>
-        </div>
-      `).join("");
-
-      document.getElementById("tennisHoursText").textContent = `${tennisHours.toFixed(1)} / ${goals.weeklyTennisHours} h`;
-      document.getElementById("tennisHoursFill").style.width = `${Math.min(100, (tennisHours / goals.weeklyTennisHours) * 100)}%`;
-
-      // Nutrition switcher
-      const nutriData = DATA.profile.nutrition;
-      document.getElementById("proteinGoal").textContent = nutriData.protein;
-      function renderNutri(key) {
-        const d = nutriData[key];
-        document.getElementById("nutriKcal").textContent = `${d.kcal} kcal`;
-        document.getElementById("nutriTag").textContent = d.tag;
-        document.getElementById("nutriTip").textContent = d.tip;
-      }
-      renderNutri("tennisDay");
-      document.querySelectorAll("#nutriTabs .nutri-tab").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("#nutriTabs .nutri-tab").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          renderNutri(btn.dataset.day);
-        });
-      });
-
-      // Workout log list
-      const wListEl = document.getElementById("workoutList");
-      if (workouts.length === 0) {
-        wListEl.innerHTML = `<div class="empty-state">本周还没有运动打卡记录。练完直接发一句话给我，我写入 Google Sheets 后这里就会自动点亮 ✨</div>`;
-      } else {
-        wListEl.innerHTML = workouts.slice(0, 5).map(w => `
-          <div class="workout-item">
-            <div>
-              <strong>${w.type || "运动"}</strong>
-              <span style="color:var(--ink-muted); margin-left:6px;" class="tnum">${w.date}</span>
-              ${w.note ? `<div style="font-size:11.5px;color:var(--ink-secondary);margin-top:2px;">${w.note}</div>` : ""}
-            </div>
-            <div style="text-align:right;">
-              <span class="tag tag-forest tnum">${w.hours != null ? w.hours + " h" : "—"}</span>
-              ${w.diet ? `<div style="font-size:11px;margin-top:3px;color:var(--ink-secondary);">${w.diet}</div>` : ""}
-            </div>
-          </div>
-        `).join("");
-      }
-
-      // 5. BODY MEASUREMENTS & MILESTONES
-      const measureSpecs = [
-        { key: "waist", name: "腰围", unit: "cm", base: regStart.waist, invertGood: true },
-        { key: "hip",   name: "臀围", unit: "cm", base: regStart.hip,   invertGood: true },
-        { key: "thigh", name: "大腿围", unit: "cm", base: regStart.thigh, invertGood: true },
-        { key: "arm",   name: "大臂围", unit: "cm", base: regStart.arm,   invertGood: true },
-      ];
-
-      const latestWaist = lastNonNull("waist");
-      if (latestWaist.date) {
-        const daysAgo = Math.round((new Date() - new Date(latestWaist.date)) / 86400000);
-        if (daysAgo >= 21) {
-          document.getElementById("measureNudge").innerHTML = `
-            <div class="nudge-banner">
-              ⏰ 距离上次量腰围（${latestWaist.date}）已过去 <strong>${daysAgo} 天</strong>。刚破平台期，明早空腹补测一次围度往往比体重更有惊喜！
-            </div>
-          `;
+        const tenBtn = document.getElementById("finishTennisBtn");
+        if (tenBtn) {
+          tenBtn.addEventListener("click", () => openWorkoutModal({ date: targetDateKey, type: "网球", hours: cur.hours || 1 }));
         }
       }
-
-      document.getElementById("measureList").innerHTML = measureSpecs.map(m => {
-        const cur = lastNonNull(m.key);
-        const diff = (cur.val != null && m.base != null) ? (cur.val - m.base) : null;
-        const d = fmtDelta(diff, " cm", m.invertGood);
-        return `
-          <div class="measure-item">
-            <div class="m-top">
-              <span>${m.name}</span>
-              <span class="tnum ${d.cls}">${d.text}</span>
-            </div>
-            <div class="m-val tnum">${fmt1(cur.val)} <small>${m.unit}</small></div>
-            <div class="m-sub tnum">最近测量：${cur.date || "暂无"}</div>
-          </div>
-        `;
-      }).join("");
-
-      const milestones = [
-        { date: first.date, text: `记录起点：体重 ${fmt1(first.weight)} 斤 · 体脂 ${fmt1(first.bodyFat)}% · 纯脂肪 ${fmt1(first.fatMass)} 斤` },
-        { date: minFatRec.date, text: `历史最佳体脂率：${fmt1(minFatRec.bodyFat)}%（纯脂肪 ${fmt1(minFatRec.fatMass)} 斤）` },
-        { date: regStart.date, text: `开始规律健身：体重 ${fmt1(regStart.weight)} 斤 · 腰围 ${fmt1(regStart.waist)} cm` },
-        { date: minWeightRec.date, text: `打破平台期，创近两年体重最低：${fmt1(minWeightRec.weight)} 斤（纯脂肪 ${fmt1(minWeightRec.fatMass)} 斤）` },
-        { date: "下一站目标", text: `稳稳破百 ≤ ${goals.weightPhase1} 斤 · 体脂进 ${goals.bodyFatPhase1}% · 守住 ${goals.muscleFloor} 斤保肌线`, isGoal: true },
-      ];
-
-      document.getElementById("milestoneTimeline").innerHTML = milestones.map(m => `
-        <div class="tl-item">
-          <div class="tl-dot ${m.isGoal ? "goal" : ""}"></div>
-          <div class="tl-date tnum">${m.date}</div>
-          <div class="tl-text">${m.text}</div>
-        </div>
-      `).join("");
-
-      // 6. HISTORY TABLE
-      let showAll = false;
-      const revRecords = [...records].reverse();
-      document.getElementById("recordCountTag").textContent = `共 ${records.length} 条`;
 
       function renderTable() {
-        const list = showAll ? revRecords : revRecords.slice(0, 12);
+        const records = DATA.bodyRecords || [];
+        const goals = DATA.profile.goals;
+        const revRecords = [...records].reverse();
+        document.getElementById("recordCountTag").textContent = `共 ${records.length} 条`;
+        const list = showAllRows ? revRecords : revRecords.slice(0, 12);
         document.getElementById("historyTbody").innerHTML = list.map((r, idx) => {
           const prev = revRecords[idx + 1];
           const dw = prev && prev.weight != null && r.weight != null ? r.weight - prev.weight : null;
@@ -1871,18 +1525,387 @@
               <td class="tnum" style="${lowMuscle ? "color:var(--amber);font-weight:700;" : ""}">${fmt1(r.muscle)}</td>
               <td class="tnum">${fmt1(r.waist)}</td>
               <td style="color:var(--ink-secondary);">${r.note || ""}</td>
-            </tr>
-          `;
+            </tr>`;
         }).join("");
-        document.getElementById("toggleAllRows").textContent = showAll ? "收起（仅看最近 12 条）" : `展开全部 ${records.length} 条记录`;
+        document.getElementById("toggleAllRows").textContent = showAllRows ? "收起（仅看最近 12 条）" : `展开全部 ${records.length} 条记录`;
       }
 
-      document.getElementById("toggleAllRows").addEventListener("click", () => {
-        showAll = !showAll;
-        renderTable();
+      /* ---- STATIC EVENT LISTENERS (bound once) ---- */
+      document.querySelectorAll("#metricTabs .seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#metricTabs .seg-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeMetric = btn.dataset.metric;
+          renderChart();
+        });
       });
-      renderTable();
+      document.querySelectorAll("#rangeTabs .seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#rangeTabs .seg-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeRange = btn.dataset.range;
+          renderChart();
+        });
+      });
+      document.querySelectorAll("#nutriTabs .nutri-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#nutriTabs .nutri-tab").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeNutriDay = btn.dataset.day;
+          renderNutri();
+        });
+      });
+      document.getElementById("toggleAllRows").addEventListener("click", () => { showAllRows = !showAllRows; renderTable(); });
+      window.addEventListener("resize", () => { if (DATA) renderChart(); });
+
+      /* ---- MODALS HELPERS ---- */
+      function openModal(id) { document.getElementById(id).classList.add("open"); }
+      function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+      document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => closeModal(btn.dataset.close)));
+      document.querySelectorAll(".modal-backdrop").forEach(bg => bg.addEventListener("click", e => { if (e.target === bg) bg.classList.remove("open"); }));
+
+      function bindPillGroup(containerId, onChange) {
+        const box = document.getElementById(containerId);
+        box.querySelectorAll(".choice-pill").forEach(p => {
+          p.addEventListener("click", () => {
+            box.querySelectorAll(".choice-pill").forEach(x => x.classList.remove("active"));
+            p.classList.add("active");
+            if (onChange) onChange(p.dataset.val);
+          });
+        });
       }
+      function getPillVal(containerId) {
+        const act = document.querySelector(`#${containerId} .choice-pill.active`);
+        return act ? act.dataset.val : "";
+      }
+      function setPillVal(containerId, val) {
+        document.querySelectorAll(`#${containerId} .choice-pill`).forEach(p => p.classList.toggle("active", p.dataset.val === String(val)));
+      }
+
+      /* ---- MODAL 1: BODY RECORD ---- */
+      function openBodyModal(expandMeasures = false) {
+        const latest = (DATA && DATA.bodyRecords && DATA.bodyRecords[DATA.bodyRecords.length - 1]) || {};
+        document.getElementById("bfDate").value = localDateStr(0);
+        document.getElementById("bfWeight").value = "";
+        document.getElementById("bfFat").value = "";
+        document.getElementById("bfMuscle").value = "";
+        document.getElementById("bfWaist").value = "";
+        document.getElementById("bfHip").value = "";
+        document.getElementById("bfThigh").value = "";
+        document.getElementById("bfArm").value = "";
+        document.getElementById("bfNote").value = "";
+        if (latest.weight) document.getElementById("bfWeight").placeholder = `上次 ${fmt1(latest.weight)}`;
+        if (latest.bodyFat) document.getElementById("bfFat").placeholder = `上次 ${fmt1(latest.bodyFat)}`;
+        if (latest.muscle) document.getElementById("bfMuscle").placeholder = `上次 ${fmt1(latest.muscle)}`;
+        document.getElementById("measuresArea").classList.toggle("open", expandMeasures);
+        document.getElementById("toggleMeasuresBtn").textContent = expandMeasures ? "－ 收起围度与备注" : "＋ 展开身体围度与备注（腰 / 臀 / 大腿 / 大臂）";
+        openModal("bodyModal");
+      }
+      document.getElementById("openBodyBtn").addEventListener("click", () => openBodyModal(false));
+      document.getElementById("fabBody").addEventListener("click", () => openBodyModal(false));
+      document.getElementById("cardMeasureBtn").addEventListener("click", () => openBodyModal(true));
+      document.getElementById("toggleMeasuresBtn").addEventListener("click", () => {
+        const area = document.getElementById("measuresArea");
+        const isOpen = area.classList.toggle("open");
+        document.getElementById("toggleMeasuresBtn").textContent = isOpen ? "－ 收起围度与备注" : "＋ 展开身体围度与备注（腰 / 臀 / 大腿 / 大臂）";
+      });
+
+      document.getElementById("bodyForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const entry = {
+          date: document.getElementById("bfDate").value,
+          weight: document.getElementById("bfWeight").value,
+          bodyFat: document.getElementById("bfFat").value,
+          muscle: document.getElementById("bfMuscle").value,
+          waist: document.getElementById("bfWaist").value,
+          hip: document.getElementById("bfHip").value,
+          thigh: document.getElementById("bfThigh").value,
+          arm: document.getElementById("bfArm").value,
+          note: document.getElementById("bfNote").value.trim(),
+        };
+        if (!entry.weight && !entry.bodyFat && !entry.muscle && !entry.waist && !entry.hip && !entry.thigh && !entry.arm) {
+          showToast("请至少填写一项数据"); return;
+        }
+        const btn = document.getElementById("bodySubmitBtn");
+        btn.disabled = true; btn.textContent = "正在写入 Sheets…";
+        try {
+          const res = await apiCall("addBody", { entry });
+          DATA = { ...res.data, apiUrl: liveApiUrl };
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify(DATA)); } catch (_) {}
+          renderAll();
+          closeModal("bodyModal");
+          showToast("✅ 维度记录已同步到 Google Sheets！");
+        } catch (err) {
+          showToast("❌ 保存失败：" + err.message);
+        } finally {
+          btn.disabled = false; btn.textContent = "保存到 Google Sheets";
+        }
+      });
+
+      /* ---- MODAL 2: WORKOUT LOG ---- */
+      bindPillGroup("wfTypePills");
+      bindPillGroup("wfHourPills", v => { document.getElementById("wfHours").value = v; });
+      bindPillGroup("wfIntensityPills");
+      bindPillGroup("wfDietPills");
+
+      function openWorkoutModal(prefill = {}) {
+        document.getElementById("wfDate").value = prefill.date || localDateStr(0);
+        setPillVal("wfTypePills", prefill.type || "网球");
+        const h = prefill.hours != null ? prefill.hours : 1;
+        document.getElementById("wfHours").value = h;
+        setPillVal("wfHourPills", String(h));
+        setPillVal("wfIntensityPills", prefill.intensity || "适中");
+        setPillVal("wfDietPills", prefill.diet || "✅ 达标");
+        document.getElementById("wfNote").value = prefill.note || "";
+        openModal("workoutModal");
+      }
+      document.getElementById("openWorkoutBtn").addEventListener("click", () => openWorkoutModal());
+      document.getElementById("cardWorkoutBtn").addEventListener("click", () => openWorkoutModal());
+      document.getElementById("fabWorkout").addEventListener("click", () => openWorkoutModal());
+
+      document.getElementById("workoutForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const entry = {
+          date: document.getElementById("wfDate").value,
+          type: getPillVal("wfTypePills") || "网球",
+          hours: parseFloat(document.getElementById("wfHours").value) || 0,
+          intensity: getPillVal("wfIntensityPills") || "适中",
+          diet: getPillVal("wfDietPills") || "✅ 达标",
+          note: document.getElementById("wfNote").value.trim(),
+        };
+        const btn = document.getElementById("workoutSubmitBtn");
+        btn.disabled = true; btn.textContent = "正在保存打卡…";
+        try {
+          const res = await apiCall("addWorkout", { entry });
+          DATA = { ...res.data, apiUrl: liveApiUrl };
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify(DATA)); } catch (_) {}
+          renderAll();
+          closeModal("workoutModal");
+          showToast("✅ 运动打卡已写入 Google Sheets！");
+        } catch (err) {
+          showToast("❌ 保存失败：" + err.message);
+        } finally {
+          btn.disabled = false; btn.textContent = "保存打卡到 Sheets";
+        }
+      });
+
+      /* ---- MODAL 3: WEEKLY PLAN RESCHEDULE ---- */
+      bindPillGroup("pfModePills", mode => {
+        document.getElementById("pfManualRow").style.display = mode === "manual" ? "grid" : "none";
+        updatePlanPreview();
+      });
+
+      function buildPlanFromForm() {
+        const t1Day = document.getElementById("pfT1Day").value;
+        const t1Slot = document.getElementById("pfT1Slot").value;
+        const t1H = parseFloat(document.getElementById("pfT1Hours").value) || 1;
+        const t2Day = document.getElementById("pfT2Day").value;
+        const t2Slot = document.getElementById("pfT2Slot").value;
+        const t2H = parseFloat(document.getElementById("pfT2Hours").value) || 2;
+        const mode = getPillVal("pfModePills") || "auto";
+
+        const t1Idx = DAYS_ORDER.indexOf(t1Day);
+        const t2Idx = DAYS_ORDER.indexOf(t2Day);
+        const tennisSet = new Set([t1Idx, t2Idx]);
+
+        // Preserve existing custom steps if present
+        const curPlan = DATA.weeklyPlan || [];
+        const lowerSteps = (curPlan.find(p => p.type.includes("下肢")) || {}).steps || DEFAULT_LOWER_STEPS;
+        const upperSteps = (curPlan.find(p => p.type.includes("上肢")) || {}).steps || DEFAULT_UPPER_STEPS;
+
+        let lowerIdx, upperIdx;
+        if (mode === "manual") {
+          lowerIdx = DAYS_ORDER.indexOf(document.getElementById("pfLowerDay").value);
+          upperIdx = DAYS_ORDER.indexOf(document.getElementById("pfUpperDay").value);
+        } else {
+          // Score each non-tennis day by distance BEFORE tennis days (circular 7-day week)
+          const avail = [0,1,2,3,4,5,6].filter(i => !tennisSet.has(i));
+          const distToNextTennis = d => Math.min(...[t1Idx, t2Idx].map(t => (t - d + 7) % 7 || 7));
+          const distFromPrevTennis = d => Math.min(...[t1Idx, t2Idx].map(t => (d - t + 7) % 7 || 7));
+          // Pick lower-body day with max buffer before tennis (ideally >=2 days) and not day right after tennis if avoidable
+          avail.sort((a, b) => (distToNextTennis(b) * 2 + distFromPrevTennis(b)) - (distToNextTennis(a) * 2 + distFromPrevTennis(a)));
+          lowerIdx = avail[0] ?? 0;
+          const restAvail = avail.filter(i => i !== lowerIdx);
+          // Pick upper-body day preferably >=2 days before tennis or adjacent to lower-body
+          restAvail.sort((a, b) => distToNextTennis(b) - distToNextTennis(a));
+          upperIdx = restAvail[0] ?? 1;
+        }
+
+        const list = DAYS_ORDER.map((day, idx) => {
+          if (idx === t1Idx) {
+            return {
+              day, jsDay: DAY_TO_JS[day], slot: `${t1Slot}（网球课）`, type: "网球", hours: t1H,
+              dietTier: "网球日 · 高碳 (1450–1550kcal)",
+              goal: t1H >= 2 ? "2 小时高消耗燃脂 + 实战对抗耐力" : "技术巩固 + 中高强度间歇刷脂",
+              steps: [t1H >= 2
+                ? "主消耗日！赛前 1.5h 吃够优质碳水+蛋白，场上每 30 分钟补电解质水；赛后 1h 内补足蛋白质防掉肌。"
+                : "赛前 1~1.5h 补一份易消化碳水（全麦吐司/香蕉）；动态热身 8 分钟；聚焦多拍节奏与步法；赛后拉伸前臂与小腿。"],
+              badge: "网球课"
+            };
+          }
+          if (idx === t2Idx) {
+            return {
+              day, jsDay: DAY_TO_JS[day], slot: `${t2Slot}（网球课）`, type: "网球", hours: t2H,
+              dietTier: "网球日 · 高碳 (1450–1550kcal)",
+              goal: t2H >= 2 ? "2 小时高消耗燃脂 + 实战对抗耐力" : "技术巩固 + 中高强度间歇刷脂",
+              steps: [t2H >= 2
+                ? "主消耗日！赛前 1.5h 吃够优质碳水+蛋白，场上每 30 分钟补电解质水；赛后 1h 内补足蛋白质防掉肌。"
+                : "赛前 1~1.5h 补一份易消化碳水（全麦吐司/香蕉）；动态热身 8 分钟；聚焦多拍节奏与步法；赛后拉伸前臂与小腿。"],
+              badge: "网球课"
+            };
+          }
+          if (idx === lowerIdx) {
+            return {
+              day, jsDay: DAY_TO_JS[day], slot: "灵活（1h）", type: "下肢力量", hours: 1,
+              dietTier: "力量日 · 中碳 (1350–1450kcal)",
+              goal: "臀腿塑形 + 单腿急停稳定（与网球错开充分恢复）",
+              steps: lowerSteps, badge: "力量计划"
+            };
+          }
+          if (idx === upperIdx) {
+            return {
+              day, jsDay: DAY_TO_JS[day], slot: "灵活（1h）", type: "上肢力量", hours: 1,
+              dietTier: "力量日 · 中碳 (1350–1450kcal)",
+              goal: "紧致背肩线条 + 发球肩袖与核心抗旋",
+              steps: upperSteps, badge: "力量计划"
+            };
+          }
+          return {
+            day, jsDay: DAY_TO_JS[day], slot: "全天", type: "休息恢复", hours: 0,
+            dietTier: "休息日 · 低碳 (1200–1300kcal)",
+            goal: "制造热量缺口 + 肌肉修复蓄能",
+            steps: ["主食减半、蛋白质吃够 85–100g；可散步 6000–8000 步或滚泡沫轴拉伸 15 分钟，保证充足睡眠。"],
+            badge: "恢复日"
+          };
+        });
+
+        const banner = `🗓️ 每周训练安排与动作课表（当前网球：${t1Day}${t1Slot} ${t1H}h + ${t2Day}${t2Slot} ${t2H}h）`;
+        return { list, banner };
+      }
+
+      function updatePlanPreview() {
+        const { list } = buildPlanFromForm();
+        document.getElementById("planPreviewStrip").innerHTML = list.map(p => {
+          const cls = p.type.includes("力量") ? "t-str" : p.type.includes("网球") ? "t-ten" : "";
+          const shortT = p.type.includes("下肢") ? "🦵下肢" : p.type.includes("上肢") ? "💪上肢" : p.type.includes("网球") ? `🎾${p.hours}h` : "🌿休";
+          return `<div class="pp-cell ${cls}"><strong>${p.day}</strong>${shortT}</div>`;
+        }).join("");
+      }
+
+      ["pfT1Day","pfT1Slot","pfT1Hours","pfT2Day","pfT2Slot","pfT2Hours","pfLowerDay","pfUpperDay"].forEach(id => {
+        document.getElementById(id).addEventListener("change", updatePlanPreview);
+      });
+
+      document.getElementById("openPlanBtn").addEventListener("click", () => {
+        const plan = DATA.weeklyPlan || [];
+        const tDays = plan.filter(p => p.type.includes("网球"));
+        if (tDays[0]) {
+          document.getElementById("pfT1Day").value = tDays[0].day;
+          document.getElementById("pfT1Hours").value = tDays[0].hours || 1;
+          document.getElementById("pfT1Slot").value = tDays[0].slot.includes("晚") ? "晚间" : tDays[0].slot.includes("下午") ? "下午" : tDays[0].slot.includes("上午") ? "上午" : "灵活";
+        }
+        if (tDays[1]) {
+          document.getElementById("pfT2Day").value = tDays[1].day;
+          document.getElementById("pfT2Hours").value = tDays[1].hours || 2;
+          document.getElementById("pfT2Slot").value = tDays[1].slot.includes("晚") ? "晚间" : tDays[1].slot.includes("下午") ? "下午" : tDays[1].slot.includes("上午") ? "上午" : "灵活";
+        }
+        const lo = plan.find(p => p.type.includes("下肢"));
+        const up = plan.find(p => p.type.includes("上肢"));
+        if (lo) document.getElementById("pfLowerDay").value = lo.day;
+        if (up) document.getElementById("pfUpperDay").value = up.day;
+        setPillVal("pfModePills", "auto");
+        document.getElementById("pfManualRow").style.display = "none";
+        updatePlanPreview();
+        openModal("planModal");
+      });
+
+      document.getElementById("resetDefaultPlanBtn").addEventListener("click", () => {
+        document.getElementById("pfT1Day").value = "周四";
+        document.getElementById("pfT1Slot").value = "晚间";
+        document.getElementById("pfT1Hours").value = "1";
+        document.getElementById("pfT2Day").value = "周六";
+        document.getElementById("pfT2Slot").value = "晚间";
+        document.getElementById("pfT2Hours").value = "2";
+        setPillVal("pfModePills", "auto");
+        document.getElementById("pfManualRow").style.display = "none";
+        updatePlanPreview();
+      });
+
+      document.getElementById("planForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const { list, banner } = buildPlanFromForm();
+        const btn = document.getElementById("planSubmitBtn");
+        btn.disabled = true; btn.textContent = "正在同步课表…";
+        try {
+          const res = await apiCall("updatePlan", { plan: list, banner });
+          DATA = { ...res.data, apiUrl: liveApiUrl };
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify(DATA)); } catch (_) {}
+          renderAll();
+          closeModal("planModal");
+          showToast("✅ 每周训练课表已同步到 Google Sheets！");
+        } catch (err) {
+          showToast("❌ 保存失败：" + err.message);
+        } finally {
+          btn.disabled = false; btn.textContent = "保存课表到 Sheets";
+        }
+      });
+
+      /* ---- MODAL 4: GOALS SETTINGS ---- */
+      document.getElementById("openGoalsBtn").addEventListener("click", () => {
+        const g = DATA.profile.goals;
+        document.getElementById("gfW1").value = g.weightPhase1;
+        document.getElementById("gfW2").value = g.weightIdeal;
+        document.getElementById("gfBF1").value = g.bodyFatPhase1;
+        document.getElementById("gfBF2").value = g.bodyFatIdeal;
+        document.getElementById("gfMuscle").value = g.muscleFloor;
+        document.getElementById("gfTennisH").value = g.weeklyTennisHours || 3.5;
+        document.getElementById("gfWaist1").value = g.waistPhase1;
+        document.getElementById("gfWaist2").value = g.waistIdeal;
+        openModal("goalsModal");
+      });
+
+      document.getElementById("goalsForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const goals = {
+          weightPhase1: parseFloat(document.getElementById("gfW1").value),
+          weightIdeal: parseFloat(document.getElementById("gfW2").value),
+          bodyFatPhase1: parseFloat(document.getElementById("gfBF1").value),
+          bodyFatIdeal: parseFloat(document.getElementById("gfBF2").value),
+          muscleFloor: parseFloat(document.getElementById("gfMuscle").value),
+          weeklyTennisHours: parseFloat(document.getElementById("gfTennisH").value),
+          waistPhase1: parseFloat(document.getElementById("gfWaist1").value),
+          waistIdeal: parseFloat(document.getElementById("gfWaist2").value),
+        };
+        const btn = document.getElementById("goalsSubmitBtn");
+        btn.disabled = true; btn.textContent = "正在保存目标…";
+        try {
+          const res = await apiCall("updateGoals", { goals });
+          DATA = { ...res.data, apiUrl: liveApiUrl };
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify(DATA)); } catch (_) {}
+          renderAll();
+          closeModal("goalsModal");
+          showToast("✅ 阶段目标已同步更新！");
+        } catch (err) {
+          showToast("❌ 保存失败：" + err.message);
+        } finally {
+          btn.disabled = false; btn.textContent = "保存目标到 Sheets";
+        }
+      });
+
+      /* ---- AUTO-UNLOCK ON LOAD ---- */
+      (async () => {
+        let saved = null;
+        try { saved = localStorage.getItem(PASS_KEY); } catch (_) {}
+        if (saved) {
+          const ok = await tryUnlock(saved, true);
+          if (!ok) {
+            try { localStorage.removeItem(PASS_KEY); } catch (_) {}
+            lockErr.textContent = "密码已变更，请重新输入";
+          }
+        } else {
+          passInput.focus();
+        }
+      })();
     })();
   </script>
 </body>
