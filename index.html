@@ -386,13 +386,64 @@
     }
     .pp-cell.t-str { background: #EEF4FF; border-color: #C9DCFF; }
     .pp-cell.t-ten { background: #F2FAD6; border-color: #CDE67E; }
+    .pp-cell.t-car { background: #F3EEFF; border-color: #D8C7FF; }
     .pp-cell strong { display: block; font-size: 11px; }
+
+    /* Per-Day Plan Editor Rows */
+    .plan-toolbar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+    }
+    .plan-editor-list {
+      display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px;
+    }
+    .pe-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      padding: 8px 10px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-soft);
+    }
+    .pe-row.is-locked {
+      background: #EEF7F2; border-color: #C5DFD0;
+    }
+    .pe-row.is-tennis { background: #F5FAE6; border-color: #D7EB98; }
+    .pe-row.is-strength { background: #F4F7FE; border-color: #DBE6FC; }
+    .pe-row.is-cardio { background: #F6F3FF; border-color: #DFD2FF; }
+    .pe-day {
+      width: 52px; font-size: 12.5px; font-weight: 700; color: var(--forest-900);
+      display: flex; align-items: center; gap: 4px; flex-shrink: 0;
+    }
+    .pe-today {
+      font-size: 9px; padding: 1px 4px; border-radius: 99px; background: var(--lime); color: var(--forest-900); font-weight: 700;
+    }
+    .pe-type {
+      flex: 1; min-width: 138px; padding: 6px 8px; font-size: 13px; border-radius: 8px;
+      border: 1.5px solid #D3DDD7; background: #FFF; color: var(--ink); font-family: inherit;
+    }
+    .pe-sub-inputs {
+      display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+    }
+    .pe-slot {
+      width: 68px; padding: 6px 5px; font-size: 12.5px; border-radius: 8px;
+      border: 1.5px solid #D3DDD7; background: #FFF; color: var(--ink); font-family: inherit;
+    }
+    .pe-hours {
+      width: 58px; padding: 6px 6px; font-size: 12.5px; border-radius: 8px; text-align: center;
+      border: 1.5px solid #D3DDD7; background: #FFF; color: var(--ink); font-family: inherit;
+    }
+    .pe-locked-info {
+      flex: 1; font-size: 12.5px; font-weight: 600; color: var(--forest-800);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .pe-unlock-btn {
+      border: 1px solid #BCD4C7; background: #FFF; color: var(--ink-secondary);
+      border-radius: 7px; padding: 3px 8px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .pe-unlock-btn:hover { border-color: var(--forest-700); color: var(--forest-900); }
+    .day-pill.type-cardio { background: #F6F3FF; border-color: #DFD2FF; }
 
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid #EEF2EF; }
 
     /* Toast */
     .toast {
-      position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px);
+      position: fixed; left: 50%; top: 20px; transform: translateX(-50%) translateY(-16px);
       background: rgba(21, 58, 44, 0.96); color: #FFF; padding: 10px 18px; border-radius: 999px;
       font-size: 13px; font-weight: 600; box-shadow: 0 10px 28px rgba(0,0,0,0.22);
       opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 200; white-space: nowrap;
@@ -536,7 +587,7 @@
     <section class="mid-grid">
       <div class="card">
         <div class="section-head">
-          <div class="section-title">🎾 本周 4 练打卡进度 <span class="tag tag-forest tnum" id="weekLabel">--</span></div>
+          <div class="section-title">🎾 本周打卡进度 <span class="tag tag-forest tnum" id="weekLabel">--</span><span class="tag tag-good" id="weekCompleteBadge" style="display:none;">🎉 本周计划全达标</span></div>
           <button class="btn-outline" id="cardWorkoutBtn">＋ 记一次运动</button>
         </div>
         <div class="slots-grid" id="slotsGrid"></div>
@@ -716,71 +767,22 @@
     </form>
   </div>
 
-  <!-- MODAL 3: RESCHEDULE WEEKLY PLAN -->
+  <!-- MODAL 3: RESCHEDULE WEEKLY PLAN (7-DAY FLEXIBLE EDITOR) -->
   <div class="modal-backdrop" id="planModal">
-    <form class="modal-box" id="planForm">
+    <form class="modal-box" id="planForm" style="max-width:560px;">
       <div class="modal-head">
-        <div class="modal-title">🗓️ 调整每周网球与力量排期</div>
+        <div class="modal-title">🗓️ 调整本周训练与网球排期</div>
         <button type="button" class="modal-close" data-close="planModal">×</button>
       </div>
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <span style="font-size:12px; color:var(--ink-secondary);">修改网球时间后可自动按 ≥48h 间隔重排力量日</span>
-        <button type="button" class="btn-outline" id="resetDefaultPlanBtn">恢复默认(周四1h+周六2h)</button>
+      <div class="plan-toolbar">
+        <button type="button" class="btn-outline" id="autoRemainingBtn">🤖 智能排剩余力量（不动已打卡）</button>
+        <button type="button" class="btn-outline" id="resetDefaultPlanBtn">↺ 重置为标准周（周四1h+周六2h）</button>
       </div>
-      <div class="form-grid-3 form-group">
-        <div>
-          <label class="form-label">🎾 网球 #1 星期</label>
-          <select class="form-select" id="pfT1Day">
-            <option>周一</option><option>周二</option><option>周三</option><option>周四</option><option>周五</option><option>周六</option><option>周日</option>
-          </select>
-        </div>
-        <div>
-          <label class="form-label">时段</label>
-          <select class="form-select" id="pfT1Slot"><option value="晚间">晚间</option><option value="下午">下午</option><option value="上午">上午</option><option value="灵活">灵活</option></select>
-        </div>
-        <div>
-          <label class="form-label">时长 (h)</label>
-          <input type="number" step="0.5" min="0.5" class="form-input tnum" id="pfT1Hours" value="1" />
-        </div>
+      <div style="font-size:12px; color:var(--ink-secondary); margin-bottom:10px;">
+        支持任意 0 / 1 / 2 / 3 场网球；本周已打卡记录自动锁定 🔒，改网球时绝不挪动已完成的力量训练。
       </div>
-      <div class="form-grid-3 form-group">
-        <div>
-          <label class="form-label">🎾 网球 #2 星期</label>
-          <select class="form-select" id="pfT2Day">
-            <option>周一</option><option>周二</option><option>周三</option><option>周四</option><option>周五</option><option>周六</option><option>周日</option>
-          </select>
-        </div>
-        <div>
-          <label class="form-label">时段</label>
-          <select class="form-select" id="pfT2Slot"><option value="晚间">晚间</option><option value="下午">下午</option><option value="上午">上午</option><option value="灵活">灵活</option></select>
-        </div>
-        <div>
-          <label class="form-label">时长 (h)</label>
-          <input type="number" step="0.5" min="0.5" class="form-input tnum" id="pfT2Hours" value="2" />
-        </div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">力量训练安排方式</label>
-        <div class="choice-pills" id="pfModePills">
-          <button type="button" class="choice-pill active" data-val="auto">🤖 智能避开网球日重排</button>
-          <button type="button" class="choice-pill" data-val="manual">✋ 手动指定下肢/上肢日</button>
-        </div>
-      </div>
-      <div class="form-grid-2 form-group" id="pfManualRow" style="display:none;">
-        <div>
-          <label class="form-label">🦵 全身A · 下肢主导 (1h)</label>
-          <select class="form-select" id="pfLowerDay">
-            <option>周一</option><option>周二</option><option>周三</option><option>周四</option><option>周五</option><option>周六</option><option>周日</option>
-          </select>
-        </div>
-        <div>
-          <label class="form-label">💪 全身B · 上肢主导 (1h)</label>
-          <select class="form-select" id="pfUpperDay">
-            <option>周一</option><option>周二</option><option>周三</option><option>周四</option><option>周五</option><option>周六</option><option>周日</option>
-          </select>
-        </div>
-      </div>
-      <div class="form-label">实时排期预览：</div>
+      <div class="plan-editor-list" id="planEditorRows"></div>
+      <div class="form-label">7 天排期预览：</div>
       <div class="plan-preview-strip" id="planPreviewStrip"></div>
       <div class="modal-actions">
         <button type="button" class="btn-outline" data-close="planModal">取消</button>
@@ -1093,23 +1095,52 @@
         // 4. WEEKLY PLAN
         renderPlan();
 
-        // 5. WEEKLY 4-SESSION TRACKER
+        // 5. WEEKLY DYNAMIC PROGRESS TRACKER (adapts to 0/1/2/3+ planned tennis & optional cardio)
         const currentWeek = getISOWeek(new Date());
         document.getElementById("weekLabel").textContent = currentWeek;
-        const thisWeekWorkouts = workouts.filter(w => (w.week || getISOWeek(new Date(w.date))) === currentWeek);
-        const lowerCnt = thisWeekWorkouts.filter(w => w.type === "下肢力量").length;
-        const upperCnt = thisWeekWorkouts.filter(w => w.type === "上肢力量").length;
-        const tennisList = thisWeekWorkouts.filter(w => w.type === "网球");
+        const thisWeekWorkouts = workouts.filter(w => (w.week || getISOWeek(new Date(w.date + "T12:00:00"))) === currentWeek);
+        const lowerCnt = thisWeekWorkouts.filter(w => w.type && w.type.includes("下肢")).length;
+        const upperCnt = thisWeekWorkouts.filter(w => w.type && w.type.includes("上肢")).length;
+        const tennisList = thisWeekWorkouts.filter(w => w.type && w.type.includes("网球"));
         const tennisCnt = tennisList.length;
         const tennisHours = tennisList.reduce((s, w) => s + (w.hours || 0), 0);
+        const cardioList = thisWeekWorkouts.filter(w => w.type && (w.type.includes("核心") || w.type.includes("拉伸") || w.type.includes("有氧")));
+        const cardioCnt = cardioList.length;
 
-        const slots = [
-          { icon: "🦵", name: "全身A·下肢", type: "下肢力量", defH: 1, done: lowerCnt >= 1, status: lowerCnt >= 1 ? "已完成 ✓" : "点击打卡" },
-          { icon: "💪", name: "全身B·上肢", type: "上肢力量", defH: 1, done: upperCnt >= 1, status: upperCnt >= 1 ? "已完成 ✓" : "点击打卡" },
-          { icon: "🎾", name: "网球 #1", type: "网球", defH: 1, done: tennisCnt >= 1, status: tennisCnt >= 1 ? "已完成 ✓" : "点击打卡" },
-          { icon: "🎾", name: "网球 #2", type: "网球", defH: 2, done: tennisCnt >= 2, status: tennisCnt >= 2 ? "已完成 ✓" : "点击打卡" },
-        ];
-        document.getElementById("slotsGrid").innerHTML = slots.map((s, idx) => `
+        const plan = DATA.weeklyPlan || [];
+        const plannedLower = plan.filter(p => p.type && p.type.includes("下肢")).length;
+        const plannedUpper = plan.filter(p => p.type && p.type.includes("上肢")).length;
+        const plannedTennisDays = plan.filter(p => p.type && p.type.includes("网球"));
+        const plannedCardioDays = plan.filter(p => p.type && (p.type.includes("核心") || p.type.includes("有氧") || p.type.includes("拉伸")));
+
+        const slots = [];
+        const lowerTarget = Math.max(plannedLower, lowerCnt > 0 ? 1 : 0);
+        for (let i = 0; i < lowerTarget; i++) {
+          slots.push({ icon: "🦵", name: "全身A·下肢", type: "下肢力量", defH: 1, done: lowerCnt > i, status: lowerCnt > i ? "已完成 ✓" : "点击打卡" });
+        }
+        const upperTarget = Math.max(plannedUpper, upperCnt > 0 ? 1 : 0);
+        for (let i = 0; i < upperTarget; i++) {
+          slots.push({ icon: "💪", name: "全身B·上肢", type: "上肢力量", defH: 1, done: upperCnt > i, status: upperCnt > i ? "已完成 ✓" : "点击打卡" });
+        }
+        const tennisTargetSlots = Math.max(plannedTennisDays.length, tennisCnt);
+        for (let i = 0; i < tennisTargetSlots; i++) {
+          const pd = plannedTennisDays[i];
+          const label = tennisTargetSlots === 1
+            ? (pd ? `网球 · ${pd.day}` : "网球")
+            : (pd ? `网球 · ${pd.day}` : `网球 #${i + 1}`);
+          const defH = pd ? (pd.hours || 1.5) : 1.5;
+          slots.push({ icon: "🎾", name: label, type: "网球", defH, done: tennisCnt > i, status: tennisCnt > i ? "已完成 ✓" : `${defH}h · 点击打卡` });
+        }
+        const cardioTarget = Math.max(plannedCardioDays.length, cardioCnt);
+        for (let i = 0; i < cardioTarget; i++) {
+          const pd = plannedCardioDays[i];
+          slots.push({ icon: "🧘", name: pd ? `补练 · ${pd.day}` : "核心/有氧", type: "核心/拉伸", defH: pd ? (pd.hours || 0.5) : 0.5, done: cardioCnt > i, status: cardioCnt > i ? "已完成 ✓" : "点击打卡" });
+        }
+
+        const slotsGridEl = document.getElementById("slotsGrid");
+        const colCnt = Math.min(Math.max(slots.length, 1), 4);
+        slotsGridEl.style.gridTemplateColumns = window.innerWidth <= 600 ? `repeat(${Math.min(colCnt, 2)}, 1fr)` : `repeat(${colCnt}, 1fr)`;
+        slotsGridEl.innerHTML = slots.map((s, idx) => `
           <div class="slot-box ${s.done ? "done" : ""}" data-slot="${idx}">
             <div class="slot-icon">${s.icon}</div>
             <div class="slot-name">${s.name}</div>
@@ -1123,10 +1154,20 @@
           });
         });
 
-        const tGoal = goals.weeklyTennisHours || 3.5;
-        document.getElementById("tennisTargetLabel").textContent = `本周网球累计时长（目标 ${tGoal} h）`;
-        document.getElementById("tennisHoursText").textContent = `${tennisHours.toFixed(1)} / ${tGoal} h`;
-        document.getElementById("tennisHoursFill").style.width = `${Math.min(100, (tennisHours / Math.max(0.5, tGoal)) * 100)}%`;
+        const allDone = slots.length > 0 && slots.every(s => s.done);
+        document.getElementById("weekCompleteBadge").style.display = allDone ? "inline-flex" : "none";
+
+        const plannedTennisHours = plannedTennisDays.reduce((s, p) => s + (p.hours || 0), 0);
+        const tGoal = plannedTennisDays.length > 0 ? plannedTennisHours : (goals.weeklyTennisHours || 3.5);
+        if (plannedTennisDays.length === 0) {
+          document.getElementById("tennisTargetLabel").textContent = "本周暂无网球排期（休整周）";
+          document.getElementById("tennisHoursText").textContent = `${tennisHours.toFixed(1)} h`;
+          document.getElementById("tennisHoursFill").style.width = tennisHours > 0 ? "100%" : "0%";
+        } else {
+          document.getElementById("tennisTargetLabel").textContent = `本周网球累计时长（本周排期 ${plannedTennisDays.length} 场 · 目标 ${tGoal} h）`;
+          document.getElementById("tennisHoursText").textContent = `${tennisHours.toFixed(1)} / ${tGoal} h`;
+          document.getElementById("tennisHoursFill").style.width = `${Math.min(100, (tennisHours / Math.max(0.5, tGoal)) * 100)}%`;
+        }
 
         // Nutrition
         renderNutri();
@@ -1347,8 +1388,13 @@
 
         const tennisDays = weeklyPlan.filter(p => p.type.includes("网球"));
         const badgeEl = document.getElementById("planTennisBadge");
-        if (badgeEl && tennisDays.length > 0) {
-          badgeEl.textContent = "当前网球：" + tennisDays.map(t => `${t.day}${t.slot.includes("晚") ? "晚" : ""} ${t.hours}h`).join(" · ");
+        if (badgeEl) {
+          if (tennisDays.length === 0) {
+            badgeEl.textContent = "本周网球：0 场（休整周）";
+          } else {
+            const sumStr = tennisDays.map(t => `${t.day}${t.slot.includes("晚") ? "晚" : ""} ${t.hours}h`).join(" · ");
+            badgeEl.textContent = `本周网球：${sumStr}（共 ${tennisDays.length} 场）`;
+          }
         }
 
         const todayJsDay = new Date().getDay();
@@ -1358,12 +1404,12 @@
 
         const workouts = DATA.workouts || [];
         const currentWeek = getISOWeek(new Date());
-        const thisWeekWorkouts = workouts.filter(w => (w.week || getISOWeek(new Date(w.date))) === currentWeek);
+        const thisWeekWorkouts = workouts.filter(w => (w.week || getISOWeek(new Date(w.date + "T12:00:00"))) === currentWeek);
         const yestDate = localDateStr(-1);
         const didLowerYesterday = workouts.some(w => w.date === yestDate && w.type && w.type.includes("下肢"));
 
-        const iconFor = t => t.includes("下肢") ? "🦵" : t.includes("上肢") ? "💪" : t.includes("网球") ? "🎾" : "🌿";
-        const clsFor = t => t.includes("力量") ? "type-strength" : t.includes("网球") ? "type-tennis" : "type-rest";
+        const iconFor = t => t.includes("下肢") ? "🦵" : t.includes("上肢") ? "💪" : t.includes("网球") ? "🎾" : (t.includes("核心") || t.includes("有氧") || t.includes("拉伸")) ? "🧘" : "🌿";
+        const clsFor = t => t.includes("力量") ? "type-strength" : t.includes("网球") ? "type-tennis" : (t.includes("核心") || t.includes("有氧") || t.includes("拉伸")) ? "type-cardio" : "type-rest";
 
         document.getElementById("weekStrip").innerHTML = weeklyPlan.map((p, idx) => {
           const isToday = p.jsDay === todayJsDay;
@@ -1374,9 +1420,10 @@
             return w.type === p.type
               || (p.type.includes("网球") && w.type.includes("网球"))
               || (p.type.includes("下肢") && w.type.includes("下肢"))
-              || (p.type.includes("上肢") && w.type.includes("上肢"));
+              || (p.type.includes("上肢") && w.type.includes("上肢"))
+              || ((p.type.includes("核心") || p.type.includes("有氧")) && (w.type.includes("核心") || w.type.includes("有氧") || w.type.includes("拉伸")));
           });
-          const isDone = loggedMatching || (p.badge && p.badge.includes("已完成"));
+          const isDone = loggedMatching;
           const subTxt = isDone ? "已完成 ✓" : (p.hours > 0 ? `${p.slot.replace(/（.*?）/g, "")} ${p.hours}h` : "低碳恢复");
           return `
             <button type="button" class="day-pill ${clsFor(p.type)} ${isActive ? "active" : ""}" data-idx="${idx}">
@@ -1695,89 +1742,193 @@
         }
       });
 
-      /* ---- MODAL 3: WEEKLY PLAN RESCHEDULE ---- */
-      bindPillGroup("pfModePills", mode => {
-        document.getElementById("pfManualRow").style.display = mode === "manual" ? "grid" : "none";
-        updatePlanPreview();
-      });
+      /* ---- MODAL 3: FLEXIBLE 7-DAY WEEKLY PLAN EDITOR (LOCK COMPLETED + 0/1/2/3+ TENNIS) ---- */
+      let editorDays = [];
 
-      function buildPlanFromForm() {
-        const t1Day = document.getElementById("pfT1Day").value;
-        const t1Slot = document.getElementById("pfT1Slot").value;
-        const t1H = parseFloat(document.getElementById("pfT1Hours").value) || 1;
-        const t2Day = document.getElementById("pfT2Day").value;
-        const t2Slot = document.getElementById("pfT2Slot").value;
-        const t2H = parseFloat(document.getElementById("pfT2Hours").value) || 2;
-        const mode = getPillVal("pfModePills") || "auto";
+      function kindFromPlanType(t) {
+        if (!t) return "rest";
+        if (t.includes("下肢")) return "lower";
+        if (t.includes("上肢")) return "upper";
+        if (t.includes("网球")) return "tennis";
+        if (t.includes("核心") || t.includes("有氧") || t.includes("拉伸")) return "cardio";
+        return "rest";
+      }
 
-        const t1Idx = DAYS_ORDER.indexOf(t1Day);
-        const t2Idx = DAYS_ORDER.indexOf(t2Day);
-        const tennisSet = new Set([t1Idx, t2Idx]);
+      function slotShortFromText(s) {
+        if (!s) return "晚间";
+        if (s.includes("上午")) return "上午";
+        if (s.includes("下午")) return "下午";
+        if (s.includes("灵活")) return "灵活";
+        return "晚间";
+      }
 
-        // Preserve existing custom steps if present
+      function initEditorDaysFromState() {
+        const currentWeek = getISOWeek(new Date());
+        const thisWeekWorkouts = (DATA.workouts || []).filter(w => (w.week || getISOWeek(new Date(w.date + "T12:00:00"))) === currentWeek);
         const curPlan = DATA.weeklyPlan || [];
-        const lowerSteps = (curPlan.find(p => p.type.includes("下肢")) || {}).steps || DEFAULT_LOWER_STEPS;
-        const upperSteps = (curPlan.find(p => p.type.includes("上肢")) || {}).steps || DEFAULT_UPPER_STEPS;
 
-        let lowerIdx, upperIdx;
-        if (mode === "manual") {
-          lowerIdx = DAYS_ORDER.indexOf(document.getElementById("pfLowerDay").value);
-          upperIdx = DAYS_ORDER.indexOf(document.getElementById("pfUpperDay").value);
-        } else {
-          // Score each non-tennis day by distance BEFORE tennis days (circular 7-day week)
-          const avail = [0,1,2,3,4,5,6].filter(i => !tennisSet.has(i));
-          const distToNextTennis = d => Math.min(...[t1Idx, t2Idx].map(t => (t - d + 7) % 7 || 7));
-          const distFromPrevTennis = d => Math.min(...[t1Idx, t2Idx].map(t => (d - t + 7) % 7 || 7));
-          // Pick lower-body day with max buffer before tennis (ideally >=2 days) and not day right after tennis if avoidable
-          avail.sort((a, b) => (distToNextTennis(b) * 2 + distFromPrevTennis(b)) - (distToNextTennis(a) * 2 + distFromPrevTennis(a)));
-          lowerIdx = avail[0] ?? 0;
-          const restAvail = avail.filter(i => i !== lowerIdx);
-          // Pick upper-body day preferably >=2 days before tennis or adjacent to lower-body
-          restAvail.sort((a, b) => distToNextTennis(b) - distToNextTennis(a));
-          upperIdx = restAvail[0] ?? 1;
-        }
-
-        const list = DAYS_ORDER.map((day, idx) => {
-          if (idx === t1Idx) {
+        editorDays = DAYS_ORDER.map((day, idx) => {
+          const jsDay = DAY_TO_JS[day];
+          const p = curPlan.find(item => item.day === day) || { day, jsDay, slot: "全天", type: "休息恢复", hours: 0 };
+          // Find any non-rest workout logged on this weekday in the current ISO week
+          const logged = thisWeekWorkouts.find(w => {
+            const wJs = new Date(w.date + "T12:00:00").getDay();
+            return wJs === jsDay && w.type && !w.type.includes("休息");
+          });
+          if (logged) {
+            const k = kindFromPlanType(logged.type);
             return {
-              day, jsDay: DAY_TO_JS[day], slot: `${t1Slot}（网球课）`, type: "网球", hours: t1H,
-              dietTier: "网球日 · 高碳 (1450–1550kcal)",
-              goal: t1H >= 2 ? "2 小时高消耗燃脂 + 实战对抗耐力" : "技术巩固 + 中高强度间歇刷脂",
-              steps: [t1H >= 2
-                ? "主消耗日！赛前 1.5h 吃够优质碳水+蛋白，场上每 30 分钟补电解质水；赛后 1h 内补足蛋白质防掉肌。"
-                : "赛前 1~1.5h 补一份易消化碳水（全麦吐司/香蕉）；动态热身 8 分钟；聚焦多拍节奏与步法；赛后拉伸前臂与小腿。"],
-              badge: "网球课"
+              day, jsDay,
+              kind: k,
+              slot: k === "tennis" ? slotShortFromText(p.slot) : "已完成",
+              hours: logged.hours || (k === "cardio" ? 0.5 : 1),
+              locked: true,
+              loggedLabel: `${logged.type} (${logged.hours || 1}h)`
             };
           }
-          if (idx === t2Idx) {
+          const k = kindFromPlanType(p.type);
+          return {
+            day, jsDay,
+            kind: k,
+            slot: k === "tennis" ? slotShortFromText(p.slot) : "灵活",
+            hours: k === "tennis" ? (p.hours || 1.5) : (k === "cardio" ? (p.hours || 0.5) : (k === "rest" ? 0 : 1)),
+            locked: false,
+            loggedLabel: ""
+          };
+        });
+      }
+
+      function renderPlanEditor() {
+        const todayJsDay = new Date().getDay();
+        const container = document.getElementById("planEditorRows");
+        container.innerHTML = editorDays.map((d, idx) => {
+          const isToday = d.jsDay === todayJsDay;
+          const rowCls = d.locked
+            ? "is-locked"
+            : (d.kind === "tennis" ? "is-tennis" : (d.kind === "lower" || d.kind === "upper") ? "is-strength" : d.kind === "cardio" ? "is-cardio" : "");
+
+          if (d.locked) {
+            return `
+              <div class="pe-row ${rowCls}">
+                <div class="pe-day">${d.day}${isToday ? '<span class="pe-today">今</span>' : ""}</div>
+                <div class="pe-locked-info">
+                  <span>🔒 已打卡：${d.loggedLabel}</span>
+                  <button type="button" class="pe-unlock-btn" data-unlock="${idx}">解锁</button>
+                </div>
+              </div>`;
+          }
+
+          return `
+            <div class="pe-row ${rowCls}">
+              <div class="pe-day">${d.day}${isToday ? '<span class="pe-today">今</span>' : ""}</div>
+              <select class="pe-type" data-kind="${idx}">
+                <option value="rest" ${d.kind === "rest" ? "selected" : ""}>🌿 休息恢复（低碳日）</option>
+                <option value="tennis" ${d.kind === "tennis" ? "selected" : ""}>🎾 网球</option>
+                <option value="lower" ${d.kind === "lower" ? "selected" : ""}>🦵 全身A · 下肢力量 (1h)</option>
+                <option value="upper" ${d.kind === "upper" ? "selected" : ""}>💪 全身B · 上肢力量 (1h)</option>
+                <option value="cardio" ${d.kind === "cardio" ? "selected" : ""}>🧘 补练核心 / 有氧拉伸</option>
+              </select>
+              ${d.kind === "tennis" ? `
+                <div class="pe-sub-inputs">
+                  <select class="pe-slot" data-slot="${idx}">
+                    <option value="晚间" ${d.slot === "晚间" ? "selected" : ""}>晚间</option>
+                    <option value="下午" ${d.slot === "下午" ? "selected" : ""}>下午</option>
+                    <option value="上午" ${d.slot === "上午" ? "selected" : ""}>上午</option>
+                    <option value="灵活" ${d.slot === "灵活" ? "selected" : ""}>灵活</option>
+                  </select>
+                  <input type="number" step="0.5" min="0.5" max="5" class="pe-hours tnum" data-hours="${idx}" value="${d.hours}" title="时长(小时)" />
+                  <span style="font-size:11.5px;color:var(--ink-muted);">h</span>
+                </div>` : (d.kind === "cardio" ? `
+                <div class="pe-sub-inputs">
+                  <input type="number" step="0.5" min="0.5" max="3" class="pe-hours tnum" data-hours="${idx}" value="${d.hours || 0.5}" title="时长(小时)" />
+                  <span style="font-size:11.5px;color:var(--ink-muted);">h</span>
+                </div>` : "")}
+            </div>`;
+        }).join("");
+
+        container.querySelectorAll("[data-unlock]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            editorDays[Number(btn.dataset.unlock)].locked = false;
+            renderPlanEditor();
+          });
+        });
+        container.querySelectorAll("[data-kind]").forEach(sel => {
+          sel.addEventListener("change", () => {
+            const idx = Number(sel.dataset.kind);
+            const nk = sel.value;
+            editorDays[idx].kind = nk;
+            if (nk === "tennis") { editorDays[idx].slot = editorDays[idx].slot || "晚间"; editorDays[idx].hours = editorDays[idx].hours > 0 ? editorDays[idx].hours : 1.5; }
+            else if (nk === "lower" || nk === "upper") { editorDays[idx].slot = "灵活"; editorDays[idx].hours = 1; }
+            else if (nk === "cardio") { editorDays[idx].slot = "灵活"; editorDays[idx].hours = 0.5; }
+            else { editorDays[idx].slot = "全天"; editorDays[idx].hours = 0; }
+            renderPlanEditor();
+          });
+        });
+        container.querySelectorAll("[data-slot]").forEach(sel => {
+          sel.addEventListener("change", () => {
+            editorDays[Number(sel.dataset.slot)].slot = sel.value;
+            updatePlanPreview();
+          });
+        });
+        container.querySelectorAll("[data-hours]").forEach(inp => {
+          inp.addEventListener("input", () => {
+            editorDays[Number(inp.dataset.hours)].hours = parseFloat(inp.value) || 0.5;
+            updatePlanPreview();
+          });
+        });
+
+        updatePlanPreview();
+      }
+
+      function buildPlanFromEditor() {
+        const curPlan = DATA.weeklyPlan || [];
+        const lowerSteps = (curPlan.find(p => p.type && p.type.includes("下肢")) || {}).steps || DEFAULT_LOWER_STEPS;
+        const upperSteps = (curPlan.find(p => p.type && p.type.includes("上肢")) || {}).steps || DEFAULT_UPPER_STEPS;
+
+        const tennisItems = editorDays.filter(d => d.kind === "tennis");
+        const list = editorDays.map(d => {
+          if (d.kind === "tennis") {
+            const h = d.hours || 1.5;
             return {
-              day, jsDay: DAY_TO_JS[day], slot: `${t2Slot}（网球课）`, type: "网球", hours: t2H,
+              day: d.day, jsDay: d.jsDay, slot: `${d.slot}（网球课）`, type: "网球", hours: h,
               dietTier: "网球日 · 高碳 (1450–1550kcal)",
-              goal: t2H >= 2 ? "2 小时高消耗燃脂 + 实战对抗耐力" : "技术巩固 + 中高强度间歇刷脂",
-              steps: [t2H >= 2
+              goal: h >= 2 ? "2 小时高消耗燃脂 + 实战对抗耐力" : "技术巩固 + 中高强度间歇刷脂",
+              steps: [h >= 2
                 ? "主消耗日！赛前 1.5h 吃够优质碳水+蛋白，场上每 30 分钟补电解质水；赛后 1h 内补足蛋白质防掉肌。"
                 : "赛前 1~1.5h 补一份易消化碳水（全麦吐司/香蕉）；动态热身 8 分钟；聚焦多拍节奏与步法；赛后拉伸前臂与小腿。"],
-              badge: "网球课"
+              badge: d.locked ? "已完成 ✓" : "网球课"
             };
           }
-          if (idx === lowerIdx) {
+          if (d.kind === "lower") {
             return {
-              day, jsDay: DAY_TO_JS[day], slot: "灵活（1h）", type: "全身A·下肢力量", hours: 1,
+              day: d.day, jsDay: d.jsDay, slot: d.locked ? "已完成" : "灵活（1h）", type: "全身A·下肢力量", hours: 1,
               dietTier: "力量日 · 中碳 (1350–1450kcal)",
               goal: "下肢臀腿主导 + 背部补充（周期1 · 与网球错开充分恢复）",
-              steps: lowerSteps, badge: "周期1·全身A"
+              steps: lowerSteps,
+              badge: d.locked ? "已完成 ✓" : "周期1·全身A"
             };
           }
-          if (idx === upperIdx) {
+          if (d.kind === "upper") {
             return {
-              day, jsDay: DAY_TO_JS[day], slot: "灵活（1h）", type: "全身B·上肢力量", hours: 1,
+              day: d.day, jsDay: d.jsDay, slot: d.locked ? "已完成" : "灵活（1h）", type: "全身B·上肢力量", hours: 1,
               dietTier: "力量日 · 中碳 (1350–1450kcal)",
               goal: "上肢肩背核心主导 + 网球横向步法激活（周期1）",
-              steps: upperSteps, badge: "周期1·全身B"
+              steps: upperSteps,
+              badge: d.locked ? "已完成 ✓" : "周期1·全身B"
+            };
+          }
+          if (d.kind === "cardio") {
+            const h = d.hours || 0.5;
+            return {
+              day: d.day, jsDay: d.jsDay, slot: `灵活（${h}h）`, type: "核心/有氧补练", hours: h,
+              dietTier: "轻运动日 · 中低碳 (1300–1350kcal)",
+              goal: "网球取消时的轻量补练：收紧核心、稳固肩袖与主动燃脂",
+              steps: ["30–45 分钟低冲击补练：爬坡快走 / 椭圆机 / 普拉提核心 + 弹力带肩袖外旋 + 全身泡沫轴放松。"],
+              badge: d.locked ? "已完成 ✓" : "轻量补练"
             };
           }
           return {
-            day, jsDay: DAY_TO_JS[day], slot: "全天", type: "休息恢复", hours: 0,
+            day: d.day, jsDay: d.jsDay, slot: "全天", type: "休息恢复", hours: 0,
             dietTier: "休息日 · 低碳 (1200–1300kcal)",
             goal: "制造热量缺口 + 肌肉修复蓄能",
             steps: ["主食减半、蛋白质吃够 85–100g；可散步 6000–8000 步或滚泡沫轴拉伸 15 分钟，保证充足睡眠。"],
@@ -1785,61 +1936,96 @@
           };
         });
 
-        const banner = `🗓️ 每周训练安排与动作课表（当前网球：${t1Day}${t1Slot} ${t1H}h + ${t2Day}${t2Slot} ${t2H}h）`;
+        const tSummary = tennisItems.length === 0
+          ? "本周 0 场网球（休整周）"
+          : tennisItems.map(t => `${t.day}${t.slot}${t.hours}h`).join(" + ");
+        const banner = `🗓️ 周期1（11月–1月）全身A/B课表 · 当前网球：${tSummary}`;
         return { list, banner };
       }
 
       function updatePlanPreview() {
-        const { list } = buildPlanFromForm();
-        document.getElementById("planPreviewStrip").innerHTML = list.map(p => {
-          const cls = p.type.includes("力量") ? "t-str" : p.type.includes("网球") ? "t-ten" : "";
-          const shortT = p.type.includes("下肢") ? "🦵全身A" : p.type.includes("上肢") ? "💪全身B" : p.type.includes("网球") ? `🎾${p.hours}h` : "🌿休";
-          return `<div class="pp-cell ${cls}"><strong>${p.day}</strong>${shortT}</div>`;
+        const { list } = buildPlanFromEditor();
+        document.getElementById("planPreviewStrip").innerHTML = list.map((p, idx) => {
+          const isLock = editorDays[idx] && editorDays[idx].locked;
+          const cls = p.type.includes("力量") ? "t-str" : p.type.includes("网球") ? "t-ten" : (p.type.includes("核心") || p.type.includes("有氧")) ? "t-car" : "";
+          const shortT = p.type.includes("下肢") ? "🦵全身A" : p.type.includes("上肢") ? "💪全身B" : p.type.includes("网球") ? `🎾${p.hours}h` : (p.type.includes("核心") || p.type.includes("有氧")) ? `🧘${p.hours}h` : "🌿休";
+          return `<div class="pp-cell ${cls}"><strong>${p.day}${isLock ? "🔒" : ""}</strong>${shortT}</div>`;
         }).join("");
       }
 
-      ["pfT1Day","pfT1Slot","pfT1Hours","pfT2Day","pfT2Slot","pfT2Hours","pfLowerDay","pfUpperDay"].forEach(id => {
-        document.getElementById(id).addEventListener("change", updatePlanPreview);
-      });
-
       document.getElementById("openPlanBtn").addEventListener("click", () => {
-        const plan = DATA.weeklyPlan || [];
-        const tDays = plan.filter(p => p.type.includes("网球"));
-        if (tDays[0]) {
-          document.getElementById("pfT1Day").value = tDays[0].day;
-          document.getElementById("pfT1Hours").value = tDays[0].hours || 1;
-          document.getElementById("pfT1Slot").value = tDays[0].slot.includes("晚") ? "晚间" : tDays[0].slot.includes("下午") ? "下午" : tDays[0].slot.includes("上午") ? "上午" : "灵活";
-        }
-        if (tDays[1]) {
-          document.getElementById("pfT2Day").value = tDays[1].day;
-          document.getElementById("pfT2Hours").value = tDays[1].hours || 2;
-          document.getElementById("pfT2Slot").value = tDays[1].slot.includes("晚") ? "晚间" : tDays[1].slot.includes("下午") ? "下午" : tDays[1].slot.includes("上午") ? "上午" : "灵活";
-        }
-        const lo = plan.find(p => p.type.includes("下肢"));
-        const up = plan.find(p => p.type.includes("上肢"));
-        if (lo) document.getElementById("pfLowerDay").value = lo.day;
-        if (up) document.getElementById("pfUpperDay").value = up.day;
-        setPillVal("pfModePills", "auto");
-        document.getElementById("pfManualRow").style.display = "none";
-        updatePlanPreview();
+        initEditorDaysFromState();
+        renderPlanEditor();
         openModal("planModal");
       });
 
+      document.getElementById("autoRemainingBtn").addEventListener("click", () => {
+        const hasLowerLocked = editorDays.some(d => d.locked && d.kind === "lower");
+        const hasUpperLocked = editorDays.some(d => d.locked && d.kind === "upper");
+        if (hasLowerLocked && hasUpperLocked) {
+          showToast("✅ 本周 2 次力量均已打卡锁定，无需重排力量日！");
+          return;
+        }
+        // Clear ONLY unlocked strength days back to rest; keep locked days, tennis, and cardio intact
+        editorDays.forEach(d => {
+          if (!d.locked && (d.kind === "lower" || d.kind === "upper")) {
+            d.kind = "rest"; d.slot = "全天"; d.hours = 0;
+          }
+        });
+        const tennisIdxs = editorDays.map((d, i) => d.kind === "tennis" ? i : -1).filter(i => i >= 0);
+        const todayMonIdx = (new Date().getDay() + 6) % 7;
+        const futureRest = editorDays.map((d, i) => (!d.locked && d.kind === "rest" && i >= todayMonIdx) ? i : -1).filter(i => i >= 0);
+        const allRest = editorDays.map((d, i) => (!d.locked && d.kind === "rest") ? i : -1).filter(i => i >= 0);
+
+        const needCount = (!hasLowerLocked ? 1 : 0) + (!hasUpperLocked ? 1 : 0);
+        const pool = futureRest.length >= needCount ? [...futureRest] : [...allRest];
+
+        const distBeforeTennis = i => tennisIdxs.length === 0 ? 3 : Math.min(...tennisIdxs.map(t => (t - i + 7) % 7 || 7));
+        const distAfterTennis = i => tennisIdxs.length === 0 ? 3 : Math.min(...tennisIdxs.map(t => (i - t + 7) % 7 || 7));
+        const lowerScore = i => Math.min(distBeforeTennis(i), 3) * 2.5 + (distAfterTennis(i) >= 2 ? 2.5 : 0) - i * 0.12;
+        const upperScore = i => Math.min(distBeforeTennis(i), 2) * 2 + (distAfterTennis(i) >= 2 ? 1.5 : 0) - i * 0.12;
+
+        const placed = [];
+        if (!hasLowerLocked && pool.length > 0) {
+          pool.sort((a, b) => lowerScore(b) - lowerScore(a));
+          const pick = pool.shift();
+          editorDays[pick].kind = "lower"; editorDays[pick].slot = "灵活"; editorDays[pick].hours = 1;
+          placed.push(`${editorDays[pick].day} 全身A·下肢`);
+        }
+        if (!hasUpperLocked && pool.length > 0) {
+          pool.sort((a, b) => upperScore(b) - upperScore(a));
+          const pick = pool.shift();
+          editorDays[pick].kind = "upper"; editorDays[pick].slot = "灵活"; editorDays[pick].hours = 1;
+          placed.push(`${editorDays[pick].day} 全身B·上肢`);
+        }
+        renderPlanEditor();
+        showToast(placed.length ? `🤖 已排剩余力量：${placed.join("、")}` : "⚠️ 没有可用的空闲日来排力量");
+      });
+
       document.getElementById("resetDefaultPlanBtn").addEventListener("click", () => {
-        document.getElementById("pfT1Day").value = "周四";
-        document.getElementById("pfT1Slot").value = "晚间";
-        document.getElementById("pfT1Hours").value = "1";
-        document.getElementById("pfT2Day").value = "周六";
-        document.getElementById("pfT2Slot").value = "晚间";
-        document.getElementById("pfT2Hours").value = "2";
-        setPillVal("pfModePills", "auto");
-        document.getElementById("pfManualRow").style.display = "none";
-        updatePlanPreview();
+        const hasLocked = editorDays.some(d => d.locked);
+        if (hasLocked && !confirm("本周已有已打卡记录。确定解锁并重置整周为标准周（周一全身A、周二全身B、周四晚网球1h、周六晚网球2h）吗？")) {
+          return;
+        }
+        const defaults = [
+          { kind: "lower", slot: "灵活", hours: 1 },
+          { kind: "upper", slot: "灵活", hours: 1 },
+          { kind: "rest", slot: "全天", hours: 0 },
+          { kind: "tennis", slot: "晚间", hours: 1 },
+          { kind: "rest", slot: "全天", hours: 0 },
+          { kind: "tennis", slot: "晚间", hours: 2 },
+          { kind: "rest", slot: "全天", hours: 0 },
+        ];
+        editorDays = DAYS_ORDER.map((day, i) => ({
+          day, jsDay: DAY_TO_JS[day], ...defaults[i], locked: false, loggedLabel: ""
+        }));
+        renderPlanEditor();
+        showToast("已恢复标准周排期，点「保存」生效");
       });
 
       document.getElementById("planForm").addEventListener("submit", async e => {
         e.preventDefault();
-        const { list, banner } = buildPlanFromForm();
+        const { list, banner } = buildPlanFromEditor();
         const btn = document.getElementById("planSubmitBtn");
         btn.disabled = true; btn.textContent = "正在同步课表…";
         try {
