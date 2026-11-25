@@ -267,11 +267,70 @@
     .ex-main { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.4; }
     .ex-desc { font-size: 11.5px; color: var(--ink-secondary); margin-top: 2px; }
     .ex-weight-row { margin-top: 6px; display: flex; align-items: center; gap: 6px; }
-    .ex-weight-input {
-      width: 122px; border: 1px solid #D5E0DA; border-radius: 7px; padding: 4px 8px;
-      font-size: 11.5px; color: var(--ink); background: #FAFBF9; outline: none;
+    .ex-head-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
-    .ex-weight-input:focus { border-color: var(--forest-700); background: #FFF; }
+    .ex-actions { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .ex-mini-btn {
+      border: 1px solid #D5E0DA; background: #FAFBF9; color: var(--ink-secondary);
+      border-radius: 6px; padding: 2px 7px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .ex-mini-btn:hover { border-color: var(--forest-700); color: var(--forest-900); background: #EFF7F2; }
+    .ex-mini-btn.del:hover { border-color: var(--coral); color: var(--coral); background: var(--coral-soft); }
+    .ex-last-hint {
+      display: inline-block; margin-top: 3px; font-size: 11px; font-weight: 600;
+      color: var(--forest-700); background: var(--forest-100); padding: 1px 7px; border-radius: 99px;
+    }
+    .ex-metrics-grid {
+      display: grid; grid-template-columns: 1.15fr 0.9fr 0.9fr; gap: 6px; margin-top: 8px;
+    }
+    .ex-metric-field { display: flex; flex-direction: column; gap: 2px; }
+    .ex-metric-field label { font-size: 10.5px; color: var(--ink-muted); font-weight: 600; }
+    .ex-num-input {
+      width: 100%; border: 1.5px solid #D5E0DA; border-radius: 8px; padding: 5px 7px;
+      font-size: 13px; font-weight: 600; color: var(--ink); background: #FAFBF9; outline: none; text-align: center;
+    }
+    .ex-num-input:focus { border-color: var(--forest-700); background: #FFF; }
+    .pd-left-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    /* Strength Progression Tracker Card */
+    .strength-card { margin-bottom: 18px; }
+    .ex-pills-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 14px;
+    }
+    .ex-pill {
+      border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink-secondary);
+      border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .ex-pill:hover { border-color: var(--forest-700); color: var(--forest-900); }
+    .ex-pill.active { background: var(--forest-800); border-color: var(--forest-800); color: #FFF; }
+    .pr-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px;
+    }
+    .pr-box {
+      background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px;
+    }
+    .pr-lbl { font-size: 11.5px; color: var(--ink-secondary); font-weight: 600; }
+    .pr-val { font-size: 22px; font-weight: 700; color: var(--forest-900); margin: 3px 0 2px; }
+    .pr-val small { font-size: 12px; font-weight: 500; color: var(--ink-muted); margin-left: 2px; }
+    .pr-sub { font-size: 11px; color: var(--ink-muted); }
+    .strength-chart-stage { position: relative; width: 100%; height: 220px; user-select: none; margin-bottom: 10px; }
+    .picker-chips {
+      display: flex; flex-wrap: wrap; gap: 7px; max-height: 220px; overflow-y: auto;
+      padding: 4px 0 10px; margin-bottom: 10px;
+    }
+    .picker-chip {
+      border: 1.5px solid #D5E0DA; background: #FAFBF9; color: var(--ink);
+      border-radius: 99px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .picker-chip:hover { border-color: var(--forest-700); background: var(--forest-100); color: var(--forest-900); }
+    .picker-add-row {
+      display: flex; gap: 8px; padding-top: 10px; border-top: 1px dashed var(--border);
+    }
+    @media (max-width: 600px) {
+      .pr-grid { grid-template-columns: 1fr; }
+    }
 
     .pd-footer-bar {
       margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
@@ -583,6 +642,23 @@
       <div class="plan-detail-panel" id="planDetailPanel"></div>
     </section>
 
+    <!-- STRENGTH PROGRESSION TRACKER -->
+    <section class="card strength-card" id="strengthSection">
+      <div class="section-head">
+        <div class="section-title">🏋️ 力量提升追踪 <span class="tag tag-forest">单动作 kg × 次数 × 组数</span></div>
+        <div class="controls-row">
+          <div class="seg-group" id="strengthMetricTabs">
+            <button class="seg-btn active" data-smetric="weightKg">工作重量 (kg)</button>
+            <button class="seg-btn" data-smetric="volume">单次容量 (kg)</button>
+            <button class="seg-btn" data-smetric="est1RM">估算 1RM (kg)</button>
+          </div>
+          <button class="btn-outline" id="openSingleStrengthBtn">＋ 补录动作</button>
+        </div>
+      </div>
+      <div class="ex-pills-row" id="strengthExPills"></div>
+      <div id="strengthTrackerBody"></div>
+    </section>
+
     <!-- MIDDLE 2-COL -->
     <section class="mid-grid">
       <div class="card">
@@ -815,6 +891,69 @@
     </form>
   </div>
 
+  <!-- MODAL 5: CANONICAL EXERCISE PICKER -->
+  <div class="modal-backdrop" id="exercisePickerModal">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="modal-head">
+        <div class="modal-title" id="pickerModalTitle">🏋️ 从动作库选择动作</div>
+        <button type="button" class="modal-close" data-close="exercisePickerModal">×</button>
+      </div>
+      <div class="form-group">
+        <input type="text" class="form-input" id="pickerSearch" placeholder="搜索动作名，如 深蹲 / 划船 / 臀桥…" />
+      </div>
+      <div style="font-size:11.5px; color:var(--ink-muted); margin-bottom:6px;">点击已有标准动作（保持名称一致，方便追踪力量曲线）：</div>
+      <div class="picker-chips" id="pickerChips"></div>
+      <div class="picker-add-row">
+        <input type="text" class="form-input" id="pickerNewName" placeholder="库里没有？输入新动作名并入库" />
+        <button type="button" class="btn btn-forest" id="pickerAddNewBtn" style="white-space:nowrap;">＋ 新增入库</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: SINGLE STRENGTH RECORD BACKFILL -->
+  <div class="modal-backdrop" id="singleStrengthModal">
+    <form class="modal-box" id="singleStrengthForm" style="max-width:460px;">
+      <div class="modal-head">
+        <div class="modal-title">🏋️ 记录 / 补录单次力量动作</div>
+        <button type="button" class="modal-close" data-close="singleStrengthModal">×</button>
+      </div>
+      <div class="form-grid-2 form-group">
+        <div>
+          <label class="form-label">日期</label>
+          <input type="date" class="form-input tnum" id="sfDate" required />
+        </div>
+        <div>
+          <label class="form-label">训练日</label>
+          <select class="form-select" id="sfDayType">
+            <option value="全身A·下肢力量">全身A·下肢力量</option>
+            <option value="全身B·上肢力量">全身B·上肢力量</option>
+            <option value="其他力量">其他力量</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">动作名称（统一动作库）</label>
+        <div style="display:flex; gap:6px;">
+          <select class="form-select" id="sfExercise" style="flex:1;"></select>
+          <button type="button" class="btn-outline" id="sfPickNewBtn">＋ 新动作</button>
+        </div>
+      </div>
+      <div class="form-grid-3 form-group">
+        <div><label class="form-label">重量 (kg)</label><input type="number" step="0.5" min="0" inputmode="decimal" class="form-input tnum" id="sfWeight" placeholder="如 30" required /></div>
+        <div><label class="form-label">次数 / 组</label><input type="number" step="1" min="1" inputmode="numeric" class="form-input tnum" id="sfReps" value="10" required /></div>
+        <div><label class="form-label">组数</label><input type="number" step="1" min="1" inputmode="numeric" class="form-input tnum" id="sfSets" value="4" required /></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">备注（选填）</label>
+        <input type="text" class="form-input" id="sfNote" placeholder="如：最后2次很稳，下次可加2.5kg" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" data-close="singleStrengthModal">取消</button>
+        <button type="submit" class="btn btn-forest" id="sfSubmitBtn">保存到力量记录</button>
+      </div>
+    </form>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script src="./data.enc.js"></script>
@@ -844,6 +983,63 @@
       let showAllRows = false;
       let exerciseProgress = {};
       let exSaveTimer = null;
+      let activeStrengthEx = "";
+      let activeStrengthMetric = "weightKg";
+      let pickerCallback = null;
+
+      const BUILTIN_EXERCISES = [
+        "杠铃深蹲", "哑铃罗马尼亚硬拉", "保加利亚分腿蹲", "高位下拉", "器械臀桥",
+        "站姿提踵", "死虫式核心", "坐姿划船", "单臂哑铃划船", "上斜哑铃卧推",
+        "坐姿哑铃肩推", "哑铃侧平举", "绳索面拉", "绳索伐木转体", "高脚杯侧弓步",
+        "绳索后踢", "坐姿髋外展", "腿举机", "哈克深蹲", "辅助引体向上"
+      ];
+
+      function getExerciseLibrary() {
+        const seen = new Set();
+        const out = [];
+        const add = n => { const s = String(n || "").trim(); if (s && !seen.has(s)) { seen.add(s); out.push(s); } };
+        BUILTIN_EXERCISES.forEach(add);
+        ((DATA && DATA.exerciseLibrary) || []).forEach(add);
+        ((DATA && DATA.strengthLogs) || []).forEach(l => add(l.exercise));
+        Object.values(exerciseProgress || {}).forEach(dp => {
+          if (dp && Array.isArray(dp.items)) dp.items.forEach(it => add(it.name));
+        });
+        return out;
+      }
+
+      function getLatestLogForExercise(exName, excludeDate = null) {
+        const logs = (DATA && DATA.strengthLogs) || [];
+        for (let i = logs.length - 1; i >= 0; i--) {
+          if (logs[i].exercise === exName && (!excludeDate || logs[i].date !== excludeDate)) return logs[i];
+        }
+        return null;
+      }
+
+      function parseStepToItem(rawStep) {
+        let desc = "";
+        let head = String(rawStep || "").trim();
+        const parenM = head.match(/^(.*?)[（(]([^）)]+)[）)]$/);
+        if (parenM) { head = parenM[1].trim(); desc = parenM[2].trim(); }
+        head = head.replace(/^\d+\.\s*/, "").trim();
+
+        let sets = 3, reps = 10;
+        const srM = head.match(/(\d+)\s*[×xX*]\s*(\d+)(?:-\d+)?(?:\/侧)?/);
+        if (srM) {
+          sets = parseInt(srM[1], 10) || 3;
+          reps = parseInt(srM[2], 10) || 10;
+          head = head.slice(0, srM.index).trim();
+        }
+        // Normalize slash/compound plan labels to canonical single names where obvious
+        const aliases = {
+          "坐姿划船/单臂哑铃划船": "坐姿划船",
+          "上斜哑铃卧推/器械推胸": "上斜哑铃卧推",
+          "哑铃侧平举+绳索面拉": "哑铃侧平举",
+          "高脚杯/哑铃侧弓步": "高脚杯侧弓步",
+          "站姿提踵+死虫式核心": "站姿提踵"
+        };
+        const name = aliases[head] || head;
+        return { name, desc, defaultSets: sets, defaultReps: reps };
+      }
 
       const DAYS_ORDER = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
       const DAY_TO_JS = { "周一": 1, "周二": 2, "周三": 3, "周四": 4, "周五": 5, "周六": 6, "周日": 0 };
@@ -1094,6 +1290,9 @@
 
         // 4. WEEKLY PLAN
         renderPlan();
+
+        // 4.5 STRENGTH PROGRESSION TRACKER
+        renderStrengthTracker();
 
         // 5. WEEKLY DYNAMIC PROGRESS TRACKER (adapts to 0/1/2/3+ planned tennis & optional cardio)
         const currentWeek = getISOWeek(new Date());
@@ -1449,31 +1648,107 @@
         const todayMonIdx = (todayDate.getDay() + 6) % 7;
         const targetMonIdx = selectedDayIdx; // Mon=0..Sun=6
         const targetDateKey = localDateStr(targetMonIdx - todayMonIdx);
-        const dayProg = exerciseProgress[targetDateKey] || { checked: {}, weights: {} };
 
-        const parseStepText = raw => {
-          const m = raw.match(/^(.*?)[（(]([^）)]+)[）)]$/);
-          return m ? { main: m[1].trim(), desc: m[2].trim() } : { main: raw, desc: "" };
+        const warmupSteps = cur.steps.filter(s => s.startsWith("热身"));
+        const stretchSteps = cur.steps.filter(s => s.startsWith("拉伸"));
+        const rawExercises = cur.steps.filter(s => !s.startsWith("热身") && !s.startsWith("拉伸"));
+
+        // Hydrate editable per-day structured exercise items (compatible with legacy checked/weights format)
+        let dayProg = exerciseProgress[targetDateKey];
+        if (isStrength) {
+          if (!dayProg || !Array.isArray(dayProg.items)) {
+            const todayLogged = (DATA.strengthLogs || []).filter(l => l.date === targetDateKey);
+            const items = rawExercises.map(st => {
+              const p = parseStepToItem(st);
+              const loggedToday = todayLogged.find(l => l.exercise === p.name);
+              const prevLog = getLatestLogForExercise(p.name, targetDateKey);
+              return {
+                name: p.name,
+                desc: p.desc,
+                checked: !!loggedToday,
+                weightKg: loggedToday && loggedToday.weightKg != null ? String(loggedToday.weightKg) : "",
+                reps: loggedToday && loggedToday.reps != null ? String(loggedToday.reps) : (prevLog && prevLog.reps != null ? String(prevLog.reps) : String(p.defaultReps)),
+                sets: loggedToday && loggedToday.sets != null ? String(loggedToday.sets) : (prevLog && prevLog.sets != null ? String(prevLog.sets) : String(p.defaultSets)),
+              };
+            });
+            // Also append any extra logged exercises from today not in default plan
+            todayLogged.forEach(l => {
+              if (!items.some(it => it.name === l.exercise)) {
+                items.push({
+                  name: l.exercise, desc: l.note || "临时加练动作", checked: true,
+                  weightKg: l.weightKg != null ? String(l.weightKg) : "",
+                  reps: l.reps != null ? String(l.reps) : "10",
+                  sets: l.sets != null ? String(l.sets) : "3"
+                });
+              }
+            });
+            dayProg = { warmupDone: false, stretchDone: false, items };
+          }
+        }
+
+        const scheduleExSave = () => {
+          exerciseProgress[targetDateKey] = dayProg;
+          try { localStorage.setItem(EX_LOCAL_KEY, JSON.stringify(exerciseProgress)); } catch (_) {}
+          const hint = document.getElementById("exSaveHint");
+          if (hint) hint.textContent = "↻ 正在同步今日动作草稿…";
+          clearTimeout(exSaveTimer);
+          exSaveTimer = setTimeout(async () => {
+            try {
+              await apiCall("saveExerciseProgress", { date: targetDateKey, progress: dayProg });
+              if (hint) hint.textContent = `☁️ 草稿已同步手机/电脑（${targetDateKey}），练完点右侧保存入历史表`;
+            } catch (_) {
+              if (hint) hint.textContent = `📦 草稿已暂存本机（${targetDateKey}）`;
+            }
+          }, 700);
         };
 
-        const stepsHtml = cur.steps.map((step, sIdx) => {
-          const isMeta = step.startsWith("热身") || step.startsWith("拉伸");
-          if (!isStrength) {
-            return `<div class="ex-item full-span" style="cursor:default;"><div class="ex-main" style="font-weight:500;">${step}</div></div>`;
-          }
-          const parsed = parseStepText(step);
-          const isChecked = !!(dayProg.checked && dayProg.checked[sIdx]);
-          const savedW = (dayProg.weights && dayProg.weights[sIdx]) || "";
-          return `
-            <div class="ex-item ${isMeta ? "full-span" : ""} ${isChecked ? "checked" : ""}" data-sidx="${sIdx}">
-              <span class="ex-check">✓</span>
-              <div class="ex-body">
-                <div class="ex-main">${parsed.main}</div>
-                ${parsed.desc ? `<div class="ex-desc">${parsed.desc}</div>` : ""}
-                ${!isMeta ? `<div class="ex-weight-row"><input type="text" class="ex-weight-input" data-widx="${sIdx}" value="${savedW.replace(/"/g, "&quot;")}" placeholder="记重量 如 25kg" /></div>` : ""}
-              </div>
-            </div>`;
-        }).join("");
+        let stepsHtml = "";
+        if (!isStrength) {
+          stepsHtml = cur.steps.map(step => `<div class="ex-item full-span" style="cursor:default;"><div class="ex-main" style="font-weight:500;">${step}</div></div>`).join("");
+        } else {
+          const wHtml = warmupSteps.map(s => `
+            <div class="ex-item full-span ${dayProg.warmupDone ? "checked" : ""}" id="exWarmupRow">
+              <span class="ex-check">✓</span><div class="ex-body"><div class="ex-main">${s}</div></div>
+            </div>`).join("");
+          const exHtml = (dayProg.items || []).map((it, i) => {
+            const prev = getLatestLogForExercise(it.name, targetDateKey);
+            const lastHint = prev ? `上次：${prev.weightKg != null ? prev.weightKg + "kg" : "自重"} × ${prev.reps || "?"}次 × ${prev.sets || "?"}组 (${prev.date.slice(5)})` : "";
+            const wPh = prev && prev.weightKg != null ? `上次 ${prev.weightKg}` : "如 25";
+            return `
+              <div class="ex-item ${it.checked ? "checked" : ""}" data-exidx="${i}">
+                <span class="ex-check">✓</span>
+                <div class="ex-body">
+                  <div class="ex-head-row">
+                    <div class="ex-main">${i + 1}. ${it.name}</div>
+                    <div class="ex-actions">
+                      <button type="button" class="ex-mini-btn" data-swap="${i}" title="从动作库替换动作">换动作</button>
+                      <button type="button" class="ex-mini-btn del" data-del="${i}" title="今天跳过此动作">×</button>
+                    </div>
+                  </div>
+                  ${lastHint ? `<div class="ex-last-hint tnum">${lastHint}</div>` : (it.desc ? `<div class="ex-desc">${it.desc}</div>` : "")}
+                  <div class="ex-metrics-grid">
+                    <div class="ex-metric-field">
+                      <label>重量 (kg)</label>
+                      <input type="number" step="0.5" min="0" inputmode="decimal" class="ex-num-input tnum" data-field="weightKg" data-idx="${i}" value="${it.weightKg || ""}" placeholder="${wPh}" />
+                    </div>
+                    <div class="ex-metric-field">
+                      <label>次数/组</label>
+                      <input type="number" step="1" min="1" inputmode="numeric" class="ex-num-input tnum" data-field="reps" data-idx="${i}" value="${it.reps || ""}" placeholder="10" />
+                    </div>
+                    <div class="ex-metric-field">
+                      <label>组数</label>
+                      <input type="number" step="1" min="1" inputmode="numeric" class="ex-num-input tnum" data-field="sets" data-idx="${i}" value="${it.sets || ""}" placeholder="3" />
+                    </div>
+                  </div>
+                </div>
+              </div>`;
+          }).join("");
+          const sHtml = stretchSteps.map(s => `
+            <div class="ex-item full-span ${dayProg.stretchDone ? "checked" : ""}" id="exStretchRow">
+              <span class="ex-check">✓</span><div class="ex-body"><div class="ex-main">${s}</div></div>
+            </div>`).join("");
+          stepsHtml = wHtml + exHtml + sHtml;
+        }
 
         document.getElementById("planDetailPanel").innerHTML = `
           <div class="pd-head">
@@ -1489,72 +1764,440 @@
           <div class="exercise-grid">${stepsHtml}</div>
           ${isStrength ? `
             <div class="pd-footer-bar">
-              <span class="pd-save-hint" id="exSaveHint">💾 勾选与重量自动保存并同步手机/电脑（${targetDateKey}）</span>
-              <button type="button" class="btn btn-forest" id="finishStrengthBtn">✅ 完成今日${cur.type} → 一键转打卡</button>
-            </div>` : (cur.type.includes("网球") ? `
+              <div class="pd-left-btns">
+                <button type="button" class="btn-outline" id="addTempExBtn">＋ 加一个动作</button>
+                <button type="button" class="btn-outline" id="saveAsDefaultExBtn">📌 存为每周默认动作</button>
+              </div>
+              <button type="button" class="btn btn-forest" id="finishStrengthBtn">✅ 保存今日动作重量 &amp; 打卡</button>
+            </div>
+            <div class="pd-save-hint" id="exSaveHint" style="margin-top:6px;">💡 填写主力工作组 kg × 次数 × 组数（${targetDateKey}），点「保存」即写入「力量动作记录」并更新下方力量曲线</div>` : (cur.type.includes("网球") ? `
             <div class="pd-footer-bar">
               <span class="pd-save-hint">🎾 打完球可直接点右侧按钮一键打卡写入 Google Sheets</span>
               <button type="button" class="btn btn-forest" id="finishTennisBtn">🎾 完成${cur.day}网球 → 一键打卡</button>
             </div>` : "")}
         `;
 
-        const scheduleExSave = () => {
-          exerciseProgress[targetDateKey] = dayProg;
-          try { localStorage.setItem(EX_LOCAL_KEY, JSON.stringify(exerciseProgress)); } catch (_) {}
-          const hint = document.getElementById("exSaveHint");
-          if (hint) hint.textContent = "↻ 正在同步动作进度…";
-          clearTimeout(exSaveTimer);
-          exSaveTimer = setTimeout(async () => {
-            try {
-              await apiCall("saveExerciseProgress", { date: targetDateKey, progress: dayProg });
-              if (hint) hint.textContent = `☁️ 已同步至云端（${targetDateKey}）`;
-            } catch (_) {
-              if (hint) hint.textContent = `📦 已暂存本机（${targetDateKey}）`;
-            }
-          }, 700);
-        };
-
         if (isStrength) {
-          document.querySelectorAll("#planDetailPanel .ex-item[data-sidx]").forEach(el => {
+          const wRow = document.getElementById("exWarmupRow");
+          if (wRow) wRow.addEventListener("click", () => { dayProg.warmupDone = !dayProg.warmupDone; wRow.classList.toggle("checked", dayProg.warmupDone); scheduleExSave(); });
+          const sRow = document.getElementById("exStretchRow");
+          if (sRow) sRow.addEventListener("click", () => { dayProg.stretchDone = !dayProg.stretchDone; sRow.classList.toggle("checked", dayProg.stretchDone); scheduleExSave(); });
+
+          document.querySelectorAll("#planDetailPanel .ex-item[data-exidx]").forEach(el => {
             el.addEventListener("click", e => {
-              if (e.target.tagName === "INPUT") return;
-              const sIdx = el.dataset.sidx;
-              dayProg.checked = dayProg.checked || {};
-              dayProg.checked[sIdx] = !dayProg.checked[sIdx];
-              el.classList.toggle("checked", dayProg.checked[sIdx]);
+              if (e.target.closest("input, button")) return;
+              const idx = Number(el.dataset.exidx);
+              dayProg.items[idx].checked = !dayProg.items[idx].checked;
+              el.classList.toggle("checked", dayProg.items[idx].checked);
               scheduleExSave();
             });
           });
-          document.querySelectorAll("#planDetailPanel .ex-weight-input").forEach(inp => {
+          document.querySelectorAll("#planDetailPanel .ex-num-input").forEach(inp => {
             inp.addEventListener("click", e => e.stopPropagation());
             inp.addEventListener("input", e => {
-              const sIdx = inp.dataset.widx;
-              dayProg.weights = dayProg.weights || {};
-              dayProg.weights[sIdx] = e.target.value;
+              const idx = Number(inp.dataset.idx);
+              const f = inp.dataset.field;
+              dayProg.items[idx][f] = e.target.value;
+              if (f === "weightKg" && e.target.value.trim() !== "") {
+                dayProg.items[idx].checked = true;
+                const card = inp.closest(".ex-item");
+                if (card) card.classList.add("checked");
+              }
               scheduleExSave();
             });
           });
-          const finBtn = document.getElementById("finishStrengthBtn");
-          if (finBtn) {
-            finBtn.addEventListener("click", () => {
-              const notes = [];
-              cur.steps.forEach((st, idx) => {
-                const w = dayProg.weights && dayProg.weights[idx];
-                if (w && w.trim()) {
-                  const name = st.replace(/^\d+\.\s*/, "").split(/[（(\s]/)[0];
-                  notes.push(`${name} ${w.trim()}`);
+          document.querySelectorAll("#planDetailPanel [data-swap]").forEach(btn => {
+            btn.addEventListener("click", e => {
+              e.stopPropagation();
+              const idx = Number(btn.dataset.swap);
+              openExercisePicker(`替换「${dayProg.items[idx].name}」`, newName => {
+                const prev = getLatestLogForExercise(newName, targetDateKey);
+                dayProg.items[idx].name = newName;
+                dayProg.items[idx].desc = "已从动作库替换";
+                if (prev) {
+                  if (prev.reps != null) dayProg.items[idx].reps = String(prev.reps);
+                  if (prev.sets != null) dayProg.items[idx].sets = String(prev.sets);
                 }
+                scheduleExSave();
+                renderPlan();
               });
-              const mappedType = cur.type.includes("下肢") ? "下肢力量" : cur.type.includes("上肢") ? "上肢力量" : cur.type;
-              openWorkoutModal({ date: targetDateKey, type: mappedType, hours: cur.hours || 1, note: notes.join("，") });
             });
-          }
+          });
+          document.querySelectorAll("#planDetailPanel [data-del]").forEach(btn => {
+            btn.addEventListener("click", e => {
+              e.stopPropagation();
+              const idx = Number(btn.dataset.del);
+              dayProg.items.splice(idx, 1);
+              scheduleExSave();
+              renderPlan();
+            });
+          });
+
+          document.getElementById("addTempExBtn").addEventListener("click", () => {
+            openExercisePicker("添加一个训练动作", newName => {
+              const prev = getLatestLogForExercise(newName, targetDateKey);
+              dayProg.items.push({
+                name: newName,
+                desc: "动作库已选",
+                checked: false,
+                weightKg: "",
+                reps: prev && prev.reps != null ? String(prev.reps) : "10",
+                sets: prev && prev.sets != null ? String(prev.sets) : "3"
+              });
+              scheduleExSave();
+              renderPlan();
+            });
+          });
+
+          document.getElementById("saveAsDefaultExBtn").addEventListener("click", async () => {
+            const btn = document.getElementById("saveAsDefaultExBtn");
+            const newSteps = [
+              ...warmupSteps,
+              ...(dayProg.items || []).map((it, i) => `${i + 1}. ${it.name} ${it.sets || 3}×${it.reps || 10}`),
+              ...stretchSteps
+            ];
+            const updatedPlan = (DATA.weeklyPlan || []).map((p, idx) => idx === selectedDayIdx ? { ...p, steps: newSteps } : p);
+            btn.disabled = true; btn.textContent = "保存中…";
+            try {
+              const res = await apiCall("updatePlan", { plan: updatedPlan });
+              DATA = { ...res.data, apiUrl: liveApiUrl };
+              try { localStorage.setItem(CACHE_KEY, JSON.stringify(DATA)); } catch (_) {}
+              showToast(`📌 已将当前动作存为「${cur.day}」每周默认课表！`);
+            } catch (err) {
+              showToast("❌ 保存失败：" + err.message);
+            } finally {
+              btn.disabled = false; btn.textContent = "📌 存为每周默认动作";
+            }
+          });
+
+          document.getElementById("finishStrengthBtn").addEventListener("click", async () => {
+            const btn = document.getElementById("finishStrengthBtn");
+            const toSave = (dayProg.items || []).filter(it => (it.weightKg !== "" && it.weightKg != null) || it.checked).map(it => ({
+              exercise: it.name,
+              weightKg: it.weightKg !== "" ? parseFloat(it.weightKg) : null,
+              reps: it.reps !== "" ? parseInt(it.reps, 10) : null,
+              sets: it.sets !== "" ? parseInt(it.sets, 10) : null,
+              note: ""
+            })).filter(x => x.weightKg !== null || x.reps !== null);
+
+            const summaryNotes = toSave.map(x => `${x.exercise} ${x.weightKg != null ? x.weightKg + "kg" : ""}${x.reps ? "×" + x.reps : ""}${x.sets ? "×" + x.sets : ""}`).join("，");
+            if (toSave.length > 0) {
+              btn.disabled = true; btn.textContent = "正在写入动作记录…";
+              try {
+                const res = await apiCall("saveStrengthLogs", { date: targetDateKey, dayType: cur.type, items: toSave });
+                DATA = { ...res.data, apiUrl: liveApiUrl };
+                try { localStorage.setItem(CACHE_KEY, JSON.stringify(DATA)); } catch (_) {}
+                if (!activeStrengthEx && toSave[0]) activeStrengthEx = toSave[0].exercise;
+                renderStrengthTracker();
+                showToast(`✅ 已保存 ${toSave.length} 个力量动作重量至 Google Sheets！`);
+              } catch (err) {
+                showToast("⚠️ 动作记录保存失败：" + err.message);
+              } finally {
+                btn.disabled = false; btn.textContent = "✅ 保存今日动作重量 & 打卡";
+              }
+            }
+            const mappedType = cur.type.includes("下肢") ? "下肢力量" : cur.type.includes("上肢") ? "上肢力量" : cur.type;
+            openWorkoutModal({ date: targetDateKey, type: mappedType, hours: cur.hours || 1, note: summaryNotes });
+          });
         }
         const tenBtn = document.getElementById("finishTennisBtn");
         if (tenBtn) {
           tenBtn.addEventListener("click", () => openWorkoutModal({ date: targetDateKey, type: "网球", hours: cur.hours || 1 }));
         }
       }
+
+      /* ---- STRENGTH PROGRESSION TRACKER ---- */
+      function renderStrengthTracker() {
+        const logs = (DATA && DATA.strengthLogs) || [];
+        const pillsEl = document.getElementById("strengthExPills");
+        const bodyEl = document.getElementById("strengthTrackerBody");
+
+        // Group counts by exercise name
+        const counts = {};
+        logs.forEach(l => { counts[l.exercise] = (counts[l.exercise] || 0) + 1; });
+        const loggedExNames = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+
+        if (loggedExNames.length === 0) {
+          pillsEl.innerHTML = "";
+          bodyEl.innerHTML = `
+            <div class="empty-state" style="padding:24px 16px;">
+              还没有力量动作重量记录。在上方力量日卡片里填好每个动作的 <strong>重量(kg) × 次数 × 组数</strong> 并点「✅ 保存今日动作重量 &amp; 打卡」，或点右上角「＋ 补录动作」，这里就会自动生成每个动作的 PR 纪录与力量提升曲线 🏋️‍♀️
+            </div>`;
+          return;
+        }
+
+        if (!activeStrengthEx || !counts[activeStrengthEx]) {
+          activeStrengthEx = loggedExNames[0];
+        }
+
+        pillsEl.innerHTML = loggedExNames.map(name => `
+          <button type="button" class="ex-pill ${name === activeStrengthEx ? "active" : ""}" data-stex="${name}">
+            ${name} <span class="tnum" style="opacity:0.75;font-size:11px;">(${counts[name]})</span>
+          </button>`).join("");
+
+        pillsEl.querySelectorAll(".ex-pill").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeStrengthEx = btn.dataset.stex;
+            renderStrengthTracker();
+          });
+        });
+
+        const exLogs = logs.filter(l => l.exercise === activeStrengthEx).sort((a, b) => a.date.localeCompare(b.date));
+        const maxWRec = exLogs.reduce((a, b) => (b.weightKg != null && (a == null || b.weightKg > a.weightKg) ? b : a), null) || exLogs[exLogs.length - 1];
+        const firstRec = exLogs[0];
+        const lastRec = exLogs[exLogs.length - 1];
+        const gainW = (lastRec.weightKg != null && firstRec.weightKg != null) ? (lastRec.weightKg - firstRec.weightKg) : null;
+        const gainPct = (gainW != null && firstRec.weightKg > 0) ? ((gainW / firstRec.weightKg) * 100) : null;
+
+        bodyEl.innerHTML = `
+          <div class="pr-grid">
+            <div class="pr-box">
+              <div class="pr-lbl">🏆 历史最重 PR</div>
+              <div class="pr-val tnum">${maxWRec.weightKg != null ? maxWRec.weightKg.toFixed(1) : "—"}<small>kg</small></div>
+              <div class="pr-sub tnum">${maxWRec.date} · ${maxWRec.reps || "?"}次 × ${maxWRec.sets || "?"}组</div>
+            </div>
+            <div class="pr-box">
+              <div class="pr-lbl">📈 较首次提升</div>
+              <div class="pr-val tnum" style="color:${gainW > 0 ? "var(--emerald)" : "var(--forest-900)"};">${gainW == null ? "—" : (gainW >= 0 ? "+" : "") + gainW.toFixed(1)}<small>kg</small></div>
+              <div class="pr-sub tnum">${gainPct != null && exLogs.length > 1 ? `涨幅 ${gainPct >= 0 ? "+" : ""}${gainPct.toFixed(0)}%（共 ${exLogs.length} 次记录）` : `首次记录：${firstRec.date}`}</div>
+            </div>
+            <div class="pr-box">
+              <div class="pr-lbl">⚡ 最近一次表现</div>
+              <div class="pr-val tnum">${lastRec.volume != null ? lastRec.volume.toFixed(0) : "—"}<small>kg 容量</small></div>
+              <div class="pr-sub tnum">${lastRec.weightKg != null ? lastRec.weightKg + "kg" : "—"} × ${lastRec.reps || "?"}次 × ${lastRec.sets || "?"}组 · 1RM≈${lastRec.est1RM != null ? lastRec.est1RM.toFixed(1) : "—"}kg</div>
+            </div>
+          </div>
+          <div class="strength-chart-stage" id="strengthChartStage">
+            <svg class="chart-svg" id="strengthSvg"></svg>
+            <div class="chart-tooltip" id="strengthTooltip"></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>日期</th><th>重量 (kg)</th><th>次数 × 组数</th><th>单次容量 (kg)</th><th>估算 1RM (kg)</th><th>备注</th></tr></thead>
+              <tbody>
+                ${[...exLogs].reverse().slice(0, 8).map(l => `
+                  <tr>
+                    <td class="tnum" style="font-weight:600;">${l.date}</td>
+                    <td class="tnum" style="font-weight:700;color:var(--forest-800);">${l.weightKg != null ? l.weightKg.toFixed(1) : "—"}</td>
+                    <td class="tnum">${l.reps || "—"} 次 × ${l.sets || "—"} 组</td>
+                    <td class="tnum">${l.volume != null ? l.volume.toFixed(0) : "—"}</td>
+                    <td class="tnum">${l.est1RM != null ? l.est1RM.toFixed(1) : "—"}</td>
+                    <td style="color:var(--ink-secondary);">${l.note || ""}</td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>`;
+
+        drawStrengthChart(exLogs);
+      }
+
+      function drawStrengthChart(exLogs) {
+        const svg = document.getElementById("strengthSvg");
+        const stage = document.getElementById("strengthChartStage");
+        const tooltip = document.getElementById("strengthTooltip");
+        if (!svg || !stage) return;
+
+        const mCfg = {
+          weightKg: { label: "工作重量", unit: "kg", color: "#1C4B39" },
+          volume:   { label: "单次总容量", unit: "kg", color: "#2361EB" },
+          est1RM:   { label: "估算 1RM", unit: "kg", color: "#D95D39" }
+        }[activeStrengthMetric];
+
+        const pts = exLogs.filter(l => l[activeStrengthMetric] != null);
+        const W = Math.max(300, stage.clientWidth);
+        const H = stage.clientHeight;
+        const pad = { top: 18, right: 24, bottom: 30, left: 48 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        if (pts.length === 0) {
+          svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#82928B" font-size="12.5">暂无该指标数值</text>`;
+          return;
+        }
+
+        const vals = pts.map(p => p[activeStrengthMetric]);
+        let yMin = Math.min(...vals);
+        let yMax = Math.max(...vals);
+        const span = Math.max(yMax - yMin, yMax * 0.15, 2);
+        yMin = Math.max(0, yMin - span * 0.25);
+        yMax = yMax + span * 0.25;
+
+        const xOf = idx => pts.length === 1 ? pad.left + plotW / 2 : pad.left + (idx / (pts.length - 1)) * plotW;
+        const yOf = v => pad.top + (1 - (v - yMin) / Math.max(0.1, yMax - yMin)) * plotH;
+
+        let gridHtml = "";
+        for (let i = 0; i <= 4; i++) {
+          const val = yMin + ((yMax - yMin) * i) / 4;
+          const y = yOf(val);
+          gridHtml += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#EDF1EE" stroke-width="1" />
+            <text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" fill="#82928B" font-size="11" class="tnum">${val >= 100 ? val.toFixed(0) : val.toFixed(1)}</text>`;
+        }
+
+        const coords = pts.map((p, i) => ({ x: xOf(i), y: yOf(p[activeStrengthMetric]), rec: p }));
+        const xStep = Math.max(1, Math.ceil(coords.length / 6));
+        const xAxisHtml = coords.map((c, i) => (i % xStep === 0 || i === coords.length - 1)
+          ? `<text x="${c.x}" y="${H - 8}" text-anchor="middle" fill="#82928B" font-size="11" class="tnum">${c.rec.date.slice(5)}</text>` : "").join("");
+
+        const lineD = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+        const areaD = coords.length > 1
+          ? `${lineD} L${coords[coords.length - 1].x.toFixed(1)},${(H - pad.bottom).toFixed(1)} L${coords[0].x.toFixed(1)},${(H - pad.bottom).toFixed(1)} Z`
+          : "";
+        const dotsHtml = coords.map((c, i) => `
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${i === coords.length - 1 ? 5.5 : 4.2}"
+            fill="${i === coords.length - 1 ? mCfg.color : "#FFF"}" stroke="${mCfg.color}" stroke-width="2.4" />`).join("");
+
+        svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        svg.innerHTML = `
+          <defs><linearGradient id="sAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${mCfg.color}" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="${mCfg.color}" stop-opacity="0.01" />
+          </linearGradient></defs>
+          ${gridHtml}${xAxisHtml}
+          ${areaD ? `<path d="${areaD}" fill="url(#sAreaGrad)" />` : ""}
+          ${coords.length > 1 ? `<path d="${lineD}" fill="none" stroke="${mCfg.color}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />` : ""}
+          ${dotsHtml}
+          <rect id="sHitArea" x="${pad.left}" y="${pad.top}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:crosshair;" />`;
+
+        const hit = document.getElementById("sHitArea");
+        const showAt = clientX => {
+          const rect = svg.getBoundingClientRect();
+          const mx = clientX - rect.left;
+          let nearest = coords[0], minD = Infinity;
+          for (const c of coords) { const d = Math.abs(c.x - mx); if (d < minD) { minD = d; nearest = c; } }
+          const r = nearest.rec;
+          tooltip.innerHTML = `
+            <div class="tt-date tnum">${r.date} · ${r.exercise}</div>
+            <div class="tt-row"><span>重量</span><strong class="tnum">${r.weightKg != null ? r.weightKg.toFixed(1) + " kg" : "—"}</strong></div>
+            <div class="tt-row"><span>组次</span><span class="tnum">${r.reps || "—"} 次 × ${r.sets || "—"} 组</span></div>
+            <div class="tt-row"><span>单次容量</span><span class="tnum">${r.volume != null ? r.volume.toFixed(0) + " kg" : "—"}</span></div>
+            <div class="tt-row"><span>估算 1RM</span><span class="tnum">${r.est1RM != null ? r.est1RM.toFixed(1) + " kg" : "—"}</span></div>`;
+          tooltip.style.left = `${Math.min(Math.max(nearest.x, 96), W - 96)}px`;
+          tooltip.style.top = `${Math.max(nearest.y - 12, 76)}px`;
+          tooltip.classList.add("show");
+        };
+        hit.addEventListener("mousemove", e => showAt(e.clientX));
+        hit.addEventListener("touchmove", e => { if (e.touches[0]) showAt(e.touches[0].clientX); }, { passive: true });
+        hit.addEventListener("mouseleave", () => tooltip.classList.remove("show"));
+      }
+
+      /* ---- CANONICAL EXERCISE PICKER MODAL ---- */
+      function renderPickerChips(filter = "") {
+        const lib = getExerciseLibrary();
+        const q = filter.trim().toLowerCase();
+        const filtered = q ? lib.filter(n => n.toLowerCase().includes(q)) : lib;
+        const box = document.getElementById("pickerChips");
+        box.innerHTML = filtered.length > 0
+          ? filtered.map(n => `<button type="button" class="picker-chip" data-pick="${n}">${n}</button>`).join("")
+          : `<div style="font-size:12px;color:var(--ink-muted);padding:8px 0;">未找到匹配动作，直接在下方输入名称即可新增入库 ↓</div>`;
+        box.querySelectorAll(".picker-chip").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const chosen = btn.dataset.pick;
+            closeModal("exercisePickerModal");
+            if (pickerCallback) pickerCallback(chosen);
+          });
+        });
+      }
+
+      function openExercisePicker(title, onSelect) {
+        pickerCallback = onSelect;
+        document.getElementById("pickerModalTitle").textContent = "🏋️ " + (title || "从动作库选择动作");
+        document.getElementById("pickerSearch").value = "";
+        document.getElementById("pickerNewName").value = "";
+        renderPickerChips("");
+        openModal("exercisePickerModal");
+        setTimeout(() => document.getElementById("pickerSearch").focus(), 60);
+      }
+
+      document.getElementById("pickerSearch").addEventListener("input", e => renderPickerChips(e.target.value));
+      document.getElementById("pickerAddNewBtn").addEventListener("click", async () => {
+        const inp = document.getElementById("pickerNewName");
+        const name = inp.value.trim();
+        if (!name) { showToast("请输入新动作名称"); return; }
+        DATA.exerciseLibrary = Array.from(new Set([...getExerciseLibrary(), name]));
+        closeModal("exercisePickerModal");
+        if (pickerCallback) pickerCallback(name);
+        try {
+          const res = await apiCall("addExercise", { name });
+          if (res.exerciseLibrary) DATA.exerciseLibrary = res.exerciseLibrary;
+          showToast(`✅「${name}」已加入标准动作库`);
+        } catch (_) {
+          showToast(`📦「${name}」已添加到本机动作库`);
+        }
+      });
+
+      /* ---- SINGLE STRENGTH RECORD MODAL ---- */
+      function populateSingleStrengthSelect(selectVal = "") {
+        const sel = document.getElementById("sfExercise");
+        const lib = getExerciseLibrary();
+        sel.innerHTML = lib.map(n => `<option value="${n}" ${n === selectVal ? "selected" : ""}>${n}</option>`).join("");
+      }
+
+      document.getElementById("openSingleStrengthBtn").addEventListener("click", () => {
+        document.getElementById("sfDate").value = localDateStr(0);
+        populateSingleStrengthSelect(activeStrengthEx || getExerciseLibrary()[0]);
+        const prev = getLatestLogForExercise(document.getElementById("sfExercise").value);
+        document.getElementById("sfWeight").value = prev && prev.weightKg != null ? prev.weightKg : "";
+        document.getElementById("sfReps").value = prev && prev.reps != null ? prev.reps : 10;
+        document.getElementById("sfSets").value = prev && prev.sets != null ? prev.sets : 4;
+        document.getElementById("sfNote").value = "";
+        openModal("singleStrengthModal");
+      });
+
+      document.getElementById("sfExercise").addEventListener("change", e => {
+        const prev = getLatestLogForExercise(e.target.value);
+        if (prev) {
+          if (prev.weightKg != null) document.getElementById("sfWeight").placeholder = `上次 ${prev.weightKg}`;
+          if (prev.reps != null) document.getElementById("sfReps").value = prev.reps;
+          if (prev.sets != null) document.getElementById("sfSets").value = prev.sets;
+        }
+      });
+
+      document.getElementById("sfPickNewBtn").addEventListener("click", () => {
+        openExercisePicker("选择或新增动作", chosen => {
+          populateSingleStrengthSelect(chosen);
+          document.getElementById("sfExercise").value = chosen;
+        });
+      });
+
+      document.getElementById("singleStrengthForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const ex = document.getElementById("sfExercise").value;
+        const item = {
+          exercise: ex,
+          weightKg: parseFloat(document.getElementById("sfWeight").value),
+          reps: parseInt(document.getElementById("sfReps").value, 10),
+          sets: parseInt(document.getElementById("sfSets").value, 10),
+          note: document.getElementById("sfNote").value.trim()
+        };
+        const btn = document.getElementById("sfSubmitBtn");
+        btn.disabled = true; btn.textContent = "保存中…";
+        try {
+          const res = await apiCall("saveStrengthLogs", {
+            date: document.getElementById("sfDate").value,
+            dayType: document.getElementById("sfDayType").value,
+            items: [item]
+          });
+          DATA = { ...res.data, apiUrl: liveApiUrl };
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify(DATA)); } catch (_) {}
+          activeStrengthEx = ex;
+          renderAll();
+          closeModal("singleStrengthModal");
+          showToast(`✅ 已保存「${ex}」力量记录！`);
+        } catch (err) {
+          showToast("❌ 保存失败：" + err.message);
+        } finally {
+          btn.disabled = false; btn.textContent = "保存到力量记录";
+        }
+      });
+
+      document.querySelectorAll("#strengthMetricTabs .seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#strengthMetricTabs .seg-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeStrengthMetric = btn.dataset.smetric;
+          renderStrengthTracker();
+        });
+      });
 
       function renderTable() {
         const records = DATA.bodyRecords || [];
@@ -1609,7 +2252,7 @@
         });
       });
       document.getElementById("toggleAllRows").addEventListener("click", () => { showAllRows = !showAllRows; renderTable(); });
-      window.addEventListener("resize", () => { if (DATA) renderChart(); });
+      window.addEventListener("resize", () => { if (DATA) { renderChart(); renderStrengthTracker(); } });
 
       /* ---- MODALS HELPERS ---- */
       function openModal(id) { document.getElementById(id).classList.add("open"); }
