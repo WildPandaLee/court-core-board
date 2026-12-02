@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Court & Core" />
-  <meta name="theme-color" content="#1C4B39" />
+  <meta name="theme-color" content="#F4F6F2" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -54,7 +54,7 @@
     }
 
     .tnum { font-variant-numeric: tabular-nums; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 20px 20px 0; }
+    .container { max-width: 1180px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 18px) 20px 0; }
     #appRoot.locked { display: none; }
 
     /* Lock Screen */
@@ -63,7 +63,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: calc(env(safe-area-inset-top, 0px) + 20px) 20px calc(env(safe-area-inset-bottom, 0px) + 20px);
       background:
         radial-gradient(circle at 80% 18%, rgba(203, 235, 58, 0.18), transparent 45%),
         linear-gradient(145deg, #133528 0%, #1C4B39 55%, #235843 100%);
@@ -400,7 +400,9 @@
     /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(16, 36, 28, 0.56); backdrop-filter: blur(4px);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+      display: none; align-items: center; justify-content: center;
+      padding: calc(env(safe-area-inset-top, 0px) + 12px) 14px calc(env(safe-area-inset-bottom, 0px) + 14px);
+      z-index: 100;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
@@ -499,19 +501,25 @@
     .day-pill.type-cardio { background: #F6F3FF; border-color: #DFD2FF; }
 
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid #EEF2EF; }
+    .modal-err {
+      display: none; margin-top: 10px; padding: 8px 11px; border-radius: 9px;
+      background: var(--coral-soft); border: 1px solid #F3C4B6; color: var(--coral); font-size: 12px; font-weight: 600;
+    }
+    .modal-err.show { display: block; }
 
     /* Toast */
     .toast {
-      position: fixed; left: 50%; top: 20px; transform: translateX(-50%) translateY(-16px);
+      position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 14px); transform: translateX(-50%) translateY(-16px);
       background: rgba(21, 58, 44, 0.96); color: #FFF; padding: 10px 18px; border-radius: 999px;
       font-size: 13px; font-weight: 600; box-shadow: 0 10px 28px rgba(0,0,0,0.22);
-      opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 200; white-space: nowrap;
+      opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 200;
+      max-width: calc(100vw - 28px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* Mobile Quick Action Bar */
     .mobile-fab {
-      display: none; position: fixed; right: 14px; bottom: 16px; z-index: 80; gap: 8px;
+      display: none; position: fixed; right: 14px; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); z-index: 80; gap: 8px;
     }
     .fab-btn {
       border: none; border-radius: 999px; padding: 11px 16px; font-size: 13px; font-weight: 700;
@@ -528,8 +536,8 @@
       .exercise-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
-      body { padding-bottom: 84px; }
-      .container { padding: 12px 12px 0; }
+      body { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); }
+      .container { padding: calc(env(safe-area-inset-top, 0px) + 12px) 12px 0; }
       .hero { padding: 18px 16px; border-radius: 20px; }
       .hero h1 { font-size: 21px; }
       .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -845,7 +853,7 @@
 
   <!-- MODAL 3: RESCHEDULE WEEKLY PLAN (7-DAY FLEXIBLE EDITOR) -->
   <div class="modal-backdrop" id="planModal">
-    <form class="modal-box" id="planForm" style="max-width:560px;">
+    <form class="modal-box" id="planForm" novalidate style="max-width:560px;">
       <div class="modal-head">
         <div class="modal-title">🗓️ 调整本周训练与网球排期</div>
         <button type="button" class="modal-close" data-close="planModal">×</button>
@@ -855,11 +863,12 @@
         <button type="button" class="btn-outline" id="resetDefaultPlanBtn">↺ 重置为标准周（周四1h+周六2h）</button>
       </div>
       <div style="font-size:12px; color:var(--ink-secondary); margin-bottom:10px;">
-        支持任意 0 / 1 / 2 / 3 场网球；本周已打卡记录自动锁定 🔒，改网球时绝不挪动已完成的力量训练。
+        支持任意 0 / 1 / 2 / 3 场网球与 0 / 1 / 2 次力量；本周已打卡记录自动锁定 🔒，可点「解锁」手动覆盖。
       </div>
       <div class="plan-editor-list" id="planEditorRows"></div>
       <div class="form-label">7 天排期预览：</div>
       <div class="plan-preview-strip" id="planPreviewStrip"></div>
+      <div class="modal-err" id="planFormErr"></div>
       <div class="modal-actions">
         <button type="button" class="btn-outline" data-close="planModal">取消</button>
         <button type="submit" class="btn btn-forest" id="planSubmitBtn">保存课表到 Sheets</button>
@@ -976,6 +985,7 @@
       let currentPassword = "";
       let liveApiUrl = "";
       let DATA = null;
+      let dataVersion = 0;
       let activeMetric = "weight";
       let activeRange = "regular";
       let activeNutriDay = "tennisDay";
@@ -1119,12 +1129,17 @@
 
       async function syncFromCloud(silent = false) {
         if (!liveApiUrl) return;
+        const startVer = dataVersion;
         const badge = document.getElementById("syncBadge");
         const icon = document.getElementById("syncIcon");
         icon.classList.add("spinning");
         badge.textContent = "↻ 正在同步 Google Sheets…";
         try {
           const res = await apiCall("read");
+          if (startVer !== dataVersion) {
+            // A local write completed while this read was in flight; do not overwrite newer state
+            return;
+          }
           if (res.data) {
             DATA = { ...res.data, apiUrl: liveApiUrl };
             mergeExerciseProgress(DATA.exerciseProgress);
@@ -1135,6 +1150,7 @@
             if (!silent) showToast("✅ 已从 Google Sheets 拉取最新数据");
           }
         } catch (err) {
+          if (startVer !== dataVersion) return;
           badge.className = "pill pill-glass tnum";
           badge.textContent = `📦 离线缓存 · ${DATA.syncedAt}`;
           if (!silent) showToast("⚠️ 无法连接 Google 接口，当前展示缓存数据");
@@ -1656,7 +1672,7 @@
         // Hydrate editable per-day structured exercise items (compatible with legacy checked/weights format)
         let dayProg = exerciseProgress[targetDateKey];
         if (isStrength) {
-          if (!dayProg || !Array.isArray(dayProg.items)) {
+          if (!dayProg || !Array.isArray(dayProg.items) || (dayProg.planType && dayProg.planType !== cur.type)) {
             const todayLogged = (DATA.strengthLogs || []).filter(l => l.date === targetDateKey);
             const items = rawExercises.map(st => {
               const p = parseStepToItem(st);
@@ -1671,9 +1687,9 @@
                 sets: loggedToday && loggedToday.sets != null ? String(loggedToday.sets) : (prevLog && prevLog.sets != null ? String(prevLog.sets) : String(p.defaultSets)),
               };
             });
-            // Also append any extra logged exercises from today not in default plan
+            // Also append any extra logged exercises from today matching this training day type (or all if dayType matches)
             todayLogged.forEach(l => {
-              if (!items.some(it => it.name === l.exercise)) {
+              if ((!l.dayType || l.dayType === cur.type) && !items.some(it => it.name === l.exercise)) {
                 items.push({
                   name: l.exercise, desc: l.note || "临时加练动作", checked: true,
                   weightKg: l.weightKg != null ? String(l.weightKg) : "",
@@ -1682,7 +1698,9 @@
                 });
               }
             });
-            dayProg = { warmupDone: false, stretchDone: false, items };
+            dayProg = { planType: cur.type, warmupDone: false, stretchDone: false, items };
+          } else {
+            dayProg.planType = cur.type;
           }
         }
 
@@ -1860,6 +1878,7 @@
             btn.disabled = true; btn.textContent = "保存中…";
             try {
               const res = await apiCall("updatePlan", { plan: updatedPlan });
+              dataVersion++;
               DATA = { ...res.data, apiUrl: liveApiUrl };
               try { localStorage.setItem(CACHE_KEY, JSON.stringify(DATA)); } catch (_) {}
               showToast(`📌 已将当前动作存为「${cur.day}」每周默认课表！`);
@@ -1885,6 +1904,7 @@
               btn.disabled = true; btn.textContent = "正在写入动作记录…";
               try {
                 const res = await apiCall("saveStrengthLogs", { date: targetDateKey, dayType: cur.type, items: toSave });
+                dataVersion++;
                 DATA = { ...res.data, apiUrl: liveApiUrl };
                 try { localStorage.setItem(CACHE_KEY, JSON.stringify(DATA)); } catch (_) {}
                 if (!activeStrengthEx && toSave[0]) activeStrengthEx = toSave[0].exercise;
@@ -2177,6 +2197,7 @@
             dayType: document.getElementById("sfDayType").value,
             items: [item]
           });
+          dataVersion++;
           DATA = { ...res.data, apiUrl: liveApiUrl };
           try { localStorage.setItem(CACHE_KEY, JSON.stringify(DATA)); } catch (_) {}
           activeStrengthEx = ex;
@@ -2326,6 +2347,7 @@
         btn.disabled = true; btn.textContent = "正在写入 Sheets…";
         try {
           const res = await apiCall("addBody", { entry });
+          dataVersion++;
           DATA = { ...res.data, apiUrl: liveApiUrl };
           try { localStorage.setItem(CACHE_KEY, JSON.stringify(DATA)); } catch (_) {}
           renderAll();
@@ -2373,6 +2395,7 @@
         btn.disabled = true; btn.textContent = "正在保存打卡…";
         try {
           const res = await apiCall("addWorkout", { entry });
+          dataVersion++;
           DATA = { ...res.data, apiUrl: liveApiUrl };
           try { localStorage.setItem(CACHE_KEY, JSON.stringify(DATA)); } catch (_) {}
           renderAll();
@@ -2413,20 +2436,23 @@
         editorDays = DAYS_ORDER.map((day, idx) => {
           const jsDay = DAY_TO_JS[day];
           const p = curPlan.find(item => item.day === day) || { day, jsDay, slot: "全天", type: "休息恢复", hours: 0 };
-          // Find any non-rest workout logged on this weekday in the current ISO week
-          const logged = thisWeekWorkouts.find(w => {
+          // Capture ALL non-rest workouts logged on this weekday in the current ISO week
+          const loggedList = thisWeekWorkouts.filter(w => {
             const wJs = new Date(w.date + "T12:00:00").getDay();
             return wJs === jsDay && w.type && !w.type.includes("休息");
           });
-          if (logged) {
-            const k = kindFromPlanType(logged.type);
+          if (loggedList.length > 0) {
+            const planKind = kindFromPlanType(p.type);
+            const primary = loggedList.find(w => kindFromPlanType(w.type) === planKind) || loggedList[0];
+            const k = kindFromPlanType(primary.type);
             return {
               day, jsDay,
               kind: k,
               slot: k === "tennis" ? slotShortFromText(p.slot) : "已完成",
-              hours: logged.hours || (k === "cardio" ? 0.5 : 1),
+              hours: primary.hours || (k === "cardio" ? 0.5 : 1),
               locked: true,
-              loggedLabel: `${logged.type} (${logged.hours || 1}h)`
+              loggedLabel: loggedList.map(w => `${w.type} (${w.hours || 1}h)`).join(" + "),
+              loggedKinds: loggedList.map(w => kindFromPlanType(w.type))
             };
           }
           const k = kindFromPlanType(p.type);
@@ -2436,7 +2462,8 @@
             slot: k === "tennis" ? slotShortFromText(p.slot) : "灵活",
             hours: k === "tennis" ? (p.hours || 1.5) : (k === "cardio" ? (p.hours || 0.5) : (k === "rest" ? 0 : 1)),
             locked: false,
-            loggedLabel: ""
+            loggedLabel: "",
+            loggedKinds: []
           };
         });
       }
@@ -2525,13 +2552,15 @@
 
       function buildPlanFromEditor() {
         const curPlan = DATA.weeklyPlan || [];
-        const lowerSteps = (curPlan.find(p => p.type && p.type.includes("下肢")) || {}).steps || DEFAULT_LOWER_STEPS;
-        const upperSteps = (curPlan.find(p => p.type && p.type.includes("上肢")) || {}).steps || DEFAULT_UPPER_STEPS;
+        const foundLower = curPlan.find(p => p.type && p.type.includes("下肢"));
+        const foundUpper = curPlan.find(p => p.type && p.type.includes("上肢"));
+        const lowerSteps = (foundLower && Array.isArray(foundLower.steps) && foundLower.steps.length) ? foundLower.steps : DEFAULT_LOWER_STEPS;
+        const upperSteps = (foundUpper && Array.isArray(foundUpper.steps) && foundUpper.steps.length) ? foundUpper.steps : DEFAULT_UPPER_STEPS;
 
         const tennisItems = editorDays.filter(d => d.kind === "tennis");
         const list = editorDays.map(d => {
           if (d.kind === "tennis") {
-            const h = d.hours || 1.5;
+            const h = Math.max(0.5, Number(d.hours) || 1);
             return {
               day: d.day, jsDay: d.jsDay, slot: `${d.slot}（网球课）`, type: "网球", hours: h,
               dietTier: "网球日 · 高碳 (1450–1550kcal)",
@@ -2561,7 +2590,7 @@
             };
           }
           if (d.kind === "cardio") {
-            const h = d.hours || 0.5;
+            const h = Math.max(0.5, Number(d.hours) || 0.5);
             return {
               day: d.day, jsDay: d.jsDay, slot: `灵活（${h}h）`, type: "核心/有氧补练", hours: h,
               dietTier: "轻运动日 · 中低碳 (1300–1350kcal)",
@@ -2597,16 +2626,20 @@
       }
 
       document.getElementById("openPlanBtn").addEventListener("click", () => {
+        const errEl = document.getElementById("planFormErr");
+        if (errEl) { errEl.textContent = ""; errEl.classList.remove("show"); }
         initEditorDaysFromState();
         renderPlanEditor();
         openModal("planModal");
       });
 
       document.getElementById("autoRemainingBtn").addEventListener("click", () => {
-        const hasLowerLocked = editorDays.some(d => d.locked && d.kind === "lower");
-        const hasUpperLocked = editorDays.some(d => d.locked && d.kind === "upper");
-        if (hasLowerLocked && hasUpperLocked) {
-          showToast("✅ 本周 2 次力量均已打卡锁定，无需重排力量日！");
+        const currentWeek = getISOWeek(new Date());
+        const thisWeekWorkouts = (DATA.workouts || []).filter(w => (w.week || getISOWeek(new Date(w.date + "T12:00:00"))) === currentWeek);
+        const hasLowerDone = editorDays.some(d => d.locked && (d.kind === "lower" || (d.loggedKinds || []).includes("lower"))) || thisWeekWorkouts.some(w => w.type && w.type.includes("下肢"));
+        const hasUpperDone = editorDays.some(d => d.locked && (d.kind === "upper" || (d.loggedKinds || []).includes("upper"))) || thisWeekWorkouts.some(w => w.type && w.type.includes("上肢"));
+        if (hasLowerDone && hasUpperDone) {
+          showToast("✅ 本周 2 次力量均已打卡完成，无需再排力量日！");
           return;
         }
         // Clear ONLY unlocked strength days back to rest; keep locked days, tennis, and cardio intact
@@ -2620,7 +2653,7 @@
         const futureRest = editorDays.map((d, i) => (!d.locked && d.kind === "rest" && i >= todayMonIdx) ? i : -1).filter(i => i >= 0);
         const allRest = editorDays.map((d, i) => (!d.locked && d.kind === "rest") ? i : -1).filter(i => i >= 0);
 
-        const needCount = (!hasLowerLocked ? 1 : 0) + (!hasUpperLocked ? 1 : 0);
+        const needCount = (!hasLowerDone ? 1 : 0) + (!hasUpperDone ? 1 : 0);
         const pool = futureRest.length >= needCount ? [...futureRest] : [...allRest];
 
         const distBeforeTennis = i => tennisIdxs.length === 0 ? 3 : Math.min(...tennisIdxs.map(t => (t - i + 7) % 7 || 7));
@@ -2629,13 +2662,13 @@
         const upperScore = i => Math.min(distBeforeTennis(i), 2) * 2 + (distAfterTennis(i) >= 2 ? 1.5 : 0) - i * 0.12;
 
         const placed = [];
-        if (!hasLowerLocked && pool.length > 0) {
+        if (!hasLowerDone && pool.length > 0) {
           pool.sort((a, b) => lowerScore(b) - lowerScore(a));
           const pick = pool.shift();
           editorDays[pick].kind = "lower"; editorDays[pick].slot = "灵活"; editorDays[pick].hours = 1;
           placed.push(`${editorDays[pick].day} 全身A·下肢`);
         }
-        if (!hasUpperLocked && pool.length > 0) {
+        if (!hasUpperDone && pool.length > 0) {
           pool.sort((a, b) => upperScore(b) - upperScore(a));
           const pick = pool.shift();
           editorDays[pick].kind = "upper"; editorDays[pick].slot = "灵活"; editorDays[pick].hours = 1;
@@ -2660,7 +2693,7 @@
           { kind: "rest", slot: "全天", hours: 0 },
         ];
         editorDays = DAYS_ORDER.map((day, i) => ({
-          day, jsDay: DAY_TO_JS[day], ...defaults[i], locked: false, loggedLabel: ""
+          day, jsDay: DAY_TO_JS[day], ...defaults[i], locked: false, loggedLabel: "", loggedKinds: []
         }));
         renderPlanEditor();
         showToast("已恢复标准周排期，点「保存」生效");
@@ -2668,18 +2701,37 @@
 
       document.getElementById("planForm").addEventListener("submit", async e => {
         e.preventDefault();
+        const errEl = document.getElementById("planFormErr");
+        if (errEl) { errEl.textContent = ""; errEl.classList.remove("show"); }
         const { list, banner } = buildPlanFromEditor();
         const btn = document.getElementById("planSubmitBtn");
         btn.disabled = true; btn.textContent = "正在同步课表…";
         try {
           const res = await apiCall("updatePlan", { plan: list, banner });
+          dataVersion++;
           DATA = { ...res.data, apiUrl: liveApiUrl };
+          // Clear any cached per-day exercise draft whose planType no longer matches the new schedule
+          const todayMonIdx = (new Date().getDay() + 6) % 7;
+          let exChanged = false;
+          list.forEach((p, idx) => {
+            const dKey = localDateStr(idx - todayMonIdx);
+            const cachedEx = exerciseProgress[dKey];
+            if (cachedEx && cachedEx.planType && cachedEx.planType !== p.type) {
+              delete exerciseProgress[dKey];
+              exChanged = true;
+            }
+          });
+          if (exChanged) {
+            try { localStorage.setItem(EX_LOCAL_KEY, JSON.stringify(exerciseProgress)); } catch (_) {}
+          }
           try { localStorage.setItem(CACHE_KEY, JSON.stringify(DATA)); } catch (_) {}
           renderAll();
           closeModal("planModal");
           showToast("✅ 每周训练课表已同步到 Google Sheets！");
         } catch (err) {
-          showToast("❌ 保存失败：" + err.message);
+          const msg = "保存失败：" + err.message + "（请检查网络是否可连 Google 后重试）";
+          if (errEl) { errEl.textContent = msg; errEl.classList.add("show"); }
+          showToast("❌ " + msg);
         } finally {
           btn.disabled = false; btn.textContent = "保存课表到 Sheets";
         }
@@ -2715,6 +2767,7 @@
         btn.disabled = true; btn.textContent = "正在保存目标…";
         try {
           const res = await apiCall("updateGoals", { goals });
+          dataVersion++;
           DATA = { ...res.data, apiUrl: liveApiUrl };
           try { localStorage.setItem(CACHE_KEY, JSON.stringify(DATA)); } catch (_) {}
           renderAll();
