@@ -242,7 +242,11 @@
     .dp-sub { font-size: 11px; color: var(--ink-muted); }
 
     .plan-detail-panel { background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 18px; }
-    .pd-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px dashed var(--border); }
+    .pd-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px dashed var(--border); }
+    .pd-head.collapsed { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
+    .pd-head-left { flex: 1; min-width: 0; }
+    .pd-toggle-btn { flex-shrink: 0; white-space: nowrap; }
+    .pd-body.collapsed { display: none; }
     .pd-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .pd-title { font-size: 16px; font-weight: 700; color: var(--forest-900); }
     .pd-goal { font-size: 12.5px; color: var(--ink-secondary); margin-top: 3px; width: 100%; }
@@ -990,6 +994,7 @@
       let activeRange = "regular";
       let activeNutriDay = "tennisDay";
       let selectedDayIdx = null;
+      let planDetailExpanded = false;
       let showAllRows = false;
       let exerciseProgress = {};
       let exSaveTimer = null;
@@ -1768,32 +1773,51 @@
           stepsHtml = wHtml + exHtml + sHtml;
         }
 
+        const showBadge = cur.badge && !(cur.slot === "已完成" && cur.badge.includes("已完成"));
         document.getElementById("planDetailPanel").innerHTML = `
-          <div class="pd-head">
-            <div class="pd-title-wrap">
-              <span class="pd-title">${iconFor(cur.type)} ${cur.day} · ${cur.type}${cur.hours > 0 ? `（${cur.hours} 小时）` : ""}</span>
-              <span class="tag tag-forest">${cur.slot}</span>
-              ${cur.badge ? `<span class="tag ${cur.type.includes("网球") ? "tag-good" : "tag-blue"}">${cur.badge}</span>` : ""}
-              <div class="pd-goal">🎯 ${cur.goal}</div>
-            </div>
-            <span class="tag tag-forest tnum">${cur.dietTier}</span>
-          </div>
-          ${showRecoveryAlert ? `<div class="pd-coach-alert">💡 <strong>智能恢复提醒</strong>：检测到你昨天（${yestDate}）刚完成「下肢力量」，今天网球建议拉长动态热身 5 分钟、多控球减少硬急停，赛后多滚泡沫轴！</div>` : ""}
-          <div class="exercise-grid">${stepsHtml}</div>
-          ${isStrength ? `
-            <div class="pd-footer-bar">
-              <div class="pd-left-btns">
-                <button type="button" class="btn-outline" id="addTempExBtn">＋ 加一个动作</button>
-                <button type="button" class="btn-outline" id="saveAsDefaultExBtn">📌 存为每周默认动作</button>
+          <div class="pd-head ${planDetailExpanded ? "" : "collapsed"}" id="planDetailHead">
+            <div class="pd-head-left">
+              <div class="pd-title-wrap">
+                <span class="pd-title">${iconFor(cur.type)} ${cur.day} · ${cur.type}${cur.hours > 0 ? `（${cur.hours} 小时）` : ""}</span>
+                <span class="tag tag-forest">${cur.slot}</span>
+                ${showBadge ? `<span class="tag ${cur.type.includes("网球") ? "tag-good" : "tag-blue"}">${cur.badge}</span>` : ""}
+                <div class="pd-goal">🎯 ${cur.goal}</div>
               </div>
-              <button type="button" class="btn btn-forest" id="finishStrengthBtn">✅ 保存今日动作重量 &amp; 打卡</button>
+              <span class="tag tag-forest tnum" style="margin-top:6px;">${cur.dietTier}</span>
             </div>
-            <div class="pd-save-hint" id="exSaveHint" style="margin-top:6px;">💡 填写主力工作组 kg × 次数 × 组数（${targetDateKey}），点「保存」即写入「力量动作记录」并更新下方力量曲线</div>` : (cur.type.includes("网球") ? `
-            <div class="pd-footer-bar">
-              <span class="pd-save-hint">🎾 打完球可直接点右侧按钮一键打卡写入 Google Sheets</span>
-              <button type="button" class="btn btn-forest" id="finishTennisBtn">🎾 完成${cur.day}网球 → 一键打卡</button>
-            </div>` : "")}
+            <button type="button" class="btn-outline pd-toggle-btn" id="togglePlanDetailBtn" aria-expanded="${planDetailExpanded}">${planDetailExpanded ? "收起 ▴" : "展开详情 ▾"}</button>
+          </div>
+          <div class="pd-body ${planDetailExpanded ? "" : "collapsed"}" id="planDetailBody">
+            ${showRecoveryAlert ? `<div class="pd-coach-alert">💡 <strong>智能恢复提醒</strong>：检测到你昨天（${yestDate}）刚完成「下肢力量」，今天网球建议拉长动态热身 5 分钟、多控球减少硬急停，赛后多滚泡沫轴！</div>` : ""}
+            <div class="exercise-grid">${stepsHtml}</div>
+            ${isStrength ? `
+              <div class="pd-footer-bar">
+                <div class="pd-left-btns">
+                  <button type="button" class="btn-outline" id="addTempExBtn">＋ 加一个动作</button>
+                  <button type="button" class="btn-outline" id="saveAsDefaultExBtn">📌 存为每周默认动作</button>
+                </div>
+                <button type="button" class="btn btn-forest" id="finishStrengthBtn">✅ 保存今日动作重量 &amp; 打卡</button>
+              </div>
+              <div class="pd-save-hint" id="exSaveHint" style="margin-top:6px;">💡 填写主力工作组 kg × 次数 × 组数（${targetDateKey}），点「保存」即写入「力量动作记录」并更新下方力量曲线</div>` : (cur.type.includes("网球") ? `
+              <div class="pd-footer-bar">
+                <span class="pd-save-hint">🎾 打完球可直接点右侧按钮一键打卡写入 Google Sheets</span>
+                <button type="button" class="btn btn-forest" id="finishTennisBtn">🎾 完成${cur.day}网球 → 一键打卡</button>
+              </div>` : "")}
+          </div>
         `;
+
+        const toggleDetailBtn = document.getElementById("togglePlanDetailBtn");
+        if (toggleDetailBtn) {
+          toggleDetailBtn.addEventListener("click", () => {
+            planDetailExpanded = !planDetailExpanded;
+            const headEl = document.getElementById("planDetailHead");
+            const bodyEl = document.getElementById("planDetailBody");
+            if (headEl) headEl.classList.toggle("collapsed", !planDetailExpanded);
+            if (bodyEl) bodyEl.classList.toggle("collapsed", !planDetailExpanded);
+            toggleDetailBtn.textContent = planDetailExpanded ? "收起 ▴" : "展开详情 ▾";
+            toggleDetailBtn.setAttribute("aria-expanded", String(planDetailExpanded));
+          });
+        }
 
         if (isStrength) {
           const wRow = document.getElementById("exWarmupRow");
